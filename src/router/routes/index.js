@@ -12,6 +12,7 @@ import PublicRoute from "@components/routes/PublicRoute";
 
 // ** Utils
 import { isObjEmpty } from "@utils";
+import { elements } from "chart.js";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -32,7 +33,9 @@ const Register = lazy(() => import("../../pages/Register"));
 const ForgotPassword = lazy(() => import("../../pages/ForgotPassword"));
 const Error = lazy(() => import("../../pages/Error"));
 const Sample = lazy(() => import("../../pages/Sample"));
-
+const CourseCreation = lazy(() =>
+  import("../../pages/courseCreation/CourseCreation"),
+);
 // ** Merge Routes
 const Routes = [
   {
@@ -44,6 +47,7 @@ const Routes = [
     path: "/home",
     element: <Home />,
   },
+  { path: "/courses/add", element: <CourseCreation /> },
   {
     path: "/sample",
     element: <Sample />,

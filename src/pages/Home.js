@@ -31,7 +31,7 @@ const Home = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Want to integrate JWT? 🔒</CardTitle>
+          <CardTitle>hello</CardTitle>
         </CardHeader>
         <CardBody>
           <CardText>

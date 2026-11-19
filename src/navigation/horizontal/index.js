@@ -1,16 +1,24 @@
-import { Mail, Home } from "react-feather";
+import { Home, Circle, Book } from "react-feather";
 
 export default [
   {
     id: "home",
-    title: "Home",
+    title: "داشبورد",
     icon: <Home size={20} />,
     navLink: "/home",
   },
   {
-    id: "secondPage",
-    title: "Second Page",
-    icon: <Mail size={20} />,
-    navLink: "/second-page",
+    id: "courseManagement",
+    title: "مدیریت دوره ها",
+    icon: <Book size={20} />,
+    navLink: "/courses/add",
+    children: [
+      {
+        id: "courseCreation",
+        title: "ساخت دوره",
+        navLink: "/courses/add",
+        icon: <Circle size={12} />,
+      },
+    ],
   },
 ];
