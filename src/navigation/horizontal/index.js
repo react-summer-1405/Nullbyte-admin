@@ -1,4 +1,4 @@
-import { Mail, Home , Users } from "react-feather";
+import { Mail, Home, Users } from "react-feather";
 
 export default [
   {
@@ -13,10 +13,10 @@ export default [
     icon: <Mail size={20} />,
     navLink: "/second-page",
   },
-   {
-    id: 'users',
-    title: 'Users',
+  {
+    id: "users",
+    title: "Users",
     icon: <Users size={20} />,
-    navLink: '/apps/user/list'
+    navLink: "/apps/user/list",
   },
 ];

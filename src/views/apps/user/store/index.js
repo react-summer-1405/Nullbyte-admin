@@ -1,15 +1,11 @@
-// ** Redux Imports
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
-// ** Axios Imports
-import axios from "axios";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import apiClient from "../../../../services/apiClient";
 
 export const getAllData = createAsyncThunk("appUsers/getAllData", async () => {
   const response = await axios.get("/api/users/list/all-data");
   return response.data;
 });export const getData = createAsyncThunk("appUsers/getData", async (params) => {
-  console.log("Delete sent to API:", params.isDelete);
   const response = await apiClient.get("/User/UserMannage", {
     params: {
       PageNumber: params.page,
@@ -54,11 +50,39 @@ export const getAllData = createAsyncThunk("appUsers/getAllData", async () => {
     totalPages: response.data.totalCount || 0,
   };
 });
-export const getUser = createAsyncThunk("appUsers/getUser", async (id) => {
-  const response = await axios.get("/api/users/user", { id });
-  return response.data.user;
-});
+export const getUser = createAsyncThunk(
+  'appUsers/getUser',
+  async id => {
+    const response = await apiClient.get(`/User/UserDetails/${id}`)
+    return response.data
+  }
+)
 
+export const updateUser = createAsyncThunk(
+  'appUsers/updateUser',
+  async (userData, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await apiClient.put(
+        '/User/UpdateUser',
+        userData
+      )
+
+      if (response.data?.success === false) {
+        return rejectWithValue(response.data.message)
+      }
+
+      await dispatch(getUser(userData.id)).unwrap()
+
+      return response.data
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message ||
+        error.message ||
+        'خطا در ویرایش کاربر'
+      )
+    }
+  }
+)
 
 export const addUser = createAsyncThunk(
   'appUsers/addUser',
@@ -84,15 +108,70 @@ export const addUser = createAsyncThunk(
 )
 
 
+export const updateUserAccess = createAsyncThunk(
+  'appUsers/updateUserAccess',
+  async ({ userId, roleId, enable }, { rejectWithValue }) => {
+    try {
+      const response = await apiClient.post(
+        '/User/AddUserAccess',
+        {
+          userId: Number(userId),
+          roleId: Number(roleId)
+        },
+        {
+          params: {
+            Enable: String(enable)
+          }
+        }
+      )
+
+      if (response.data?.success === false) {
+        return rejectWithValue(
+          response.data.message || 'تغییر نقش انجام نشد'
+        )
+      }
+
+      return response.data
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message ||
+        error.message ||
+        'خطا در تغییر نقش کاربر'
+      )
+    }
+  }
+)
+
 export const deleteUser = createAsyncThunk(
   "appUsers/deleteUser",
-  async (id, { dispatch, getState }) => {
-    await axios.delete("/apps/users/delete", { id });
-    await dispatch(getData(getState().users.params));
-    await dispatch(getAllData());
-    return id;
-  },
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await apiClient.delete(
+        "/User/DeleteUser",
+        {
+          data: {
+            userId: Number(id),
+          },
+        }
+      );
+
+      if (response.data?.success === false) {
+        return rejectWithValue(
+          response.data.message || "حذف کاربر انجام نشد"
+        );
+      }
+
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message ||
+        error.message ||
+        "خطا در حذف کاربر"
+      );
+    }
+  }
 );
+
 
 export const appUsersSlice = createSlice({
   name: "appUsers",
@@ -100,15 +179,11 @@ export const appUsersSlice = createSlice({
     data: [],
     total: 1,
     params: {},
-    allData: [],
     selectedUser: null,
   },
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(getAllData.fulfilled, (state, action) => {
-        state.allData = action.payload;
-      })
       .addCase(getData.fulfilled, (state, action) => {
         state.data = action.payload.data;
         state.params = action.payload.params;
