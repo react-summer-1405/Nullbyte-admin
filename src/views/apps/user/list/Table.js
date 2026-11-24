@@ -1,18 +1,13 @@
-// ** React Imports
 import { Fragment, useState, useEffect } from "react";
-import toast from 'react-hot-toast'
-
-// ** Invoice List Sidebar
+import toast from "react-hot-toast";
 import Sidebar from "./Sidebar";
-
-// ** Table Columns
 import { columns } from "./columns";
-
-// ** Store & Actions
 import { getAllData, getData } from "../store";
-import { useDispatch, useSelector } from "react-redux";
+import UserAccessModal from "./UserAccessModal";
+import UserAnnouncementModal from "./UserAnnouncementModal";
+import UserDeleteModal from "./UserDeleteModal";
 
-// ** Third Party Components
+import { useDispatch, useSelector } from "react-redux";
 import Select from "react-select";
 import ReactPaginate from "react-paginate";
 import DataTable from "react-data-table-component";
@@ -26,10 +21,8 @@ import {
   Copy,
 } from "react-feather";
 
-// ** Utils
 import { selectThemeColors } from "@utils";
 
-// ** Reactstrap Imports
 import {
   Row,
   Col,
@@ -46,12 +39,10 @@ import {
   UncontrolledDropdown,
 } from "reactstrap";
 
-// ** Styles
 import "@styles/react/libs/react-select/_react-select.scss";
 import "@styles/react/libs/tables/react-dataTable-component.scss";
 import * as XLSX from "xlsx";
 
-// ** Table Header
 const CustomHeader = ({
   store,
   toggleSidebar,
@@ -60,8 +51,6 @@ const CustomHeader = ({
   handleFilter,
   searchTerm,
 }) => {
-  // ** Converts table to CSV
-
   const convertArrayOfObjectsToCSV = (users) => {
     const headers = [
       "ID",
@@ -92,7 +81,6 @@ const CustomHeader = ({
       .map((row) => row.map(escapeCSV).join(","))
       .join("\r\n");
   };
-  // ** Downloads CSV
   const downloadCSV = (users) => {
     if (!users?.length) return;
 
@@ -310,56 +298,52 @@ const CustomHeader = ({
     printWindow.print();
   };
 
+  const copyUsers = async (users) => {
+    if (!users?.length) return;
 
+    const headers = [
+      "ID",
+      "Full Name",
+      "Email",
+      "Role",
+      "Registration Date",
+      "Status",
+    ];
 
+    const rows = users.map((user) => [
+      user.id,
+      user.fullName,
+      user.email,
+      user.role,
+      user.insertDate
+        ? new Date(user.insertDate).toLocaleDateString("en-US")
+        : "-",
+      user.status,
+    ]);
 
-const copyUsers = async users => {
-  if (!users?.length) return
+    const text = [headers, ...rows]
+      .map((row) =>
+        row
+          .map((value) => String(value ?? "").replace(/\t|\r?\n/g, " "))
+          .join("\t"),
+      )
+      .join("\n");
 
-  const headers = [
-    'ID',
-    'Full Name',
-    'Email',
-    'Role',
-    'Registration Date',
-    'Status'
-  ]
-
-  const rows = users.map(user => [
-    user.id,
-    user.fullName,
-    user.email,
-    user.role,
-    user.insertDate
-      ? new Date(user.insertDate).toLocaleDateString('en-US')
-      : '-',
-    user.status
-  ])
-
-  const text = [headers, ...rows]
-    .map(row =>
-      row.map(value =>
-        String(value ?? '').replace(/\t|\r?\n/g, ' ')
-      ).join('\t')
-    )
-    .join('\n')
-
-  try {
-    await navigator.clipboard.writeText(text)
-    toast.success('Users copied successfully!')
-  } catch (error) {
-    console.error('Copy failed:', error)
-    toast.error('Failed to copy users')
-  }
-}
-
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success("Users copied successfully!");
+    } catch (error) {
+      console.error("Copy failed:", error);
+      toast.error("Failed to copy users");
+    }
+  };
 
   return (
     <div className="invoice-list-table-header w-100 me-1 ms-50 mt-2 mb-75">
       <Row>
         <Col xl="6" className="d-flex align-items-center p-0">
           <div className="d-flex align-items-center w-100">
-            <label htmlFor="rows-per-page">Show</label>
+            <label htmlFor="rows-per-page">نمایش</label>
             <Input
               className="mx-50"
               type="select"
@@ -372,7 +356,7 @@ const copyUsers = async users => {
               <option value="25">25</option>
               <option value="50">50</option>
             </Input>
-            <label htmlFor="rows-per-page">Entries</label>
+            <label htmlFor="rows-per-page">ردیف</label>
           </div>
         </Col>
         <Col
@@ -381,7 +365,7 @@ const copyUsers = async users => {
         >
           <div className="d-flex align-items-center mb-sm-0 mb-1 me-1">
             <label className="mb-0" htmlFor="search-invoice">
-              Search:
+              جستجو:
             </label>
             <Input
               id="search-invoice"
@@ -396,7 +380,7 @@ const copyUsers = async users => {
             <UncontrolledDropdown className="me-1">
               <DropdownToggle color="secondary" caret outline>
                 <Share className="font-small-4 me-50" />
-                <span className="align-middle">Export</span>
+                <span className="align-middle">خروجی</span>
               </DropdownToggle>
               <DropdownMenu>
                 <DropdownItem
@@ -404,7 +388,7 @@ const copyUsers = async users => {
                   onClick={() => printUsers(store.data)}
                 >
                   <Printer className="font-small-4 me-50" />
-                  <span className="align-middle">Print</span>
+                  <span className="align-middle">چاپ</span>
                 </DropdownItem>
                 <DropdownItem
                   className="w-100"
@@ -418,7 +402,7 @@ const copyUsers = async users => {
                   onClick={() => downloadExcel(store.data)}
                 >
                   <File className="font-small-4 me-50" />
-                  <span className="align-middle">Excel</span>
+                  <span className="align-middle">اکسل</span>
                 </DropdownItem>
                 <DropdownItem
                   className="w-100"
@@ -432,8 +416,8 @@ const copyUsers = async users => {
                   className="w-100"
                   onClick={() => copyUsers(store.data)}
                 >
-                 <Copy className="font-small-4 me-50" />
-                  <span className="align-middle">Copy</span>
+                  <Copy className="font-small-4 me-50" />
+                  <span className="align-middle">کپی</span>
                 </DropdownItem>
               </DropdownMenu>
             </UncontrolledDropdown>
@@ -443,7 +427,7 @@ const copyUsers = async users => {
               color="primary"
               onClick={toggleSidebar}
             >
-              Add New User
+              افزودن کاربر جدید
             </Button>
           </div>
         </Col>
@@ -453,11 +437,12 @@ const copyUsers = async users => {
 };
 
 const UsersList = () => {
-  // ** Store Vars
   const dispatch = useDispatch();
   const store = useSelector((state) => state.users);
 
-  // ** States
+  const [announcementUser, setAnnouncementUser] = useState(null);
+  const [deleteModalUser, setDeleteModalUser] = useState(null);
+  const [accessUser, setAccessUser] = useState(null);
   const [sort, setSort] = useState("desc");
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -466,23 +451,19 @@ const UsersList = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [currentRole, setCurrentRole] = useState({
     value: "",
-    label: "Select Role",
+    label: "انتخاب نقش",
   });
   const [currentDelete, setCurrentDelete] = useState({
     value: "",
-    label: "Select Delete",
+    label: "انتخاب وضعیت حذف",
   });
-  console.log("Current Delete:", currentDelete.value);
   const [currentStatus, setCurrentStatus] = useState({
     value: "",
-    label: "Select Status",
+    label: "انتخاب وضعیت",
     number: 0,
   });
-
-  // ** Function to toggle sidebar
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
 
-  // ** Get data on mount
   useEffect(() => {
     dispatch(
       getData({
@@ -507,47 +488,38 @@ const UsersList = () => {
     currentStatus.value,
     currentDelete.value,
   ]);
-
-  // ** User filter options
   const roleOptions = [
-    { value: "", label: "Select Role" },
-    { value: "1", label: "Admin" },
-    { value: "2", label: "Teacher" },
-    { value: "3", label: "Student" },
-    { value: "10", label: "Super Admin" },
+    { value: "", label: "انتخاب نقش" },
+    { value: "1", label: "مدیر" },
+    { value: "2", label: "مدرس" },
+    { value: "3", label: "دانشجو" },
+    { value: "10", label: "مدیر ارشد" },
   ];
   const deleteOptions = [
-    { value: "", label: "Select Delete" },
-    { value: "true", label: "Deleted" },
-    { value: "false", label: "Not Deleted" },
+    { value: "", label: "انتخاب وضعیت حذف" },
+    { value: "true", label: "حذف‌شده" },
+    { value: "false", label: "حذف‌نشده" },
   ];
 
   const statusOptions = [
-    { value: "", label: "Select Status" },
-    { value: "active", label: "Active" },
-    { value: "inactive", label: "Inactive" },
+    { value: "", label: "انتخاب وضعیت" },
+    { value: "active", label: "فعال" },
+    { value: "inactive", label: "غیرفعال" },
   ];
 
-  // ** Function in get data on page change
   const handlePagination = (page) => {
     setCurrentPage(page.selected + 1);
   };
 
-  // ** Function in get data on rows per page
   const handlePerPage = (e) => {
     const value = Number(e.target.value);
-
     setRowsPerPage(value);
     setCurrentPage(1);
   };
-
-  // ** Function in get data on search query change
   const handleFilter = (val) => {
     setSearchTerm(val);
     setCurrentPage(1);
   };
-
-  // ** Custom Pagination
   const CustomPagination = () => {
     const count = Number(Math.ceil(store.total / rowsPerPage));
 
@@ -587,12 +559,12 @@ const UsersList = () => {
     <Fragment>
       <Card>
         <CardHeader>
-          <CardTitle tag="h4">Filters</CardTitle>
+          <CardTitle tag="h4">فیلترها</CardTitle>
         </CardHeader>
         <CardBody>
           <Row>
             <Col md="4">
-              <Label for="role-select">Role</Label>
+              <Label for="role-select">نقش</Label>
               <Select
                 isClearable={false}
                 value={currentRole}
@@ -607,7 +579,7 @@ const UsersList = () => {
               />
             </Col>
             <Col className="my-md-0 my-1" md="4">
-              <Label for="delete-select">Delete</Label>
+              <Label for="delete-select"> وضعیت حذف</Label>
               <Select
                 isClearable={false}
                 className="react-select"
@@ -621,7 +593,7 @@ const UsersList = () => {
               />
             </Col>
             <Col md="4">
-              <Label for="status-select">Status</Label>
+              <Label for="status-select">وضعیت</Label>
               <Select
                 theme={selectThemeColors}
                 isClearable={false}
@@ -647,8 +619,13 @@ const UsersList = () => {
             sortServer
             pagination
             responsive
+            noDataComponent="هیچ کاربری یافت نشد"
             paginationServer
-            columns={columns}
+            columns={columns(
+              (row) => setAccessUser(row),
+              (row) => setAnnouncementUser(row),
+               setDeleteModalUser
+            )}
             onSort={handleSort}
             sortIcon={<ChevronDown />}
             className="react-dataTable"
@@ -669,6 +646,49 @@ const UsersList = () => {
       </Card>
 
       <Sidebar open={sidebarOpen} toggleSidebar={toggleSidebar} />
+
+      <UserAccessModal
+        user={accessUser}
+        onClose={() => setAccessUser(null)}
+        onUpdated={() =>
+          dispatch(
+            getData({
+              sort,
+              sortColumn,
+              q: searchTerm,
+              page: currentPage,
+              perPage: rowsPerPage,
+              role: currentRole.value,
+              status: currentStatus.value,
+              isDelete: currentDelete.value,
+            }),
+          )
+        }
+      />
+
+      <UserAnnouncementModal
+  user={announcementUser}
+  onClose={() => setAnnouncementUser(null)}
+/>
+
+<UserDeleteModal
+  user={deleteModalUser}
+  onClose={() => setDeleteModalUser(null)}
+  onDeleted={() =>
+    dispatch(
+      getData({
+        sort,
+        sortColumn,
+        q: searchTerm,
+        page: currentPage,
+        perPage: rowsPerPage,
+        role: currentRole.value,
+        status: currentStatus.value,
+        isDelete: currentDelete.value,
+      })
+    )
+  }
+/>
     </Fragment>
   );
 };

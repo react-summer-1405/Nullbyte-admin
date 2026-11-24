@@ -34,12 +34,12 @@ const SidebarNewUsers = ({ open, toggleSidebar }) => {
     try {
       await dispatch(addUser(data)).unwrap()
 
-      toast.success('User created successfully!')
+      toast.success('کاربر با موفقیت ایجاد شد!')
       reset()
       toggleSidebar()
     } catch (error) {
       console.error('Create user failed:', error)
-      toast.error('Failed to create user')
+      toast.error('خطا در ایجاد کاربر')
     } finally {
       setIsSubmitting(false)
     }
@@ -53,7 +53,7 @@ const SidebarNewUsers = ({ open, toggleSidebar }) => {
     <Sidebar
       size='lg'
       open={open}
-      title='New User'
+      title='	افزودن کاربر جدید'
       headerClassName='mb-1'
       contentClassName='pt-0'
       toggleSidebar={toggleSidebar}
@@ -63,16 +63,16 @@ const SidebarNewUsers = ({ open, toggleSidebar }) => {
 
         <div className='mb-1'>
           <Label className='form-label' for='firstName'>
-            First Name <span className='text-danger'>*</span>
+           نام <span className='text-danger'>*</span>
           </Label>
           <Controller
             name='firstName'
             control={control}
-            rules={{ required: 'First name is required' }}
+            rules={{ required: 'وارد کردن نام الزامی است' }}
             render={({ field }) => (
               <Input
                 id='firstName'
-                placeholder='John'
+                placeholder='نام خود را وارد کنید'
                 invalid={!!errors.firstName}
                 {...field}
               />
@@ -87,16 +87,16 @@ const SidebarNewUsers = ({ open, toggleSidebar }) => {
 
         <div className='mb-1'>
           <Label className='form-label' for='lastName'>
-            Last Name <span className='text-danger'>*</span>
+           	نام خانوادگی<span className='text-danger'>*</span>
           </Label>
           <Controller
             name='lastName'
             control={control}
-            rules={{ required: 'Last name is required' }}
+            rules={{ required: '	وارد کردن نام خانوادگی الزامی است' }}
             render={({ field }) => (
               <Input
                 id='lastName'
-                placeholder='Doe'
+                placeholder='نام خانوادگی خود را وارد کنید'
                 invalid={!!errors.lastName}
                 {...field}
               />
@@ -111,16 +111,16 @@ const SidebarNewUsers = ({ open, toggleSidebar }) => {
 
         <div className='mb-1'>
           <Label className='form-label' for='gmail'>
-            Email <span className='text-danger'>*</span>
+            	ایمیل <span className='text-danger'>*</span>
           </Label>
           <Controller
             name='gmail'
             control={control}
             rules={{
-              required: 'Email is required',
+              required: '	وارد کردن ایمیل الزامی است',
               pattern: {
                 value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: 'Invalid email address'
+                message: '	آدرس ایمیل معتبر نیست'
               }
             }}
             render={({ field }) => (
@@ -142,23 +142,23 @@ const SidebarNewUsers = ({ open, toggleSidebar }) => {
 
         <div className='mb-1'>
           <Label className='form-label' for='password'>
-            Password <span className='text-danger'>*</span>
+            	رمز عبور <span className='text-danger'>*</span>
           </Label>
           <Controller
             name='password'
             control={control}
             rules={{
-              required: 'Password is required',
+              required: '	وارد کردن رمز عبور الزامی است',
               minLength: {
                 value: 8,
-                message: 'Password must be at least 8 characters'
+                message: '	رمز عبور باید حداقل ۸ کاراکتر باشد'
               }
             }}
             render={({ field }) => (
               <Input
                 type='password'
                 id='password'
-                placeholder='Enter password'
+                placeholder='رمز عبور خود را وارد کنید'
                 invalid={!!errors.password}
                 autoComplete='new-password'
                 {...field}
@@ -174,12 +174,12 @@ const SidebarNewUsers = ({ open, toggleSidebar }) => {
 
         <div className='mb-1'>
           <Label className='form-label' for='phoneNumber'>
-            Phone Number <span className='text-danger'>*</span>
+          	شماره تلفن<span className='text-danger'>*</span>
           </Label>
           <Controller
             name='phoneNumber'
             control={control}
-            rules={{ required: 'Phone number is required' }}
+            rules={{ required: '	وارد کردن شماره تلفن الزامی است' }}
             render={({ field }) => (
               <Input
                 type='tel'
@@ -210,7 +210,7 @@ const SidebarNewUsers = ({ open, toggleSidebar }) => {
                   onChange={e => field.onChange(e.target.checked)}
                 />
                 <Label className='form-check-label' for='isStudent'>
-                  Student
+                  دانشجو
                 </Label>
               </div>
             )}
@@ -230,7 +230,7 @@ const SidebarNewUsers = ({ open, toggleSidebar }) => {
                   onChange={e => field.onChange(e.target.checked)}
                 />
                 <Label className='form-check-label' for='isTeacher'>
-                  Teacher
+                  	مدرس
                 </Label>
               </div>
             )}
@@ -243,7 +243,7 @@ const SidebarNewUsers = ({ open, toggleSidebar }) => {
           color='primary'
           disabled={isSubmitting}
         >
-          {isSubmitting ? 'Creating...' : 'Submit'}
+          {isSubmitting ? '	در حال ثبت...' : '	ثبت کاربر'}
         </Button>
 
         <Button
@@ -253,7 +253,7 @@ const SidebarNewUsers = ({ open, toggleSidebar }) => {
           disabled={isSubmitting}
           onClick={toggleSidebar}
         >
-          Cancel
+          	انصراف
         </Button>
       </Form>
     </Sidebar>
