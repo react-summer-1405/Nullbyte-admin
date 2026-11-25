@@ -1,4 +1,4 @@
-import { Mail, Home, Airplay, Circle,Users } from "react-feather";
+import { Mail, Home, Airplay, Circle ,Users  } from "react-feather";
 
 export default [
   {
@@ -79,8 +79,14 @@ export default [
   },
   {
   id: 'users',
-  title: 'Users',
+  title: 'کاربران',
   icon: <Users size={20} />,
   navLink: '/apps/user/list'
+},
+{
+  id: "buildings",
+  title: "مدیریت ساختمان‌ها",
+  icon: <Home size={20} />,
+  navLink: "/apps/building/list",
 },
 ];
