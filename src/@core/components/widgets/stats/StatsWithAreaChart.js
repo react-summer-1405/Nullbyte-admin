@@ -24,10 +24,21 @@ const StatsWithAreaChart = (props) => {
     type,
     height,
     className,
+    cardBackground,
     ...rest
   } = props;
   return (
-    <Card {...rest}>
+    <Card
+      {...rest}
+      className={classnames("technology-stats-card", className)}
+      style={{
+        height: "250px",
+        minHeight: "250px",
+        maxHeight: "250px",
+        flex: "0 0 250px",
+        backgroundColor: cardBackground,
+      }}
+    >
       <CardBody
         className={classnames("pb-0", {
           [className]: className,

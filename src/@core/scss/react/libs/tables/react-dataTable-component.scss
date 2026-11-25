@@ -1,8 +1,10 @@
+
 @import '../../../base/bootstrap-extended/include';
 @import '../../../base/components/include';
 
 .react-dataTable {
   border-radius: 0;
+
   .rdt_TableHead {
     .rdt_TableHeadRow {
       background-color: $table-head-bg;
@@ -13,19 +15,23 @@
 
       .rdt_TableCol {
         padding: 0.72rem 1.5rem;
+
         .rdt_TableCol_Sortable {
           color: $body-color;
           font-weight: bold;
           font-style: 0.857rem;
           letter-spacing: 0.5px;
           text-transform: uppercase;
+
           &:hover {
             opacity: 1;
           }
+
           span {
             margin-left: 0.35rem;
           }
         }
+
         &:first-child {
           .form-check {
             transform: translateX(-10px);
@@ -38,6 +44,7 @@
   .rdt_TableBody {
     .rdt_TableRow {
       color: $body-color;
+
       .rdt_TableCell {
         height: 53px;
         padding: 0.72rem 1.5rem;
@@ -76,6 +83,7 @@
     .rdt_TableHead .rdt_TableHeadRow .rdt_TableCol:first-child .form-check {
       transform: translateX(0);
     }
+
     .rdt_TableBody .rdt_TableRow .rdt_TableCell:first-child .form-check {
       transform: translateX(10px);
     }
@@ -103,6 +111,7 @@
 .rdt_Pagination {
   select {
     min-width: 30px;
+
     &:focus,
     &:active {
       outline: 0;
@@ -116,6 +125,7 @@
 
 .dataTable-select {
   width: 5rem;
+
   &:not([multiple='multiple']) {
     margin-left: 0.25rem;
     margin-right: 0.25rem;
@@ -135,6 +145,7 @@
     .hlidmt {
       background-color: $theme-dark-card-bg;
     }
+
     .khKjDK {
       background-color: $theme-dark-card-bg;
       color: $theme-dark-body-color;
@@ -149,16 +160,20 @@
         background-color: $theme-dark-card-bg;
       }
     }
+
     .rdt_TableHead {
       .rdt_TableHeadRow {
         background-color: $theme-dark-table-header-bg;
         border-color: $theme-dark-border-color;
+
         .rdt_TableCol {
           color: $theme-dark-body-color;
+
           div[role='button'] {
             color: $theme-dark-body-color;
           }
         }
+
         .rdt_TableCol_Sortable {
           color: $theme-dark-headings-color;
 
@@ -168,31 +183,48 @@
         }
       }
     }
+
     .rdt_TableBody {
-      .expandable-content {
-        background-color: $theme-dark-table-bg;
-        color: $theme-dark-body-color;
+      .rdt_ExpanderRow {
+        background-color: $theme-dark-table-bg !important;
+        color: $theme-dark-body-color !important;
+
+        .expandable-content {
+          background-color: $theme-dark-table-bg !important;
+          color: $theme-dark-body-color !important;
+
+          p,
+          span {
+            color: $theme-dark-body-color !important;
+          }
+        }
       }
+
       .rdt_TableRow {
         background-color: $theme-dark-table-bg;
         color: $theme-dark-body-color;
         border-color: $theme-dark-border-color;
+
         .rdt_TableCell {
           color: $theme-dark-body-color;
+
           .column-action {
             svg {
               stroke: $theme-dark-body-color;
             }
           }
         }
+
         button {
           &:hover:not(:disabled) {
             background-color: $theme-dark-body-bg;
           }
+
           svg {
             color: $theme-dark-body-color;
           }
         }
+
         .permissions-actions {
           button:hover {
             background-color: transparent;
@@ -200,6 +232,7 @@
         }
       }
     }
+
     .rdt_Pagination {
       color: $theme-dark-body-color;
       border-color: $theme-dark-border-color;
@@ -214,10 +247,12 @@
   .rdt_Pagination {
     color: $theme-dark-body-color;
     background-color: $theme-dark-card-bg;
+
     button {
       svg {
         fill: $theme-dark-body-color;
       }
+
       &[disabled] svg {
         fill: $theme-dark-text-muted-color;
       }
