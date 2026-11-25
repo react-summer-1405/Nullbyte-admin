@@ -26,6 +26,14 @@ const TemplateTitle = "%s - Vuexy React Admin Template";
 const DefaultRoute = "/home";
 
 const Home = lazy(() => import("../../pages/Home"));
+const CourseManagement = lazy(() => import("../../pages/CourseManagement"));
+const TechnologyManagement = lazy(() => import("../../pages/TechnologyManagement"));
+const StatusManagement = lazy(() => import("../../pages/StatusManagement"));
+const CourseLevelManagement = lazy(() => import("../../pages/CourseLevelManagement"));
+const NewsManagement = lazy(() => import("../../pages/newsManagement/NewsManagement"));
+const AddNews = lazy(() => import("../../pages/newsManagement/AddNewsPage"));
+const EditNews = lazy(() => import("../../pages/newsManagement/EditNewsPage"));
+const NewsCategory = lazy(() => import("../../pages/newsManagement/NewsCategoryPage"));
 const SecondPage = lazy(() => import("../../pages/SecondPage"));
 const Login = lazy(() => import("../../pages/Login"));
 const Register = lazy(() => import("../../pages/Register"));
@@ -45,6 +53,38 @@ const Routes = [
   {
     path: "/home",
     element: <Home />,
+  },
+  {
+    path: "/CourseManagement",
+    element: <CourseManagement />,
+  },
+  {
+    path: "/TechnologyManagement",
+    element: <TechnologyManagement />,
+  },
+  {
+    path: "/StatusManagement",
+    element: <StatusManagement />,
+  },
+  {
+    path: "/CourseLevelManagement",
+    element: <CourseLevelManagement />,
+  },
+  {
+    path: "/NewsManagement",
+    element: <NewsManagement />,
+  },
+  {
+    path: "/AddNews",
+    element: <AddNews />,
+  },
+  {
+    path: "/EditNews/:id",
+    element: <EditNews />,
+  },
+  {
+    path: "/NewsCategory",
+    element: <NewsCategory />,
   },
   {
     path: "/sample",
@@ -133,7 +173,7 @@ const MergeLayoutRoutes = (layout, defaultLayout) => {
             // eslint-disable-next-line multiline-ternary
             isObjEmpty(route.element.props) && isBlank === false
               ? // eslint-disable-next-line multiline-ternary
-                LayoutWrapper
+              LayoutWrapper
               : Fragment;
 
           route.element = (

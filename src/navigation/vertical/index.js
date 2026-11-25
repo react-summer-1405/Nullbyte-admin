@@ -8,16 +8,66 @@ export default [
     navLink: "/home",
   },
   {
+    id: "courseManagement",
+    title: "مدیریت دوره‌ ها",
+    icon: <Airplay size={20} />,
+    children: [
+      {
+        id: "courseList",
+        title: "لیست دوره‌ ها",
+        icon: <Circle size={12} />,
+        navLink: "/CourseManagement",
+      },
+      {
+        id: "technologyManagement",
+        title: "مدیریت تکنولوژی‌ ها",
+        icon: <Circle size={12} />,
+        navLink: "/TechnologyManagement",
+      },
+      {
+        id: "statusManagement",
+        title: "مدیریت وضعیت دوره‌ ها",
+        icon: <Circle size={12} />,
+        navLink: "/StatusManagement",
+      },
+      {
+        id: "courseLevelManagement",
+        title: "مدیریت سطح دوره‌ ها",
+        icon: <Circle size={12} />,
+        navLink: "/CourseLevelManagement",
+      },
+    ],
+  },
+  {
+    id: "newsManagement",
+    title: "مدیریت اخبار",
+    icon: <Airplay size={20} />,
+    children: [
+      {
+        id: "newsList",
+        title: "لیست اخبار",
+        icon: <Circle size={12} />,
+        navLink: "/NewsManagement",
+      },
+      
+      {
+        id: "addNews",
+        title: "افزودن خبر",
+        icon: <Circle size={12} />,
+        navLink: "/AddNews",
+      },
+    ],
+  },
+  {
     id: "secondPage",
     title: "Second Page",
     icon: <Mail size={20} />,
     navLink: "/second-page",
   },
   {
-    id: "smaplePage",
+    id: "samplePage",
     title: "Sample Page",
     icon: <Airplay size={20} />,
-    // navLink: "/sample",
     children: [
       {
         id: "invoiceList",
