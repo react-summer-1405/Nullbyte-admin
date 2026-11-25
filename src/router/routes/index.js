@@ -42,6 +42,8 @@ const Error = lazy(() => import("../../pages/Error"));
 const Sample = lazy(() => import("../../pages/Sample"));
 const UserList = lazy(() => import("../../views/apps/user/list"));
 const UserView = lazy(() => import('../../views/apps/user/view'))
+const BuildingsList = lazy(() => import('../../views/apps/building/list'))
+
 
 // ** Merge Routes
 const Routes = [
@@ -101,6 +103,10 @@ const Routes = [
   {
   path: '/apps/user/view/:id',
   element: <UserView />
+},
+{
+  path: '/apps/building/list',
+  element: <BuildingsList />
 },
   {
     path: "/login",

@@ -107,7 +107,7 @@ export const columns = (onOpenAccess, onOpenAnnouncement, onOpenDelete) => [
   {
     name: "نقش",
     sortable: true,
-    minWidth: "125px",
+    minWidth: "140px",
     sortField: "role",
     selector: (row) => row.role,
     cell: (row) => renderRole(row),
@@ -120,7 +120,7 @@ export const columns = (onOpenAccess, onOpenAnnouncement, onOpenDelete) => [
   },
   {
     name: "	تاریخ ثبت‌نام",
-    minWidth: "180px",
+    minWidth: "120px",
     selector: (row) => row.insertDate,
     cell: (row) => (
       <span>
@@ -132,7 +132,7 @@ export const columns = (onOpenAccess, onOpenAnnouncement, onOpenDelete) => [
   },
   {
     name: "وضعیت",
-    minWidth: "100px",
+    minWidth: "50px",
     sortable: true,
     sortField: "status",
     selector: (row) => row.status,
@@ -151,7 +151,7 @@ export const columns = (onOpenAccess, onOpenAnnouncement, onOpenDelete) => [
 
   {
     name: "عملیات",
-    minWidth: "150px",
+    minWidth: "100px",
     cell: (row) => (
       <div className="d-flex align-items-center gap-1">
         <Link

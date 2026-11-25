@@ -1,19 +1,20 @@
-// ** Router imports
-import { useRoutes } from "react-router-dom";
 
-// ** GetRoutes
+import {
+  useRoutes,
+  useLocation,
+  matchRoutes,
+} from "react-router-dom";
+
 import { getRoutes } from "./routes";
-
-// ** Hooks Imports
 import { useLayout } from "@hooks/useLayout";
 
 const Router = () => {
-  // ** Hooks
   const { layout } = useLayout();
+  const location = useLocation();
 
   const allRoutes = getRoutes(layout);
 
-  const routes = useRoutes([...allRoutes]);
+  const routes = useRoutes(allRoutes);
 
   return routes;
 };
