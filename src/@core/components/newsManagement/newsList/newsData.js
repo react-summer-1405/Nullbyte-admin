@@ -60,7 +60,9 @@ export const getColumns = (navigate) => [
 
           <small className="d-block text-muted">
             {row.miniDescribe
-              ? `${row.miniDescribe.slice(0, 70)}${row.miniDescribe.length > 70 ? "..." : ""}`
+              ? `${row.miniDescribe.slice(0, 70)}${
+                  row.miniDescribe.length > 70 ? "..." : ""
+                }`
               : "توضیحاتی ثبت نشده است"}
           </small>
         </div>
@@ -110,7 +112,10 @@ export const getColumns = (navigate) => [
         row.active === "true";
 
       return (
-        <Badge color={isActive ? "light-success" : "light-danger"} pill>
+        <Badge
+          color={isActive ? "light-success" : "light-danger"}
+          pill
+        >
           {isActive ? "فعال" : "غیرفعال"}
         </Badge>
       );
@@ -119,43 +124,61 @@ export const getColumns = (navigate) => [
   {
     name: <strong style={{ fontSize: "14px" }}>عملیات</strong>,
     allowOverflow: true,
-    minWidth: "120px",
+    minWidth: "140px",
     cell: (row) => (
       <div className="d-flex align-items-center">
         <UncontrolledDropdown>
-          <DropdownToggle className="pe-1" tag="span">
-            <MoreVertical size={15} style={{ cursor: "pointer" }} />
+          <DropdownToggle
+            className="pe-1"
+            tag="span"
+            style={{ cursor: "pointer" }}
+          >
+            <MoreVertical size={15} />
           </DropdownToggle>
 
           <DropdownMenu end>
             <DropdownItem
-              tag="a"
-              href="/"
               className="w-100"
-              onClick={(e) => e.preventDefault()}
+              onClick={() => navigate(`/NewsDetails/${row.id}`)}
             >
-              <FileText size={15} style={{ cursor: "pointer" }} />
-              <span className="align-middle ms-50">جزئیات</span>
+              <FileText size={15} />
+              <span className="align-middle ms-50">
+                جزئیات
+              </span>
             </DropdownItem>
 
             <DropdownItem
-              tag="a"
-              href="/"
               className="w-100"
-              onClick={(e) => e.preventDefault()}
+              onClick={() => navigate(`/EditNews/${row.id}`)}
             >
-              <Archive size={15} style={{ cursor: "pointer" }} />
-              <span className="align-middle ms-50">بایگانی</span>
+              <Edit size={15} />
+              <span className="align-middle ms-50">
+                ویرایش
+              </span>
             </DropdownItem>
 
             <DropdownItem
-              tag="a"
-              href="/"
               className="w-100"
-              onClick={(e) => e.preventDefault()}
+              onClick={() => {
+                console.log("بایگانی خبر:", row.id);
+              }}
             >
-              <Trash size={15} style={{ cursor: "pointer" }} />
-              <span className="align-middle ms-50">حذف</span>
+              <Archive size={15} />
+              <span className="align-middle ms-50">
+                بایگانی
+              </span>
+            </DropdownItem>
+
+            <DropdownItem
+              className="w-100 text-danger"
+              onClick={() => {
+                console.log("حذف خبر:", row.id);
+              }}
+            >
+              <Trash size={15} />
+              <span className="align-middle ms-50">
+                حذف
+              </span>
             </DropdownItem>
           </DropdownMenu>
         </UncontrolledDropdown>
