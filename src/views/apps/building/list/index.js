@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import ReactPaginate from "react-paginate";
 import {
   Row,
   Col,
@@ -30,6 +31,7 @@ import { getBuildings, updateBuildingStatus } from "../store";
 import BuildingDetailsModal from "./BuildingDetailsModal";
 import EditBuildingModal from "./EditBuildingModal";
 import AddBuildingModal from "./AddBuildingModal";
+import "@styles/react/libs/tables/react-dataTable-component.scss";
 
 const BuildingsList = () => {
   const dispatch = useDispatch();
@@ -352,30 +354,22 @@ const BuildingsList = () => {
                   ساختمانی یافت نشد.
                 </p>
               )}
-              <div className="d-flex justify-content-between align-items-center mt-2">
-                <span className="text-muted">
-                  صفحه {currentPage} از {totalPages}
-                </span>
-
-                <div className="d-flex gap-1">
-                  <Button
-                    color="primary"
-                    outline
-                    disabled={currentPage === 1}
-                    onClick={() => setCurrentPage((page) => page - 1)}
-                  >
-                    قبلی
-                  </Button>
-
-                  <Button
-                    color="primary"
-                    outline
-                    disabled={currentPage >= totalPages}
-                    onClick={() => setCurrentPage((page) => page + 1)}
-                  >
-                    بعدی
-                  </Button>
-                </div>
+              <div className="d-flex justify-content-end mt-2">
+                <ReactPaginate
+                  previousLabel=""
+                  nextLabel=""
+                  pageCount={totalPages}
+                  activeClassName="active"
+                  forcePage={Math.min(currentPage - 1, totalPages - 1)}
+                  onPageChange={({ selected }) => setCurrentPage(selected + 1)}
+                  pageClassName="page-item"
+                  pageLinkClassName="page-link"
+                  previousClassName="page-item prev"
+                  previousLinkClassName="page-link"
+                  nextClassName="page-item next"
+                  nextLinkClassName="page-link"
+                  containerClassName="pagination react-paginate justify-content-end my-2 pe-1"
+                />
               </div>
             </CardBody>
           </Card>

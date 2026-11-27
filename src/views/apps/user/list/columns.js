@@ -187,13 +187,10 @@ export const columns = (onOpenAccess, onOpenAnnouncement, onOpenDelete) => [
               <Bell size={14} className="me-50" />
               <span className="align-middle">ارسال اعلان</span>
             </DropdownItem>
-           <DropdownItem
-  className="w-100"
-  onClick={() => onOpenDelete(row)}
->
-  <Trash2 size={14} className="me-50" />
-  <span className="align-middle">حذف کاربر</span>
-</DropdownItem>
+            <DropdownItem className="w-100" onClick={() => onOpenDelete(row)}>
+              <Trash2 size={14} className="me-50" />
+              <span className="align-middle">حذف کاربر</span>
+            </DropdownItem>
           </DropdownMenu>
         </UncontrolledDropdown>
       </div>
