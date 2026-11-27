@@ -1,4 +1,14 @@
-import { Mail, Home, Users } from "react-feather";
+
+import {
+  Mail,
+  Home,
+  Users,
+  Airplay,
+  Circle,
+  MessageSquare,
+  BookOpen,
+  FileText,
+} from "react-feather";
 
 export default [
   {
@@ -8,15 +18,77 @@ export default [
     navLink: "/home",
   },
   {
+    id: "courseManagement",
+    title: "مدیریت دوره‌ها",
+    icon: <BookOpen size={20} />,
+    children: [
+      {
+        id: "courseList",
+        title: "لیست دوره‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/CourseManagement",
+      },
+      {
+        id: "technologyManagement",
+        title: "مدیریت تکنولوژی‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/TechnologyManagement",
+      },
+      {
+        id: "statusManagement",
+        title: "مدیریت وضعیت دوره‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/StatusManagement",
+      },
+      {
+        id: "courseLevelManagement",
+        title: "مدیریت سطح دوره‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/CourseLevelManagement",
+      },
+    ],
+  },
+  {
+    id: "newsManagement",
+    title: "مدیریت اخبار",
+    icon: <FileText size={20} />,
+    children: [
+      {
+        id: "newsList",
+        title: "لیست اخبار",
+        icon: <Circle size={12} />,
+        navLink: "/NewsManagement",
+      },
+      {
+        id: "addNews",
+        title: "افزودن خبر",
+        icon: <Circle size={12} />,
+        navLink: "/AddNews",
+      },
+    ],
+  },
+  {
+    id: "users",
+    title: "مدیریت کاربران",
+    icon: <Users size={20} />,
+    navLink: "/apps/user/list",
+  },
+  {
+    id: "buildings",
+    title: "مدیریت ساختمان‌ها",
+    icon: <Home size={20} />,
+    navLink: "/apps/building/list",
+  },
+  {
+    id: "comments",
+    title: "مدیریت دیدگاه‌ها",
+    icon: <MessageSquare size={20} />,
+    navLink: "/apps/comments/list",
+  },
+  {
     id: "secondPage",
     title: "Second Page",
     icon: <Mail size={20} />,
     navLink: "/second-page",
-  },
-  {
-    id: "users",
-    title: "Users",
-    icon: <Users size={20} />,
-    navLink: "/apps/user/list",
   },
 ];

@@ -1,4 +1,4 @@
-import { Mail, Home, Airplay, Circle ,Users  } from "react-feather";
+import { Mail, Home, Airplay, Circle ,Users,MessageSquare  } from "react-feather";
 
 export default [
   {
@@ -88,5 +88,11 @@ export default [
   title: "مدیریت ساختمان‌ها",
   icon: <Home size={20} />,
   navLink: "/apps/building/list",
+},
+{
+  id: "comments",
+  title: "مدیریت نظرات",
+  icon: <MessageSquare size={20} />,
+  navLink: "/apps/comments/list",
 },
 ];
