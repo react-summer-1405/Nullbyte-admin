@@ -41,6 +41,8 @@ const Register = lazy(() => import("../../pages/Register"));
 const ForgotPassword = lazy(() => import("../../pages/ForgotPassword"));
 const Error = lazy(() => import("../../pages/Error"));
 const Sample = lazy(() => import("../../pages/Sample"));
+const UserList = lazy(() => import("../../views/apps/user/list"));
+const UserView = lazy(() => import('../../views/apps/user/view'))
 
 // ** Merge Routes
 const Routes = [
@@ -97,6 +99,14 @@ const Routes = [
     path: "/second-page",
     element: <SecondPage />,
   },
+  {
+    path: "/apps/user/list",
+    element: <UserList />,
+  },
+  {
+  path: '/apps/user/view/:id',
+  element: <UserView />
+},
   {
     path: "/login",
     element: <Login />,
