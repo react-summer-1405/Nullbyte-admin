@@ -8,23 +8,22 @@ import {
   CardSubtitle,
   CardBody,
 } from "reactstrap";
-import { ThumbsUp, ThumbsDown } from "react-feather";
 
 const NewsLikesChart = () => {
   const { skin } = useSkin();
 
   const isDark = skin === "dark";
-
   const likes = 95;
   const dislikes = 25;
-
   const total = likes + dislikes;
+
+  const textColor = isDark ? "#b4b7bd" : "#6e6b7b";
 
   const options = {
     chart: {
       type: "donut",
       background: "transparent",
-      foreColor: isDark ? "#b4b7bd" : "#6e6b7b",
+      foreColor: textColor,
       toolbar: {
         show: false,
       },
@@ -35,14 +34,13 @@ const NewsLikesChart = () => {
     },
 
     labels: ["لایک", "دیسلایک"],
+    colors: ["#7367F0", "#FF9F43"],
 
-colors: ["#7367F0", "#FF9F43"],
     legend: {
-      show: true,
       position: "bottom",
       fontSize: "13px",
       labels: {
-        colors: isDark ? "#b4b7bd" : "#6e6b7b",
+        colors: textColor,
       },
       markers: {
         width: 10,
@@ -57,9 +55,7 @@ colors: ["#7367F0", "#FF9F43"],
 
     dataLabels: {
       enabled: true,
-      formatter(value) {
-        return `${Math.round(value)}%`;
-      },
+      formatter: (value) => `${Math.round(value)}%`,
       style: {
         fontSize: "12px",
         fontWeight: 500,
@@ -74,10 +70,8 @@ colors: ["#7367F0", "#FF9F43"],
     plotOptions: {
       pie: {
         expandOnClick: false,
-
         donut: {
           size: "70%",
-
           labels: {
             show: true,
 
@@ -85,7 +79,7 @@ colors: ["#7367F0", "#FF9F43"],
               show: true,
               fontSize: "14px",
               fontWeight: 500,
-              color: isDark ? "#b4b7bd" : "#6e6b7b",
+              color: textColor,
               offsetY: -8,
             },
 
@@ -95,9 +89,7 @@ colors: ["#7367F0", "#FF9F43"],
               fontWeight: 600,
               color: isDark ? "#f8f8f8" : "#5e5873",
               offsetY: 8,
-              formatter(value) {
-                return `${Math.round(value)}%`;
-              },
+              formatter: (value) => `${Math.round(value)}%`,
             },
 
             total: {
@@ -106,11 +98,11 @@ colors: ["#7367F0", "#FF9F43"],
               label: "مجموع تعامل",
               fontSize: "13px",
               fontWeight: 500,
-              color: isDark ? "#b4b7bd" : "#6e6b7b",
-
-              formatter() {
-                return `${Math.round((likes / total) * 100)}%`;
-              },
+              color: textColor,
+              formatter: () =>
+                total
+                  ? `${Math.round((likes / total) * 100)}%`
+                  : "0%",
             },
           },
         },
@@ -118,11 +110,9 @@ colors: ["#7367F0", "#FF9F43"],
     },
 
     tooltip: {
-      theme: isDark ? "dark" : "light",
+      theme: "dark",
       y: {
-        formatter(value) {
-          return `${value} رأی`;
-        },
+        formatter: (value) => `${value} رأی`,
       },
     },
 
@@ -145,10 +135,13 @@ colors: ["#7367F0", "#FF9F43"],
     ],
   };
 
-  const series = [likes, dislikes];
-
   return (
-    <Card>
+    <Card
+      style={{
+        backgroundColor: isDark ? "#283046" : "#fff",
+        color: isDark ? "#d0d2d6" : "#6e6b7b",
+      }}
+    >
       <CardHeader>
         <div>
           <CardTitle className="mb-75" tag="h4">
@@ -165,13 +158,11 @@ colors: ["#7367F0", "#FF9F43"],
         <div dir="rtl">
           <Chart
             options={options}
-            series={series}
+            series={[likes, dislikes]}
             type="donut"
             height={350}
           />
         </div>
-
-
       </CardBody>
     </Card>
   );

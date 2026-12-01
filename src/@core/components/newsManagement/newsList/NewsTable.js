@@ -2,39 +2,98 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSkin } from "@hooks/useSkin";
-import { getColumns } from "./newsData";
-
 import ReactPaginate from "react-paginate";
+import DataTable from "react-data-table-component";
 import {
+  Activity,
+  BookOpen,
   ChevronDown,
   Plus,
-  BookOpen,
-  Activity,
   Slash,
 } from "react-feather";
-
-import DataTable from "react-data-table-component";
-
 import {
+  Button,
   Card,
   CardBody,
-  CardTitle,
   CardText,
-  Row,
+  CardTitle,
   Col,
   Input,
   Label,
-  Button,
+  Row,
 } from "reactstrap";
 
 import { getNews } from "../../../services/newsService";
+import { getColumns } from "./newsData";
+
+const PAGE_SIZE_FOR_STATS = 100;
+
+const isNewsActive = (news) =>
+  news.active === true ||
+  news.active === 1 ||
+  news.active === "true";
+
+const getTableStyles = (skin) => {
+  const isDark = skin === "dark";
+  const backgroundColor = isDark ? "#283046" : "#fff";
+  const headerBackground = isDark ? "#343d55" : "#f3f2f7";
+  const textColor = isDark ? "#d0d2d6" : "#6e6b7b";
+
+  return {
+    table: {
+      style: { backgroundColor },
+    },
+    headRow: {
+      style: { backgroundColor: headerBackground },
+    },
+    headCells: {
+      style: {
+        backgroundColor: headerBackground,
+        color: isDark ? "#d0d2d6" : "#5e5873",
+      },
+    },
+    rows: {
+      style: {
+        backgroundColor,
+        color: textColor,
+        borderBottomColor: isDark ? "#3b4253" : "#ebe9f1",
+      },
+    },
+    cells: {
+      style: { backgroundColor, color: textColor },
+    },
+    noData: {
+      style: { backgroundColor, color: textColor },
+    },
+  };
+};
+
+const NewsStatCard = ({ title, value, icon: Icon, style }) => (
+  <Card style={style}>
+    <CardBody className="d-flex align-items-center justify-content-between">
+      <div className="avatar bg-light-primary">
+        <div className="avatar-content">
+          <Icon size={20} className="text-primary" />
+        </div>
+      </div>
+
+      <div dir="ltr">
+        <CardText className="fw-bolder fs-3 mb-0 text-body">
+          {value.toLocaleString("fa-IR")}
+        </CardText>
+        <CardTitle tag="h6" className="mb-1 text-muted">
+          {title}
+        </CardTitle>
+      </div>
+    </CardBody>
+  </Card>
+);
 
 const NewsTable = () => {
   const { skin } = useSkin();
   const navigate = useNavigate();
-  const columns = getColumns(navigate);
 
-  const [data, setData] = useState([]);
+  const [news, setNews] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
   const [currentPage, setCurrentPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
@@ -47,45 +106,10 @@ const NewsTable = () => {
     inactive: 0,
   });
 
-  const customStyles = {
-    table: {
-      style: {
-        backgroundColor: skin === "dark" ? "#283046" : "#fff",
-      },
-    },
-    headRow: {
-      style: {
-        backgroundColor: skin === "dark" ? "#343d55" : "#f3f2f7",
-      },
-    },
-    headCells: {
-      style: {
-        backgroundColor: skin === "dark" ? "#343d55" : "#f3f2f7",
-        color: skin === "dark" ? "#d0d2d6" : "#5e5873",
-      },
-    },
-    rows: {
-      style: {
-        backgroundColor: skin === "dark" ? "#283046" : "#fff",
-        color: skin === "dark" ? "#d0d2d6" : "#6e6b7b",
-        borderBottomColor: skin === "dark" ? "#3b4253" : "#ebe9f1",
-      },
-    },
-    cells: {
-      style: {
-        backgroundColor: skin === "dark" ? "#283046" : "#fff",
-        color: skin === "dark" ? "#d0d2d6" : "#6e6b7b",
-      },
-    },
-    noData: {
-      style: {
-        backgroundColor: skin === "dark" ? "#283046" : "#fff",
-        color: skin === "dark" ? "#d0d2d6" : "#6e6b7b",
-      },
-    },
-  };
+  const columns = getColumns(navigate);
+  const customStyles = getTableStyles(skin);
 
-  const statCardStyle = {
+  const cardStyle = {
     backgroundColor: skin === "dark" ? "#283046" : "#fff",
     height: "90px",
   };
@@ -93,10 +117,10 @@ const NewsTable = () => {
   useEffect(() => {
     let isMounted = true;
 
-    const fetchNews = async () => {
-      try {
-        setLoading(true);
+    const loadNews = async () => {
+      setLoading(true);
 
+      try {
         const response = await getNews(
           currentPage + 1,
           rowsPerPage,
@@ -105,7 +129,7 @@ const NewsTable = () => {
 
         if (!isMounted) return;
 
-        setData(response.data.news || []);
+        setNews(response.data.news || []);
         setTotalCount(response.data.totalCount || 0);
       } catch (error) {
         console.error("خطا در دریافت اخبار:", error);
@@ -116,7 +140,7 @@ const NewsTable = () => {
       }
     };
 
-    fetchNews();
+    loadNews();
 
     return () => {
       isMounted = false;
@@ -126,37 +150,38 @@ const NewsTable = () => {
   useEffect(() => {
     let isMounted = true;
 
-    const fetchNewsStats = async () => {
+    const loadNewsStats = async () => {
       try {
-        const pageSize = 100;
+        const firstResponse = await getNews(
+          1,
+          PAGE_SIZE_FOR_STATS,
+          ""
+        );
 
-        const firstResponse = await getNews(1, pageSize, "");
-        const firstPageNews = firstResponse.data.news || [];
+        const firstNews = firstResponse.data.news || [];
         const total = firstResponse.data.totalCount || 0;
+        const pageCount = Math.ceil(
+          total / PAGE_SIZE_FOR_STATS
+        );
 
-        const totalPages = Math.ceil(total / pageSize);
+        const requests = [];
 
-        const remainingRequests = [];
-
-        for (let page = 2; page <= totalPages; page++) {
-          remainingRequests.push(getNews(page, pageSize, ""));
+        for (let page = 2; page <= pageCount; page++) {
+          requests.push(
+            getNews(page, PAGE_SIZE_FOR_STATS, "")
+          );
         }
 
-        const remainingResponses = await Promise.all(remainingRequests);
+        const responses = await Promise.all(requests);
 
         const allNews = [
-          ...firstPageNews,
-          ...remainingResponses.flatMap(
+          ...firstNews,
+          ...responses.flatMap(
             (response) => response.data.news || []
           ),
         ];
 
-        const active = allNews.filter(
-          (news) =>
-            news.active === true ||
-            news.active === 1 ||
-            news.active === "true"
-        ).length;
+        const active = allNews.filter(isNewsActive).length;
 
         if (isMounted) {
           setNewsStats({
@@ -170,19 +195,24 @@ const NewsTable = () => {
       }
     };
 
-    fetchNewsStats();
+    loadNewsStats();
 
     return () => {
       isMounted = false;
     };
   }, []);
 
-  const handleFilter = (e) => {
-    setSearchValue(e.target.value);
+  const handleSearch = (event) => {
+    setSearchValue(event.target.value);
     setCurrentPage(0);
   };
 
-  const handlePagination = (page) => {
+  const handleRowsPerPageChange = (event) => {
+    setRowsPerPage(Number(event.target.value));
+    setCurrentPage(0);
+  };
+
+  const handlePageChange = (page) => {
     setCurrentPage(page.selected);
   };
 
@@ -191,7 +221,7 @@ const NewsTable = () => {
       previousLabel=""
       nextLabel=""
       forcePage={currentPage}
-      onPageChange={handlePagination}
+      onPageChange={handlePageChange}
       pageCount={Math.ceil(totalCount / rowsPerPage)}
       breakLabel="..."
       pageRangeDisplayed={2}
@@ -211,65 +241,32 @@ const NewsTable = () => {
 
   return (
     <>
-      <Row className="">
+      <Row>
         <Col md="4" sm="12">
-          <Card style={statCardStyle}>
-            <CardBody className="d-flex align-items-center justify-content-between">
-              <div className="avatar bg-light-primary">
-                <div className="avatar-content">
-                  <BookOpen size={20} className="text-primary" />
-                </div>
-              </div>
-              <div dir="ltr">
-                <CardText className="fw-bolder fs-3 mb-0 text-body">
-                  {newsStats.total.toLocaleString("fa-IR")}
-                </CardText>
-                <CardTitle tag="h6" className="mb-1 text-muted">
-                  مجموع اخبار و مقالات
-                </CardTitle>
-              </div>
-            </CardBody>
-          </Card>
+          <NewsStatCard
+            title="مجموع اخبار و مقالات"
+            value={newsStats.total}
+            icon={BookOpen}
+            style={cardStyle}
+          />
         </Col>
 
         <Col md="4" sm="12">
-          <Card style={statCardStyle}>
-            <CardBody className="d-flex align-items-center justify-content-between">
-              <div className="avatar bg-light-primary">
-                <div className="avatar-content">
-                  <Activity size={20} className="text-primary" />
-                </div>
-              </div>
-              <div dir="ltr">
-                <CardText className="fw-bolder fs-3 mb-0 text-body">
-                  {newsStats.active.toLocaleString("fa-IR")}
-                </CardText>
-                <CardTitle tag="h5" className="mb-1 text-muted">
-                  اخبار و مقالات فعال
-                </CardTitle>
-              </div>
-            </CardBody>
-          </Card>
+          <NewsStatCard
+            title="اخبار و مقالات فعال"
+            value={newsStats.active}
+            icon={Activity}
+            style={cardStyle}
+          />
         </Col>
 
         <Col md="4" sm="12">
-          <Card style={statCardStyle}>
-            <CardBody className="d-flex align-items-center justify-content-between">
-              <div className="avatar bg-light-primary">
-                <div className="avatar-content">
-                  <Slash size={20} className="text-primary" />
-                </div>
-              </div>
-              <div dir="ltr">
-                <CardText className="fw-bolder fs-3 mb-0 text-body">
-                  {newsStats.inactive.toLocaleString("fa-IR")}
-                </CardText>
-                <CardTitle tag="h5" className="mb-1 text-muted">
-                  اخبار و مقالات غیرفعال
-                </CardTitle>
-              </div>
-            </CardBody>
-          </Card>
+          <NewsStatCard
+            title="اخبار و مقالات غیرفعال"
+            value={newsStats.inactive}
+            icon={Slash}
+            style={cardStyle}
+          />
         </Col>
       </Row>
 
@@ -279,7 +276,11 @@ const NewsTable = () => {
         }}
       >
         <Row className="align-items-end justify-content-between mx-0 mb-1">
-          <Col md="4" sm="12" className="d-flex align-items-end gap-1 mt-1">
+          <Col
+            md="4"
+            sm="12"
+            className="d-flex align-items-end gap-1 mt-1"
+          >
             <div className="d-flex align-items-center gap-1 flex-grow-1">
               <Label for="search-input">جست‌وجو</Label>
 
@@ -289,7 +290,7 @@ const NewsTable = () => {
                 bsSize="sm"
                 placeholder="جست‌وجوی مقاله..."
                 value={searchValue}
-                onChange={handleFilter}
+                onChange={handleSearch}
               />
             </div>
 
@@ -318,10 +319,7 @@ const NewsTable = () => {
               bsSize="md"
               className="form-select"
               value={rowsPerPage}
-              onChange={(e) => {
-                setRowsPerPage(Number(e.target.value));
-                setCurrentPage(0);
-              }}
+              onChange={handleRowsPerPageChange}
             >
               <option value={10}>10</option>
               <option value={25}>25</option>
@@ -334,7 +332,7 @@ const NewsTable = () => {
         <div className="react-dataTable">
           <DataTable
             noHeader
-            data={data}
+            data={news}
             columns={columns}
             customStyles={customStyles}
             className="react-dataTable"

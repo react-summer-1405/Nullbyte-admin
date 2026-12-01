@@ -41,7 +41,7 @@ import "./assets/scss/style.scss";
 
 // ** Service Worker
 import * as serviceWorker from "./serviceWorker";
-
+import "../src/@core/assets/fonts/fonts.css";
 // ** Lazy load app
 const LazyApp = lazy(() => import("./App"));
 

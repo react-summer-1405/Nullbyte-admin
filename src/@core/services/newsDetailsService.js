@@ -16,4 +16,33 @@ export const activeDeactiveNews = (id, active) => {
   return api.put("/News/ActiveDeactiveNews", formData);
 };
 
+export const getNewsComments = async (newsId) => {
+  const response = await api.get("/News/GetAdminNewsComments", {
+    params: {
+      NewsId: newsId,
+    },
+  });
+
+  return response.data;
+};
+
+export const getNewsReplies = async (commentId) => {
+  const response = await api.get("/News/GetRepliesComments", {
+    params: {
+      Id: commentId,
+    },
+  });
+
+  return response.data;
+};
+
+export const createNewsReplyComment = async (replyData) => {
+  const response = await api.post(
+    "/News/CreateNewsReplyComment",
+    replyData
+  );
+
+  return response.data;
+};
+
 export default getNewsDetails;
