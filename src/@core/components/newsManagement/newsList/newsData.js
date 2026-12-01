@@ -3,6 +3,7 @@ import Avatar from "@components/avatar";
 import {
   MoreVertical,
   Edit,
+  Eye,
   FileText,
   Archive,
   Trash,
@@ -126,62 +127,12 @@ export const getColumns = (navigate) => [
     allowOverflow: true,
     minWidth: "140px",
     cell: (row) => (
-      <div className="d-flex align-items-center">
-        <UncontrolledDropdown>
-          <DropdownToggle
-            className="pe-1"
-            tag="span"
-            style={{ cursor: "pointer" }}
-          >
-            <MoreVertical size={15} />
-          </DropdownToggle>
-
-          <DropdownMenu end>
-            <DropdownItem
-              className="w-100"
-              onClick={() => navigate(`/NewsDetails/${row.id}`)}
-            >
-              <FileText size={15} />
-              <span className="align-middle ms-50">
-                جزئیات
-              </span>
-            </DropdownItem>
-
-            <DropdownItem
-              className="w-100"
-              onClick={() => navigate(`/EditNews/${row.id}`)}
-            >
-              <Edit size={15} />
-              <span className="align-middle ms-50">
-                ویرایش
-              </span>
-            </DropdownItem>
-
-            <DropdownItem
-              className="w-100"
-              onClick={() => {
-                console.log("بایگانی خبر:", row.id);
-              }}
-            >
-              <Archive size={15} />
-              <span className="align-middle ms-50">
-                بایگانی
-              </span>
-            </DropdownItem>
-
-            <DropdownItem
-              className="w-100 text-danger"
-              onClick={() => {
-                console.log("حذف خبر:", row.id);
-              }}
-            >
-              <Trash size={15} />
-              <span className="align-middle ms-50">
-                حذف
-              </span>
-            </DropdownItem>
-          </DropdownMenu>
-        </UncontrolledDropdown>
+      <div className="d-flex align-items-center gap-1">
+        
+        <Eye size={15} 
+              style={{ cursor: "pointer" }}
+              onClick={() => navigate(`/NewsDetails/${row.id}`)}/>
+              
 
         <Edit
           size={15}
