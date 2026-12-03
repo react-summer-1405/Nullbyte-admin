@@ -1,4 +1,7 @@
 const convertDate = (date) => {
+  if (!date) {
+    return "";
+  }
   const newDate = new Date(date);
   var dateFormat = Intl.DateTimeFormat("fa").format(newDate);
 
@@ -20,6 +23,7 @@ const option = {
   12: "اسفند",
 };
 const convertDate2 = (date) => {
+  if (!date) return "";
   const toEnglishDigits = (str) =>
     str.replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
   const [year, month, day] = convertDate(date).split("/");

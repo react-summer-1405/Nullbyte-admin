@@ -36,6 +36,10 @@ const Sample = lazy(() => import("../../pages/Sample"));
 const CourseCreation = lazy(() =>
   import("../../pages/courseCreation/CourseCreation"),
 );
+const CourseDetail = lazy(() =>
+  import("../../pages/courseDetail/CourseDetail"),
+);
+const Preview = lazy(() => import("../../pages/courseDetail/Preview"));
 // ** Merge Routes
 const Routes = [
   {
@@ -48,6 +52,11 @@ const Routes = [
     element: <Home />,
   },
   { path: "/courses/add", element: <CourseCreation /> },
+  {
+    path: "/courses/detail",
+    element: <CourseDetail />,
+    children: [{ path: "preview", elements: <Preview /> }],
+  },
   {
     path: "/sample",
     element: <Sample />,
