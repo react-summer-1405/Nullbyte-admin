@@ -61,7 +61,7 @@ const ReplyComment = ({ row }) => {
   const [formModal, setFormModal] = useState(false);
   const toggle = () => setFormModal((prev) => !prev);
   return (
-    <div dir="rtl" className="demo-inline-spacing">
+    <div dir="rtl" className="">
       <div>
         <Send
           id={`send-tooltip-${row.id}`}

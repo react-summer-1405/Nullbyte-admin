@@ -13,26 +13,37 @@ import {
   FormFeedback,
 } from "reactstrap";
 import * as Yup from "yup";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { replyCommnet } from "../../../core/Post";
 import toast from "react-hot-toast";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { getCourseGroupe } from "../../../core/Get";
-import { updateCourseGroupe } from "../../../core/Put";
+import { getAllAssistants, getCourseGroupe } from "../../../core/Get";
+import { changeAssistance, updateCourseGroupe } from "../../../core/Put";
+import Select from "react-select";
 
 const EditAssistant = ({ row }) => {
   const defaultValues = {
-    groupeName: row.groupeName ? row.groupName : "",
-    capacity: row.groupeCapacity ? row.groupeCapacity : "",
+    assistant: row.userId ? { id: row.id, userId: row.userId } : null,
   };
-
+  const queryClient = useQueryClient();
+  const { data: allAssistance } = useQuery({
+    queryKey: ["allAssistance"],
+    queryFn: getAllAssistants,
+  });
+  const assistanceResponse = allAssistance ?? [];
+  const assistanceOption = assistanceResponse.map((values) => {
+    return {
+      value: { id: values.id, userId: values.userId },
+      label: values.assistanceName,
+    };
+  });
   const { mutate, isPending, isSuccess } = useMutation({
-    mutationFn: updateCourseGroupe,
+    mutationFn: changeAssistance,
   });
   const ReplySchema = Yup.object({
-    groupeName: Yup.string().required("نمی تواند خالی باشد"),
-    capacity: Yup.string().required("نمی تواند خالی باشد"),
+    id: Yup.mixed().required(),
+    userId: Yup.mixed().required(),
   });
 
   const {
@@ -44,18 +55,19 @@ const EditAssistant = ({ row }) => {
     resolver: yupResolver(ReplySchema),
   });
   const handleReply = (values) => {
+    console.log("values:", values);
     const loading = toast.loading("درحال ذخیره تغییرات...");
     mutate(
       {
-        CourseId: row.CourseId,
-        Id: row.id,
-        GroupName: values.groupeName,
-        GroupCapacity: Number(values.capacity),
+        courseId: row.courseId,
+        id: values.assistant.id,
+        userId: values.assistant.userId,
       },
       {
         onSuccess: (response) => {
           toast.dismiss(loading);
           toast.success(response.data.message);
+          queryClient.invalidateQueries({ queryKey: ["assistans"] });
         },
         onError: (error) => {
           toast.dismiss(loading);
@@ -68,7 +80,7 @@ const EditAssistant = ({ row }) => {
   const [formModal, setFormModal] = useState(false);
   const toggle = () => setFormModal((prev) => !prev);
   return (
-    <div dir="rtl" className="demo-inline-spacing">
+    <div dir="rtl" className="">
       <div>
         <Edit
           id={`send-tooltip-${row.id}`}
@@ -77,7 +89,7 @@ const EditAssistant = ({ row }) => {
           onClick={toggle}
         />
         <UncontrolledTooltip placement="top" target={`send-tooltip-${row.id}`}>
-          ویرایش گروه
+          ویرایش دستیار
         </UncontrolledTooltip>
         <Modal
           isOpen={formModal}
@@ -85,7 +97,7 @@ const EditAssistant = ({ row }) => {
           className="modal-dialog-centered"
         >
           <ModalHeader toggle={() => setFormModal(!formModal)}>
-            ویرایش گروه
+            ویرایش دستیار
           </ModalHeader>
           <ModalBody>
             <Form
@@ -94,18 +106,20 @@ const EditAssistant = ({ row }) => {
             >
               <div className="mb-2">
                 <Label className="form-label" for="email">
-                  نام گروه
+                  نام دستیار
                 </Label>
                 <Controller
                   control={control}
-                  name="groupeName"
+                  name="userId"
                   render={({ field }) => {
                     return (
-                      <Input
-                        type="text"
-                        id="groupeName"
-                        onChange={field.onChange}
-                        {...field}
+                      <Select
+                        isClearable={false}
+                        name={`userId`}
+                        options={assistanceOption}
+                        className="react-select"
+                        classNamePrefix="select"
+                        onChange={(value) => field.onChange(value.value)}
                       />
                     );
                   }}
@@ -114,35 +128,15 @@ const EditAssistant = ({ row }) => {
                   <FormFeedback>{errors.groupeName.message}</FormFeedback>
                 )}
               </div>
-              <div className="mb-2">
-                <Label className="form-label" for="password">
-                  ظرفیت گروه
-                </Label>
-                <Controller
-                  control={control}
-                  name="capacity"
-                  render={({ field }) => {
-                    return (
-                      <Input
-                        type="text"
-                        id="capacity"
-                        onChange={field.onChange}
-                        {...field}
-                      />
-                    );
-                  }}
-                />{" "}
-                {errors.capacity && (
-                  <FormFeedback>{errors.capacity.message}</FormFeedback>
-                )}{" "}
-              </div>
             </Form>
           </ModalBody>
           <ModalFooter>
             <Button
               type="submit"
               color="primary"
-              onClick={() => (isSuccess ? setFormModal(!formModal) : null)}
+              onClick={() =>
+                isSuccess ? setFormModal(formModal) : setFormModal(!formModal)
+              }
               disabled={isPending}
               form={`reply-form-${row.id}`}
             >

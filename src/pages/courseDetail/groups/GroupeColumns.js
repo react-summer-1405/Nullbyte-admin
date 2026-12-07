@@ -114,7 +114,7 @@ export const GroupeColumns = [
     name: "عملیات",
     minWidth: "50px",
     cell: (row) => (
-      <div className="column-action d-flex align-items-center">
+      <div className="column-action gap-1  d-flex align-items-center">
         <EditGroupe row={row} />
         <DeleteGroupe row={row} />
       </div>

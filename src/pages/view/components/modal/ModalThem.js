@@ -20,8 +20,9 @@ import { FastForward } from "react-feather";
 import { getAllTech, getCourseComment, getStatus } from "../../../../core/Get";
 import { postTech } from "../../../../core/Post";
 import toast from "react-hot-toast";
+import { use } from "react";
 
-const ModalTheme = () => {
+const ModalTheme = ({ courseId }) => {
   const useTech = () => {
     return useQuery({
       queryKey: ["tech"],
@@ -34,21 +35,14 @@ const ModalTheme = () => {
       queryFn: getStatus,
     });
   };
-  const useCourseComment = () => {
-    return useQuery({
-      queryKey: ["courseComment"],
-      queryFn: getCourseComment,
-    });
-  };
+
   const { mutate: mutateStatus, isPending } = useMutation({
     mutationKey: ["courseStatus"],
     mutationFn: updateCourseStatus,
   });
-  const { data: courseComment } = useCourseComment();
-  console.log("courseComment", courseComment);
   const { data: status } = useStatus();
-  const { data: Courses } = UseGEtCourse();
-
+  const { data: Courses, refetch } = UseGEtCourse();
+  const response = Courses ?? [];
   const { data } = useTech();
   const allTech = data ?? [];
 
@@ -56,12 +50,10 @@ const ModalTheme = () => {
   const newStatus = allStatus.map((value) => {
     return { value: value.id, label: value.statusName };
   });
-  console.log(allTech[0]);
   const techOption = allTech.map((value) => {
     return { value: value.id, label: value.techName };
   });
-  console.log("techOption:", techOption);
-  const response = Courses ?? [];
+
   const [isActive, setisActive] = useState(null);
   const [fixedValue, setFixedValue] = useState();
 
@@ -118,25 +110,68 @@ const ModalTheme = () => {
     mutationKey: ["activeCourse"],
     mutationFn: activeCourse,
   });
+
   const { mutate: mutateTech } = useMutation({
     mutationKey: ["courseTech"],
-    mutationFn: postTech,
+    mutationFn: () => postTech(courseId),
   });
 
   var colorOptions = null;
 
   const ActiveCourse = () => {
     if (!response.active) {
-      mutate({ active: true, id: "91ff86d2-2830-4c4c-883a-c70ed0ffb329" });
+      mutate(
+        { active: true, id: courseId },
+        {
+          onSuccess: () => {
+            refetch();
+          },
+        },
+      );
       setisActive(true);
     } else {
-      mutate({ active: false, id: "91ff86d2-2830-4c4c-883a-c70ed0ffb329" });
+      mutate({ active: false, id: courseId });
       setisActive(false);
     }
   };
 
-  const addCourseTech = (value) => {
-    mutateTech(value);
+  const updateStatus = () => {
+    const loading = toast.loading("درحال تغیر وضعیت دوره");
+    mutateStatus(
+      {
+        CourseId: courseId,
+        StatusId: statusValue.value,
+      },
+      {
+        onSuccess: (response) => {
+          toast.dismiss(loading);
+          toast.success(response.data.message);
+          refetch();
+        },
+        onError: (error) => {
+          toast.dismiss(loading);
+          toast.error(error.response.data.message);
+        },
+      },
+    );
+  };
+
+  const addCourseTech = () => {
+    const loading = toast.loading("درحال تغییر تکنولوژی دوره");
+    mutateTech(
+      { techId: fixedValue.value },
+      {
+        onSuccess: (response) => {
+          toast.dismiss(loading);
+          toast.success(response.data.message);
+          refetch();
+        },
+        onError: (error) => {
+          toast.dismiss(loading);
+          toast.error(error.response.data.message);
+        },
+      },
+    );
   };
   // ** State
   const [modal, setModal] = useState(null);
@@ -201,7 +236,6 @@ const ModalTheme = () => {
     setFixedValue(value);
   };
 
-  console.log("fixedValue:", fixedValue);
   const renderModal = ModalConfig.map((item) => {
     return (
       <div className={` w-100 theme-${item.modalColor}`} key={item.id}>
@@ -228,7 +262,7 @@ const ModalTheme = () => {
               <Label className="form-label"> {item.title} </Label>
               <Select
                 isClearable={false}
-                value={item.id === "3" ? fixedValue : statusValue}
+                value={item.id === 3 ? fixedValue : statusValue}
                 styles={styles}
                 isMulti={item.multi}
                 onChange={item.id == "3" ? fixedOnChange : setValue}
@@ -246,9 +280,14 @@ const ModalTheme = () => {
               type="submit"
               color={"primary"}
               onClick={() => {
-                toggleModal(item.id);
+                {
+                  isPending ? toggleModal(item.id) : toggleModal(!item.id);
+                }
                 if (item.id === 4) {
-                  updateStatus(statusValue);
+                  updateStatus();
+                }
+                if (item.id === 3) {
+                  addCourseTech();
                 }
               }}
             >

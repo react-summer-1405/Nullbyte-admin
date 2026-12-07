@@ -29,7 +29,7 @@ import SocialGroup from "./socialGroup/SocialGroup";
 import Assistants from "./assistants/AssistantsList";
 import AssistantDutiesList from "./assistantsDuties/AssistantDutiesList";
 
-const Navbar = () => {
+const Navbar = ({ courseId }) => {
   const [active, setActive] = useState("1");
   const toggle = (tab) => {
     setActive(tab);
@@ -129,30 +129,30 @@ const Navbar = () => {
       </Nav>
       <TabContent className="py-2" activeTab={active}>
         <TabPane tabId={"1"}>
-          <Preview />
+          <Preview courseId={courseId} />
         </TabPane>
         <TabPane tabId={"2"}>
           <Card>
-            <Comment />
+            <Comment courseId={courseId} />
           </Card>
         </TabPane>
         <TabPane tabId={"3"}>
-          <Reserve />
+          <Reserve courseId={courseId} />
         </TabPane>
         <TabPane tabId={"4"}>
           <PaymentList />
         </TabPane>
         <TabPane tabId={"5"}>
-          <GroupeList />
+          <GroupeList id={courseId} />
         </TabPane>
         <TabPane tabId={"6"}>
           <SocialGroup />
         </TabPane>
         <TabPane tabId={"7"}>
-          <Assistants />
+          <Assistants courseId={courseId} />
         </TabPane>
         <TabPane tabId={"8"}>
-          <AssistantDutiesList />
+          <AssistantDutiesList courseId={courseId} />
         </TabPane>
       </TabContent>
     </>

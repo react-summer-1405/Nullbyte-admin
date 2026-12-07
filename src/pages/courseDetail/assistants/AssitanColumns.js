@@ -92,10 +92,10 @@ export const assistantColumns = [
   {
     name: "نام دوره ",
     sortable: true,
-    minWidth: "250px",
+    minWidth: "350px",
     sortField: "total",
     // selector: row => row.total,
-    cell: (row) => <span>{row.courseName}</span>,
+    cell: (row) => <span className="line-clamp-1">{row.courseName}</span>,
   },
 
   {

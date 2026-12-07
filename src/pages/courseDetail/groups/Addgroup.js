@@ -67,14 +67,13 @@ const AddGroupe = ({ courseId }) => {
   const [formModal, setFormModal] = useState(false);
   const toggle = () => setFormModal((prev) => !prev);
   return (
-    <div dir="rtl" className="demo-inline-spacing">
+    <div dir="rtl" className="">
       <div>
         <Button
           color="primary"
-          className="cursor-pointer"
-          size={17}
+          className="cursor-pointer  "
+          style={{ width: "110px" }}
           onClick={toggle}
-          placement="top"
         >
           افزودن گروه
         </Button>

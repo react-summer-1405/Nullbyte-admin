@@ -1,7 +1,11 @@
+import { reach } from "yup";
 import apiClient from "./service/BaseUrl";
 
-export const postTech = async (value) => {
-  const result = await apiClient.post("/Course/AddCourseTechnology", value);
+export const postTech = async (value, id) => {
+  const result = await apiClient.post(
+    `/Course/AddCourseTechnology?courseId=${id}`,
+    value,
+  );
   return result;
 };
 
@@ -30,5 +34,24 @@ export const addSocial = async (values) => {
 };
 export const addAssistant = async (values) => {
   const response = await apiClient.post("/CourseAssistance", values);
+  return response;
+};
+export const login = async (values) => {
+  const response = await apiClient.post("/Sign/Login", values);
+  const token = response.data?.token;
+  localStorage.setItem("token", JSON.stringify(token));
+
+  return response;
+};
+export const courseCreation = async (values) => {
+  const response = await apiClient.post("/Course", values);
+  return response;
+};
+
+export const addStudentToGroup = async (values) => {
+  const response = await apiClient.post(
+    "/CourseReserve/SendReserveToCourse",
+    values,
+  );
   return response;
 };

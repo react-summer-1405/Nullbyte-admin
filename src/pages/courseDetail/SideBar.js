@@ -15,8 +15,8 @@ import UseGEtCourse from "../../core/hooks/course/UseGetCourse";
 import convertDate from "../../core/hooks/changeDate/ConvertDate";
 import convertDate2 from "../../@core/components/convertDate/ConvertDate2";
 
-const SideBar = () => {
-  const { data } = UseGEtCourse();
+const SideBar = ({ courseId }) => {
+  const { data } = UseGEtCourse(courseId);
   const response = data ?? [];
 
   return (
@@ -31,7 +31,7 @@ const SideBar = () => {
           />
           <CardTitle className="pt-2 p pb-2 d-block" tag="h6">
             {" "}
-            عنوان دوره
+            {response?.title}
           </CardTitle>
           <Row>
             <Col>
@@ -48,7 +48,7 @@ const SideBar = () => {
                     گروه های دوره
                   </CardText>
                   <CardText className="opacity-50">
-                    {response.courseGroupTotal}
+                    {response?.courseGroupTotal}
                   </CardText>
                 </CardBody>
               </Card>
@@ -64,7 +64,7 @@ const SideBar = () => {
                     امتیاز دوره
                   </CardText>
                   <CardText className="opacity-50">
-                    {response.courseRate}
+                    {response?.courseRate}
                   </CardText>
                 </CardBody>
               </Card>
@@ -82,20 +82,20 @@ const SideBar = () => {
                   <tr>
                     <td className="pb-1">وضعیت دوره :</td>
                     <td className="d-flex pb-1 justify-content-end">
-                      {response.courseStatusName}
+                      {response?.courseStatusName}
                     </td>
                   </tr>
                   <tr>
                     <td className="pb-1">هزینه دوره :</td>
                     <td className="d-flex justify-content-end">
                       {" "}
-                      {response.cost} تومان{" "}
+                      {response?.cost} تومان{" "}
                     </td>
                   </tr>
                   <tr>
                     <td className="pb-1">تاریخ شروع دوره :</td>
                     <td className="pb-1 d-flex justify-content-end">
-                      {response.startTime
+                      {response?.startTime
                         ? convertDate2(response.startTime)
                         : null}
                     </td>
@@ -104,7 +104,7 @@ const SideBar = () => {
                     <td className="pb-1">تاریخ پایان دوره :</td>
                     <td className="d-flex justify-content-end">
                       {" "}
-                      {response.endTime
+                      {response?.endTime
                         ? convertDate2(response.endTime)
                         : null}{" "}
                     </td>
@@ -115,7 +115,7 @@ const SideBar = () => {
           </CardText>
         </CardBody>
         <CardFooter>
-          <ModalTheme />
+          <ModalTheme courseId={courseId} />
         </CardFooter>
       </Card>
     </Col>

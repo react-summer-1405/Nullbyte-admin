@@ -72,7 +72,7 @@ const AddSocial = ({ courseId }) => {
         <Button
           color="primary"
           className="cursor-pointer"
-          size={17}
+          style={{ width: "110px" }}
           onClick={toggle}
           placement="top"
         >

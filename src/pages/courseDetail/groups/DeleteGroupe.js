@@ -43,7 +43,7 @@ const DeleteGroupe = ({ row }) => {
   };
 
   return (
-    <div dir="rtl" className="demo-inline-spacing">
+    <div dir="rtl" className="">
       <div>
         <Trash2
           id={`send-tooltip-${row.id}`}

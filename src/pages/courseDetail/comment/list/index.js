@@ -8,7 +8,7 @@ import DataTable from "react-data-table-component";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
 // ** Reactstrap Imports
-import { Input, Row, Col, Card } from "reactstrap";
+import { Input, Row, Col, Card, Spinner } from "reactstrap";
 
 // ** Styles
 import "@styles/react/apps/app-invoice.scss";
@@ -26,8 +26,11 @@ const CustomHeader = ({
 }) => (
   <div className="invoice-list-table-header w-100 py-2">
     <Row>
-      <Col lg="6" className="d-flex align-items-center px-0 px-lg-1">
-        <div dir="rtl" className="d-flex align-items-center">
+      <Col lg="8" className="d-flex align-items-center px-0 px-lg-1">
+        <div
+          dir="rtl"
+          className="d-flex justify-content-start align-items-center"
+        >
           <label className="font-bold text-[16px]" htmlFor="search-invoice">
             جستجو
           </label>
@@ -43,7 +46,7 @@ const CustomHeader = ({
         </div>
       </Col>
       <Col
-        lg="6"
+        lg="4"
         className="actions-right d-flex align-items-center justify-content-lg-end flex-lg-nowrap flex-wrap mt-lg-0 mt-1 pe-lg-1 p-0"
       >
         <div dir="rtl" className="d-flex align-items-center me-2">
@@ -67,7 +70,17 @@ const CustomHeader = ({
   </div>
 );
 
-const InvoiceList = ({ columns, service, title, text, customComponent }) => {
+const LoadingComponent = (isLoading = Boolean) => {
+  return <Spinner color="primary" />;
+};
+const InvoiceList = ({
+  columns,
+  service,
+  id,
+  title,
+  text,
+  customComponent,
+}) => {
   const [value, setValue] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
@@ -76,7 +89,7 @@ const InvoiceList = ({ columns, service, title, text, customComponent }) => {
   });
 
   const { data, isLoading, error } = useQuery({
-    queryKey: [title],
+    queryKey: [text, id],
     queryFn: service,
   });
 
@@ -136,6 +149,7 @@ const InvoiceList = ({ columns, service, title, text, customComponent }) => {
             pagination
             paginationServer
             progressPending={isLoading}
+            progressComponent={<Spinner color="primary" />}
             subHeader
             columns={columns}
             responsive

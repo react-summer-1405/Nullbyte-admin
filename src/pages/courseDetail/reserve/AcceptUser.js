@@ -14,8 +14,13 @@ import {
 import Select from "react-select";
 
 import * as Yup from "yup";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { replyCommnet } from "../../../core/Post";
+import {
+  QueryClient,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { addStudentToGroup, replyCommnet } from "../../../core/Post";
 import toast from "react-hot-toast";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -26,11 +31,12 @@ const defaultValues = { courseGroupId: "" };
 const AcceptReserve = ({ row }) => {
   const useGroupe = (teacherId, courseId) => {
     return useQuery({
-      queryKey: ["courseGroupe", courseId, teacherId],
+      queryKey: ["courseGroup", courseId, teacherId],
       queryFn: () => getCourseGroupe(teacherId, courseId),
     });
   };
-  const { data } = useGroupe("1", "91ff86d2-2830-4c4c-883a-c70ed0ffb329");
+  console.log("userOfGroup", row);
+  const { data, refetch } = useGroupe("1", row.courseId);
   const response = data ?? [];
   const courseGroupe = response.map((data) => {
     return {
@@ -39,9 +45,9 @@ const AcceptReserve = ({ row }) => {
     };
   });
   const { mutate, isPending } = useMutation({
-    mutationFn: replyCommnet,
+    mutationFn: addStudentToGroup,
   });
-  const ReplySchema = Yup.object({
+  const ReplySchema = Yup.object().shape({
     courseGroupId: Yup.string().required("نمی تواند خالی باشد"),
   });
   const {
@@ -52,22 +58,25 @@ const AcceptReserve = ({ row }) => {
     defaultValues,
     resolver: yupResolver(ReplySchema),
   });
+  const queryClient = useQueryClient();
   const handleReply = (values) => {
     const loading = toast.loading("درحال ارسال دیدگاه...");
     mutate(
       {
         courseId: row.courseId,
-        courseGroupId: "",
-        studentId: row.id,
+        courseGroupId: values.courseGroupId,
+        studentId: row.studentId,
       },
       {
         onSuccess: (response) => {
+          queryClient.invalidateQueries({ queryKey: ["courseReserve"] });
+          queryClient.invalidateQueries({ queryKey: ["courseGroup"] });
           toast.dismiss(loading);
           toast.success(response.data.message);
         },
         onError: (error) => {
           toast.dismiss(loading);
-          toast.error(error.message);
+          toast.error(error.response.data.message);
         },
       },
     );
@@ -76,7 +85,7 @@ const AcceptReserve = ({ row }) => {
   const [formModal, setFormModal] = useState(false);
   const toggle = () => setFormModal((prev) => !prev);
   return (
-    <div dir="rtl" className="demo-inline-spacing">
+    <div dir="rtl" className="">
       <div>
         <Check
           id={`send-tooltip-${row.id}`}
@@ -106,7 +115,7 @@ const AcceptReserve = ({ row }) => {
                 </Label>
                 <Controller
                   control={control}
-                  name="title"
+                  name="courseGroupId"
                   render={({ field }) => {
                     return (
                       <Select
@@ -131,7 +140,9 @@ const AcceptReserve = ({ row }) => {
             <Button
               type="submit"
               color="primary"
-              onClick={() => setFormModal(!formModal)}
+              onClick={() => {
+                !isPending && setFormModal(!formModal);
+              }}
               disabled={isPending}
               form={`reply-form-${row.id}`}
             >

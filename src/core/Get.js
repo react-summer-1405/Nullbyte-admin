@@ -1,3 +1,4 @@
+import { parse } from "@babel/core";
 import apiClient from "./service/BaseUrl";
 export const getCourseLvl = async () => {
   const response = await apiClient.get("/CourseLevel/GetAllCourseLevel");
@@ -18,15 +19,11 @@ export const getCourseStep1 = async () => {
   return response.data;
 };
 export const getCourse = async (id) => {
-  const response = await apiClient.get(
-    `/Course/91ff86d2-2830-4c4c-883a-c70ed0ffb329`,
-  );
+  const response = await apiClient.get(`/Course/${id}`);
   return response.data;
 };
-export const getCourseComment = async () => {
-  const response = await apiClient.get(
-    `/Course/GetCourseCommnets/91ff86d2-2830-4c4c-883a-c70ed0ffb329`,
-  );
+export const getCourseComment = async (id) => {
+  const response = await apiClient.get(`/Course/GetCourseCommnets/${id}`);
   return response.data;
 };
 export const getAllTech = async () => {
@@ -37,10 +34,8 @@ export const getStatus = async () => {
   const response = await apiClient.get("/Status");
   return response.data;
 };
-export const getCourseUserReserve = async () => {
-  const response = await apiClient.get(
-    "/CourseReserve/91ff86d2-2830-4c4c-883a-c70ed0ffb329",
-  );
+export const getCourseUserReserve = async (id) => {
+  const response = await apiClient.get(`/CourseReserve/${id}`);
   return response.data;
 };
 export const getCourseGroupe = async (teacherId, courseId) => {
@@ -51,7 +46,7 @@ export const getCourseGroupe = async (teacherId, courseId) => {
 };
 export const getCoursePayment = async (courseId) => {
   const response = await apiClient.get(
-    `/CoursePayment/ListOfWhoIsPay?CourseId=${courseId}`,
+    `/CoursePayment/ListOfWhoIsPay?CourseId=91ff86d2-2830-4c4c-883a-c70ed0ffb329`,
   );
   return response.data;
 };
@@ -73,8 +68,32 @@ export const updateSocial = async (values) => {
 export const getAssistants = async (id) => {
   const response = await apiClient.get("/CourseAssistance");
   const newResponse = response.data.filter((value) => value.courseId === id);
-  console.log("Assistants:", newResponse);
   return newResponse;
+};
+// export const getAssistantworks = async (id) => {
+//   const response = await apiClient.get("/AssistanceWork");
+//   const assistant = await getAssistants(id);
+//   const newResponse = response.data.filter(
+//     (value) =>
+//       value.assistance.user.fName + value.assistance.user.lName ===
+//       assistant.assistanceName,
+//   );
+//   return newResponse;
+// };
+export const getAssistantworks = async (id) => {
+  const [response, assistants] = await Promise.all([
+    apiClient.get("/AssistanceWork"),
+    getAssistants(id),
+  ]);
+
+  const normalize = (text) => (text ?? "").replace(/\s+/g, "");
+  const names = new Set(
+    [assistants].flat().map((a) => normalize(a?.assistanceName)),
+  );
+
+  return response.data.filter(({ assistance }) =>
+    names.has(normalize(assistance.user.fName + assistance.user.lName)),
+  );
 };
 export const getAllAssistants = async () => {
   const response = await apiClient.get("/CourseAssistance");
