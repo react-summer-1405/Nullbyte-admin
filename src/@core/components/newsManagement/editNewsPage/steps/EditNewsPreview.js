@@ -172,7 +172,7 @@ const EditNewsPreview = ({
   );
 
   return (
-    <Card>
+    <Row>
       <CardHeader>
         <CardTitle tag="h4">
           پیش‌نمایش نهایی خبر
@@ -314,7 +314,7 @@ const EditNewsPreview = ({
           </Button>
         </div>
       </CardBody>
-    </Card>
+    </Row>
   );
 };
 

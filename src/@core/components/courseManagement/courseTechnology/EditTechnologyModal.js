@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+
 import {
   Modal,
   ModalHeader,
@@ -14,6 +14,7 @@ import {
 } from "reactstrap";
 
 import FileUploaderMultiple from "./FileUploaderMultiple";
+import { AppToast } from "../../../components/AppToast";
 
 const EditTechnologyModal = ({
   isOpen,
@@ -55,18 +56,31 @@ const EditTechnologyModal = ({
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    onSave({
-      ...formData,
-      iconAddress: formData.iconAddress,
-      selectedImage,
-    });
+    try {
+      await onSave({
+        ...formData,
+        iconAddress: formData.iconAddress,
+        selectedImage,
+      });
+
+      AppToast.success("تکنولوژی با موفقیت ویرایش شد.");
+
+      toggle();
+    } catch (error) {
+      AppToast.error("ویرایش تکنولوژی با خطا مواجه شد.");
+    }
   };
 
   return (
-    <Modal isOpen={isOpen} toggle={toggle} centered size="lg">
+    <Modal
+      isOpen={isOpen}
+      toggle={toggle}
+      centered
+      size="lg"
+    >
       <ModalHeader toggle={toggle}>
         ویرایش تکنولوژی
       </ModalHeader>
@@ -75,7 +89,10 @@ const EditTechnologyModal = ({
         <ModalBody>
           <Row>
             <Col md="12" className="mb-2">
-              <Label for="techName">نام تکنولوژی</Label>
+              <Label for="techName">
+                نام تکنولوژی
+              </Label>
+
               <Input
                 id="techName"
                 name="techName"
@@ -87,7 +104,10 @@ const EditTechnologyModal = ({
             </Col>
 
             <Col md="12" className="mb-2">
-              <Label for="describe">توضیحات</Label>
+              <Label for="describe">
+                توضیحات
+              </Label>
+
               <Input
                 id="describe"
                 name="describe"
@@ -115,7 +135,9 @@ const EditTechnologyModal = ({
             disabled={loading}
           >
             {loading ? "در حال ذخیره..." : "ذخیره تغییرات"}
-          </Button>          <Button
+          </Button>
+
+          <Button
             color="secondary"
             outline
             type="button"
@@ -124,8 +146,6 @@ const EditTechnologyModal = ({
           >
             انصراف
           </Button>
-
-          
         </ModalFooter>
       </Form>
     </Modal>

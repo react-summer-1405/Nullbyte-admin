@@ -1,5 +1,4 @@
-
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import EditorJS from "@editorjs/editorjs";
 import { useSkin } from "@hooks/useSkin";
 import {
@@ -10,9 +9,9 @@ import {
   Row,
   Col,
   Button,
-  Alert,
 } from "reactstrap";
 import { ChevronRight, ChevronLeft } from "react-feather";
+import { AppToast } from "../../../../components/AppToast";
 
 const AddNewsContent = ({ stepper, content, setContent }) => {
   const { skin } = useSkin();
@@ -20,8 +19,6 @@ const AddNewsContent = ({ stepper, content, setContent }) => {
 
   const holderRef = useRef(null);
   const editorRef = useRef(null);
-
-  const [error, setError] = useState("");
 
   const background = isDark ? "#283046" : "#ffffff";
   const textColor = isDark ? "#ffffff" : "#5e5873";
@@ -55,14 +52,13 @@ const AddNewsContent = ({ stepper, content, setContent }) => {
     if (!editorRef.current) return;
 
     try {
-      setError("");
-
       const data = await editorRef.current.save();
 
       setContent(data);
       stepper?.next();
-    } catch {
-      setError("ذخیره محتوای خبر با خطا مواجه شد.");
+    } catch (error) {
+      console.error("خطا در ذخیره محتوای خبر:", error);
+      AppToast.error("ذخیره محتوای خبر با خطا مواجه شد.");
     }
   };
 
@@ -143,12 +139,6 @@ const AddNewsContent = ({ stepper, content, setContent }) => {
         </CardHeader>
 
         <CardBody>
-          {error && (
-            <Alert color="danger" fade={false}>
-              {error}
-            </Alert>
-          )}
-
           <Row>
             <Col md="12">
               <div

@@ -1,11 +1,11 @@
-import { Mail, Home, Airplay, Circle ,Users,MessageSquare  } from "react-feather";
+import { Mail,FileText, Home, Airplay, Circle ,Users,MessageSquare  } from "react-feather";
 
 export default [
   {
     id: "home",
-    title: "Home",
+    title: "داشبورد",
     icon: <Home size={20} />,
-    navLink: "/home",
+    navLink: "/dashboard",
   },
   {
     id: "courseManagement",
@@ -41,7 +41,7 @@ export default [
   {
     id: "newsManagement",
     title: "مدیریت اخبار",
-    icon: <Airplay size={20} />,
+    icon: <FileText size={20} />,
     children: [
       {
         id: "newsList",
@@ -52,31 +52,20 @@ export default [
       
       {
         id: "addNews",
-        title: "افزودن خبر",
+        title: "افزودن مقاله",
         icon: <Circle size={12} />,
         navLink: "/AddNews",
       },
-    ],
-  },
-  {
-    id: "secondPage",
-    title: "Second Page",
-    icon: <Mail size={20} />,
-    navLink: "/second-page",
-  },
-  {
-    id: "samplePage",
-    title: "Sample Page",
-    icon: <Airplay size={20} />,
-    children: [
       {
-        id: "invoiceList",
-        title: "List",
+        id: "NewsCategory",
+        title: "دسته بندی مقالات",
         icon: <Circle size={12} />,
-        navLink: "/apps/invoice/list",
+        navLink: "/NewsCategory",
       },
     ],
   },
+  
+  
   {
   id: 'users',
   title: 'کاربران',
