@@ -1,14 +1,13 @@
-
 import { useEffect, useState } from "react";
 import {
   CardBody,
   Row,
   Col,
   Button,
-  Alert,
 } from "reactstrap";
 import { ChevronRight } from "react-feather";
 import { createNews } from "../../../../services/newsService";
+import { AppToast } from "../../../../components/AppToast";
 
 const renderInlineText = (text = "") => (
   <span dangerouslySetInnerHTML={{ __html: text }} />
@@ -134,8 +133,6 @@ const NewsPreview = ({
 }) => {
   const [imageUrl, setImageUrl] = useState("");
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
-  const [messageType, setMessageType] = useState("success");
 
   useEffect(() => {
     if (!selectedImage) {
@@ -174,7 +171,6 @@ const NewsPreview = ({
 
     try {
       setLoading(true);
-      setMessage("");
 
       if (!formData.category?.value) {
         throw new Error("لطفاً دسته‌بندی مقاله را انتخاب کنید.");
@@ -228,10 +224,9 @@ const NewsPreview = ({
       const response = await createNews(data);
 
       if (response.data?.success) {
-        setMessage(
+        AppToast.success(
           response.data.message || "مقاله با موفقیت ثبت شد."
         );
-        setMessageType("success");
       } else {
         throw new Error(
           response.data?.message || "ثبت مقاله انجام نشد."
@@ -240,13 +235,11 @@ const NewsPreview = ({
     } catch (error) {
       console.error("خطا در ثبت مقاله:", error);
 
-      setMessage(
+      AppToast.error(
         error.response?.data?.message ||
           error.message ||
           "خطا در ثبت مقاله. دوباره تلاش کنید."
       );
-
-      setMessageType("danger");
     } finally {
       setLoading(false);
     }
@@ -293,12 +286,6 @@ const NewsPreview = ({
 
       <Row>
         <CardBody>
-          {message && (
-            <Alert color={messageType} fade={false}>
-              {message}
-            </Alert>
-          )}
-
           <PreviewSection title="اطلاعات پایه مقاله">
             <Row>
               <PreviewItem

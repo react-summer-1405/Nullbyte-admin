@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useSkin } from "@hooks/useSkin";
 import {
@@ -18,66 +17,123 @@ import {
   createNewsReplyComment,
 } from "../../../services/newsDetailsService";
 
+import { AppToast } from "../../../components/AppToast";
 
+// دریافت لیست از پاسخ API
 const getList = (response) => {
-  if (Array.isArray(response)) return response;
-  if (Array.isArray(response?.data)) return response.data;
-  if (Array.isArray(response?.comments)) return response.comments;
-  if (Array.isArray(response?.replies)) return response.replies;
-  if (Array.isArray(response?.items)) return response.items;
-  if (Array.isArray(response?.list)) return response.list;
-  if (Array.isArray(response?.data?.comments)) return response.data.comments;
-  if (Array.isArray(response?.data?.replies)) return response.data.replies;
-  if (Array.isArray(response?.data?.items)) return response.data.items;
-
-  return [];
+  return (
+    response?.data?.comments ||
+    response?.data?.replies ||
+    response?.data?.items ||
+    response?.data ||
+    response?.comments ||
+    response?.replies ||
+    response?.items ||
+    response?.list ||
+    response ||
+    []
+  );
 };
 
+// دریافت شناسه کامنت
+const getCommentId = (comment) =>
+  comment.id || comment.commentId || comment.newsCommentId;
 
+// دریافت نام کاربر
+const getUserName = (item) =>
+  item.userName ||
+  item.userFullName ||
+  item.authorName ||
+  item.fullName ||
+  "کاربر ناشناس";
+
+// دریافت متن کامنت
+const getCommentText = (item) =>
+  item.describe ||
+  item.text ||
+  item.comment ||
+  item.commentText ||
+  item.title ||
+  item.description ||
+  "";
+
+// نمایش تاریخ
 const formatDate = (date) => {
   if (!date) return "";
 
   const parsedDate = new Date(date);
 
-  if (Number.isNaN(parsedDate.getTime())) {
-    return String(date);
-  }
-
-  return parsedDate.toLocaleDateString("fa-IR");
+  return Number.isNaN(parsedDate.getTime())
+    ? String(date)
+    : parsedDate.toLocaleDateString("fa-IR");
 };
 
-
-const getCommentId = (comment) => {
-  return comment.id || comment.commentId || comment.newsCommentId;
-};
-
-
+// دریافت شناسه کاربر از توکن
 const getUserId = () => {
-  const token = localStorage.getItem("accessToken");
-
-  if (!token) return null;
-
   try {
-    const tokenParts = token.split(".");
+    const token = localStorage.getItem("accessToken");
+    if (!token) return null;
 
-    if (!tokenParts[1]) return null;
-
-    const base64 = tokenParts[1]
-      .replace(/-/g, "+")
-      .replace(/_/g, "/");
-
-    const payload = JSON.parse(atob(base64));
-
-    const activeAccount = payload.accounts?.find(
-      (account) => account.isUse
+    const payload = JSON.parse(
+      atob(
+        token
+          .split(".")[1]
+          .replace(/-/g, "+")
+          .replace(/_/g, "/")
+      )
     );
 
-    return activeAccount?.id ?? null;
-  } catch (error) {
-    console.error("خطا در خواندن شناسه از توکن:", error);
+    return payload.accounts?.find((account) => account.isUse)?.id ?? null;
+  } catch {
     return null;
   }
 };
+
+// نمایش یک پاسخ
+const ReplyItem = ({ reply, isDark, borderColor, isLast }) => (
+  <div
+    className="py-2"
+    style={{
+      borderBottom: isLast ? "none" : `1px solid ${borderColor}`,
+    }}
+  >
+    <div className="d-flex justify-content-between align-items-start">
+      <div className="d-flex gap-2">
+        <div
+          className="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+          style={{
+            width: 32,
+            height: 32,
+            backgroundColor: isDark ? "#3b4253" : "#f0efff",
+            color: "#7367f0",
+          }}
+        >
+          <User size={16} />
+        </div>
+
+        <div>
+          <h6 className="mb-1" style={{ color: "#7367f0" }}>
+            {getUserName(reply)}
+          </h6>
+
+          <p className="mb-0">{getCommentText(reply)}</p>
+        </div>
+      </div>
+
+      <small className="text-muted ms-1 flex-shrink-0">
+        {formatDate(
+          reply.inserDate ||
+            reply.insertDate ||
+            reply.date ||
+            reply.creationDate ||
+            reply.createdAt ||
+            reply.createDate ||
+            reply.commentDate
+        )}
+      </small>
+    </div>
+  </div>
+);
 
 const NewsComments = ({ newsId }) => {
   const { skin } = useSkin();
@@ -85,71 +141,54 @@ const NewsComments = ({ newsId }) => {
 
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   const [openReplies, setOpenReplies] = useState({});
-  const [repliesByComment, setRepliesByComment] = useState({});
+  const [replies, setReplies] = useState({});
   const [repliesLoading, setRepliesLoading] = useState({});
-  const [repliesError, setRepliesError] = useState({});
-  const [commentsWithReplies, setCommentsWithReplies] = useState({});
 
-
-  const [replyingCommentId, setReplyingCommentId] = useState(null);
+  const [replyingId, setReplyingId] = useState(null);
   const [replyTexts, setReplyTexts] = useState({});
   const [replyLoading, setReplyLoading] = useState({});
-  const [replyError, setReplyError] = useState({});
 
   const textColor = isDark ? "#b4b7bd" : "#6e6b7b";
   const borderColor = isDark ? "#3b4253" : "#ebe9f1";
   const backgroundColor = isDark ? "#283046" : "#fff";
 
-
+  // دریافت کامنت‌ها
   useEffect(() => {
     if (!newsId) return;
 
     const fetchComments = async () => {
       try {
         setLoading(true);
-        setError("");
 
         const response = await getNewsComments(newsId);
         const commentsList = getList(response);
 
-        setComments(commentsList);
+        setComments(Array.isArray(commentsList) ? commentsList : []);
 
-        const repliesResults = await Promise.all(
+        // دریافت پاسخ‌های کامنت‌ها
+        const results = await Promise.all(
           commentsList.map(async (comment) => {
-            const commentId = getCommentId(comment);
+            const id = getCommentId(comment);
 
-            if (!commentId) {
-              return [commentId, false];
-            }
+            if (!id) return;
 
             try {
-              const repliesResponse = await getNewsReplies(commentId);
-              const replies = getList(repliesResponse);
+              const response = await getNewsReplies(id);
 
-              setRepliesByComment((prev) => ({
+              setReplies((prev) => ({
                 ...prev,
-                [commentId]: replies,
+                [id]: getList(response),
               }));
-
-              return [commentId, replies.length > 0];
             } catch (error) {
-              console.error(
-                `خطا در بررسی پاسخ‌های کامنت ${commentId}:`,
-                error
-              );
-
-              return [commentId, false];
+              console.error("خطا در دریافت پاسخ‌ها:", error);
             }
           })
         );
-
-        setCommentsWithReplies(Object.fromEntries(repliesResults));
       } catch (error) {
-        console.error("خطا در دریافت کامنت‌ها:", error);
-        setError("دریافت نظرات با خطا مواجه شد.");
+        console.error("خطا در دریافت نظرات:", error);
+        AppToast.error("دریافت نظرات با خطا مواجه شد.");
       } finally {
         setLoading(false);
       }
@@ -158,311 +197,137 @@ const NewsComments = ({ newsId }) => {
     fetchComments();
   }, [newsId]);
 
-
-  const handleRepliesClick = async (commentId) => {
-    if (!commentId) return;
-
-    if (openReplies[commentId]) {
-      setOpenReplies((prev) => ({
-        ...prev,
-        [commentId]: false,
-      }));
-
-      return;
-    }
-
+  // باز و بسته کردن پاسخ‌ها
+  const handleRepliesClick = async (id) => {
     setOpenReplies((prev) => ({
       ...prev,
-      [commentId]: true,
+      [id]: !prev[id],
     }));
 
-    if (repliesByComment[commentId]) {
-      return;
-    }
+    if (replies[id]) return;
 
     try {
-      setRepliesLoading((prev) => ({
-        ...prev,
-        [commentId]: true,
-      }));
+      setRepliesLoading((prev) => ({ ...prev, [id]: true }));
 
-      setRepliesError((prev) => ({
-        ...prev,
-        [commentId]: "",
-      }));
+      const response = await getNewsReplies(id);
 
-      const response = await getNewsReplies(commentId);
-      const replies = getList(response);
-
-      setRepliesByComment((prev) => ({
+      setReplies((prev) => ({
         ...prev,
-        [commentId]: replies,
-      }));
-
-      setCommentsWithReplies((prev) => ({
-        ...prev,
-        [commentId]: replies.length > 0,
+        [id]: getList(response),
       }));
     } catch (error) {
       console.error("خطا در دریافت پاسخ‌ها:", error);
-
-      setRepliesError((prev) => ({
-        ...prev,
-        [commentId]: "دریافت پاسخ‌ها با خطا مواجه شد.",
-      }));
+      AppToast.error("دریافت پاسخ‌ها با خطا مواجه شد.");
     } finally {
-      setRepliesLoading((prev) => ({
-        ...prev,
-        [commentId]: false,
-      }));
+      setRepliesLoading((prev) => ({ ...prev, [id]: false }));
     }
   };
 
-
-  const handleReplyClick = (commentId) => {
-    setReplyError((prev) => ({
-      ...prev,
-      [commentId]: "",
-    }));
-
-    setReplyingCommentId((prev) =>
-      prev === commentId ? null : commentId
-    );
-  };
-
-
-  const handleReplyTextChange = (commentId, value) => {
-    setReplyTexts((prev) => ({
-      ...prev,
-      [commentId]: value,
-    }));
-  };
-
-
+  // ثبت پاسخ
   const handleSubmitReply = async (event, comment) => {
     event.preventDefault();
 
-    const commentId = getCommentId(comment);
-    const replyText = replyTexts[commentId]?.trim();
-
-    if (!replyText) {
-      setReplyError((prev) => ({
-        ...prev,
-        [commentId]: "لطفاً متن پاسخ را وارد کنید.",
-      }));
-
-      return;
-    }
-
+    const id = getCommentId(comment);
+    const text = replyTexts[id]?.trim();
     const userId = getUserId();
 
-    if (!userId) {
-      setReplyError((prev) => ({
-        ...prev,
-        [commentId]: "شناسه کاربر از توکن قابل دریافت نیست.",
-      }));
-
+    if (!text) {
+      AppToast.error("لطفاً متن پاسخ را وارد کنید.");
       return;
     }
 
-    const userIpAddress =
-      localStorage.getItem("userIpAddress") || "";
+    if (!userId) {
+      AppToast.error("شناسه کاربر از توکن قابل دریافت نیست.");
+      return;
+    }
 
     try {
-      setReplyLoading((prev) => ({
-        ...prev,
-        [commentId]: true,
-      }));
-
-      setReplyError((prev) => ({
-        ...prev,
-        [commentId]: "",
-      }));
+      setReplyLoading((prev) => ({ ...prev, [id]: true }));
 
       const response = await createNewsReplyComment({
-        newsId: newsId,
-        userIpAddress: userIpAddress,
+        newsId,
+        userIpAddress: localStorage.getItem("userIpAddress") || "",
         title: "پاسخ به کامنت",
-        describe: replyText,
+        describe: text,
         userId: Number(userId),
-        parentId: commentId,
+        parentId: id,
       });
 
       const newReply = {
         ...(response?.data?.reply || response?.reply || {}),
-        describe: replyText,
+        describe: text,
         userId: Number(userId),
         userName: "کاربر",
         createdAt: new Date().toISOString(),
       };
 
-      setRepliesByComment((prev) => ({
+      setReplies((prev) => ({
         ...prev,
-        [commentId]: [
-          ...(prev[commentId] || []),
-          newReply,
-        ],
+        [id]: [...(prev[id] || []), newReply],
       }));
 
-      setCommentsWithReplies((prev) => ({
-        ...prev,
-        [commentId]: true,
-      }));
+      setReplyTexts((prev) => ({ ...prev, [id]: "" }));
+      setOpenReplies((prev) => ({ ...prev, [id]: true }));
+      setReplyingId(null);
 
-      setOpenReplies((prev) => ({
-        ...prev,
-        [commentId]: true,
-      }));
-
-      setReplyTexts((prev) => ({
-        ...prev,
-        [commentId]: "",
-      }));
-
-      setReplyingCommentId(null);
+      AppToast.success("پاسخ شما با موفقیت ثبت شد.");
     } catch (error) {
       console.error("خطا در ثبت پاسخ:", error);
 
-      setReplyError((prev) => ({
-        ...prev,
-        [commentId]:
-          error.response?.data?.message ||
-          "ثبت پاسخ با خطا مواجه شد.",
-      }));
+      AppToast.error(
+        error.response?.data?.message || "ثبت پاسخ با خطا مواجه شد."
+      );
     } finally {
-      setReplyLoading((prev) => ({
-        ...prev,
-        [commentId]: false,
-      }));
+      setReplyLoading((prev) => ({ ...prev, [id]: false }));
     }
   };
 
-
   if (loading) {
     return (
-      <div
-        className="rounded p-2"
-        style={{
-          backgroundColor,
-          color: textColor,
-        }}
-      >
+      <div className="rounded p-2" style={{ backgroundColor, color: textColor }}>
         در حال دریافت نظرات...
       </div>
     );
   }
 
-  if (error) {
+  if (!comments.length) {
     return (
-      <div
-        className="rounded p-2"
-        style={{
-          backgroundColor,
-          color: "#ea5455",
-        }}
-      >
-        {error}
-      </div>
-    );
-  }
-
-
-  if (comments.length === 0) {
-    return (
-      <div
-        className="rounded p-2"
-        style={{
-          backgroundColor,
-          color: textColor,
-        }}
-      >
+      <div className="rounded p-2" style={{ backgroundColor, color: textColor }}>
         هنوز نظری برای این خبر ثبت نشده است.
       </div>
     );
   }
 
   return (
-    <div
-      className="rounded"
-      style={{
-        backgroundColor,
-        color: textColor,
-      }}
-    >
+    <div className="rounded" style={{ backgroundColor, color: textColor }}>
       <div
         className="d-flex align-items-center justify-content-between px-2 py-1"
-        style={{
-          borderBottom: `1px solid ${borderColor}`,
-        }}
+        style={{ borderBottom: `1px solid ${borderColor}` }}
       >
         <h5 className="mb-0">
-          نظرات کاربران
-          <span className="ms-1">
-            ({comments.length.toLocaleString("fa-IR")})
-          </span>
+          نظرات کاربران ({comments.length.toLocaleString("fa-IR")})
         </h5>
       </div>
 
       {comments.map((comment, index) => {
-        const commentId = getCommentId(comment);
-
-        const userName =
-          comment.userName ||
-          comment.userFullName ||
-          comment.authorName ||
-          comment.fullName ||
-          "کاربر ناشناس";
-
-        const commentText =
-          comment.describe ||
-          comment.text ||
-          comment.comment ||
-          comment.title ||
-          comment.commentText ||
-          comment.description ||
-          "";
-
-        const commentDate = formatDate(
-          comment.inserDate ||
-            comment.insertDate ||
-            comment.date ||
-            comment.creationDate ||
-            comment.createdAt ||
-            comment.createDate ||
-            comment.commentDate
-        );
-
-        const likes =
-          comment.likes ??
-          comment.likeCount ??
-          comment.like ??
-          0;
-
-        const dislikes =
-          comment.dislikes ??
-          comment.disLikeCount ??
-          comment.disLike ??
-          0;
-
-        const isOpen = openReplies[commentId];
-        const replies = repliesByComment[commentId] || [];
-        const isReplyFormOpen = replyingCommentId === commentId;
+        const id = getCommentId(comment);
+        const isOpen = openReplies[id];
+        const isReplying = replyingId === id;
+        const commentReplies = replies[id] || [];
 
         return (
           <div
-            key={commentId || index}
+            key={id || index}
             className="px-2 py-2"
-            style={{
-              borderBottom: `1px solid ${borderColor}`,
-            }}
+            style={{ borderBottom: `1px solid ${borderColor}` }}
           >
             <div className="d-flex justify-content-between align-items-start">
               <div className="d-flex flex-grow-1 gap-2">
                 <div
                   className="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 ms-1"
                   style={{
-                    width: "42px",
-                    height: "42px",
+                    width: 42,
+                    height: 42,
                     backgroundColor: isDark ? "#3b4253" : "#f0efff",
                     color: "#7367f0",
                   }}
@@ -471,16 +336,11 @@ const NewsComments = ({ newsId }) => {
                 </div>
 
                 <div className="flex-grow-1">
-                  <h6
-                    className="mb-1"
-                    style={{
-                      color: "#7367f0",
-                    }}
-                  >
-                    {userName}
+                  <h6 className="mb-1" style={{ color: "#7367f0" }}>
+                    {getUserName(comment)}
                   </h6>
 
-                  <p className="mb-1">{commentText}</p>
+                  <p className="mb-1">{getCommentText(comment)}</p>
 
                   <div className="d-flex align-items-center flex-wrap gap-3">
                     <div className="d-flex align-items-center">
@@ -491,7 +351,7 @@ const NewsComments = ({ newsId }) => {
                       >
                         <ThumbsDown size={14} />
                         <span className="ms-25">
-                          {Number(dislikes).toLocaleString("fa-IR")}
+                          {Number(comment.dislikes ?? comment.disLikeCount ?? comment.disLike ?? 0).toLocaleString("fa-IR")}
                         </span>
                       </button>
 
@@ -502,53 +362,42 @@ const NewsComments = ({ newsId }) => {
                       >
                         <ThumbsUp size={14} />
                         <span className="ms-25">
-                          {Number(likes).toLocaleString("fa-IR")}
+                          {Number(comment.likes ?? comment.likeCount ?? comment.like ?? 0).toLocaleString("fa-IR")}
                         </span>
                       </button>
                     </div>
 
-
                     <button
                       type="button"
-                      className="btn btn-sm p-0 me-1"
+                      className="btn btn-sm p-0"
                       style={{ color: "#28c76f" }}
-                      onClick={() => handleReplyClick(commentId)}
+                      onClick={() =>
+                        setReplyingId(isReplying ? null : id)
+                      }
                     >
                       <CornerUpLeft size={14} />
                       <span className="ms-25">
-                        {isReplyFormOpen
-                          ? "بستن فرم پاسخ"
-                          : "پاسخ دادن"}
+                        {isReplying ? "بستن فرم پاسخ" : "پاسخ دادن"}
                       </span>
                     </button>
 
-
-                    {commentsWithReplies[commentId] && (
+                    {commentReplies.length > 0 && (
                       <button
                         type="button"
-                        className="btn btn-sm p-0 me-1"
+                        className="btn btn-sm p-0"
                         style={{ color: "#7367f0" }}
-                        onClick={() => handleRepliesClick(commentId)}
+                        onClick={() => handleRepliesClick(id)}
                       >
                         <MessageSquare size={14} />
-
                         <span className="ms-25">
-                          {isOpen
-                            ? "بستن پاسخ‌ها"
-                            : "نمایش پاسخ‌ها"}
+                          {isOpen ? "بستن پاسخ‌ها" : "نمایش پاسخ‌ها"}
+                          {" "}({commentReplies.length.toLocaleString("fa-IR")})
                         </span>
-
-                        <span className="ms-25">
-                          ({replies.length.toLocaleString("fa-IR")})
-                        </span>
-
                         <ChevronDown
                           size={14}
                           className="ms-25"
                           style={{
-                            transform: isOpen
-                              ? "rotate(180deg)"
-                              : "rotate(0deg)",
+                            transform: isOpen ? "rotate(180deg)" : "rotate(0)",
                             transition: "transform 0.2s",
                           }}
                         />
@@ -556,55 +405,40 @@ const NewsComments = ({ newsId }) => {
                     )}
                   </div>
 
-
-                  {isReplyFormOpen && (
+                  {isReplying && (
                     <form
                       className="mt-2"
-                      onSubmit={(event) =>
-                        handleSubmitReply(event, comment)
-                      }
+                      onSubmit={(event) => handleSubmitReply(event, comment)}
                     >
                       <textarea
                         className="form-control mb-1"
                         rows="3"
                         placeholder="پاسخ خود را بنویسید..."
-                        value={replyTexts[commentId] || ""}
+                        value={replyTexts[id] || ""}
                         onChange={(event) =>
-                          handleReplyTextChange(
-                            commentId,
-                            event.target.value
-                          )
+                          setReplyTexts((prev) => ({
+                            ...prev,
+                            [id]: event.target.value,
+                          }))
                         }
-                        disabled={replyLoading[commentId]}
+                        disabled={replyLoading[id]}
                       />
-
-                      {replyError[commentId] && (
-                        <small
-                          className="d-block mb-1"
-                          style={{ color: "#ea5455" }}
-                        >
-                          {replyError[commentId]}
-                        </small>
-                      )}
 
                       <div className="d-flex gap-1">
                         <button
                           type="submit"
                           className="btn btn-sm btn-primary d-flex align-items-center gap-1"
-                          disabled={replyLoading[commentId]}
+                          disabled={replyLoading[id]}
                         >
                           <Send size={14} />
-
-                          {replyLoading[commentId]
-                            ? "در حال ارسال..."
-                            : "ارسال پاسخ"}
+                          {replyLoading[id] ? "در حال ارسال..." : "ارسال پاسخ"}
                         </button>
 
                         <button
                           type="button"
                           className="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1"
-                          onClick={() => setReplyingCommentId(null)}
-                          disabled={replyLoading[commentId]}
+                          onClick={() => setReplyingId(null)}
+                          disabled={replyLoading[id]}
                         >
                           <X size={14} />
                           انصراف
@@ -613,129 +447,46 @@ const NewsComments = ({ newsId }) => {
                     </form>
                   )}
 
-
                   {isOpen && (
                     <div
                       className="mt-2"
                       style={{
                         borderRight: `2px solid ${borderColor}`,
-                        paddingRight: "12px",
+                        paddingRight: 12,
                       }}
                     >
-                      {repliesLoading[commentId] && (
-                        <small className="d-block py-1">
-                          در حال دریافت پاسخ‌ها...
-                        </small>
+                      {repliesLoading[id] && (
+                        <small>در حال دریافت پاسخ‌ها...</small>
                       )}
 
-                      {repliesError[commentId] && (
-                        <small
-                          className="d-block py-1"
-                          style={{ color: "#ea5455" }}
-                        >
-                          {repliesError[commentId]}
-                        </small>
+                      {!repliesLoading[id] && commentReplies.length === 0 && (
+                        <small>پاسخی برای این کامنت وجود ندارد.</small>
                       )}
 
-                      {!repliesLoading[commentId] &&
-                        !repliesError[commentId] &&
-                        replies.length === 0 && (
-                          <small className="d-block py-1">
-                            پاسخی برای این کامنت وجود ندارد.
-                          </small>
-                        )}
-
-                      {replies.map((reply, replyIndex) => {
-                        const replyId =
-                          reply.id ||
-                          reply.commentId ||
-                          reply.newsCommentId;
-
-                        const replyUserName =
-                          reply.userName ||
-                          reply.userFullName ||
-                          reply.authorName ||
-                          reply.fullName ||
-                          "کاربر ناشناس";
-
-                        const replyText =
-                          reply.describe ||
-                          reply.text ||
-                          reply.comment ||
-                          reply.commentText ||
-                          reply.title ||
-                          reply.description ||
-                          "";
-
-                        const replyDate = formatDate(
-                          reply.inserDate ||
-                            reply.insertDate ||
-                            reply.date ||
-                            reply.creationDate ||
-                            reply.createdAt ||
-                            reply.createDate ||
-                            reply.commentDate
-                        );
-
-                        return (
-                          <div
-                            key={replyId || replyIndex}
-                            className="py-2"
-                            style={{
-                              borderBottom:
-                                replyIndex !== replies.length - 1
-                                  ? `1px solid ${borderColor}`
-                                  : "none",
-                            }}
-                          >
-                            <div className="d-flex justify-content-between align-items-start">
-                              <div className="d-flex gap-2">
-                                <div
-                                  className="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
-                                  style={{
-                                    width: "32px",
-                                    height: "32px",
-                                    backgroundColor: isDark
-                                      ? "#3b4253"
-                                      : "#f0efff",
-                                    color: "#7367f0",
-                                  }}
-                                >
-                                  <User size={16} />
-                                </div>
-
-                                <div>
-                                  <h6
-                                    className="mb-1"
-                                    style={{ color: "#7367f0" }}
-                                  >
-                                    {replyUserName}
-                                  </h6>
-
-                                  <p className="mb-0">{replyText}</p>
-                                </div>
-                              </div>
-
-                              <small
-                                className="text-muted ms-1 flex-shrink-0"
-                                style={{ fontSize: "11px" }}
-                              >
-                                {replyDate}
-                              </small>
-                            </div>
-                          </div>
-                        );
-                      })}
+                      {commentReplies.map((reply, replyIndex) => (
+                        <ReplyItem
+                          key={getCommentId(reply) || replyIndex}
+                          reply={reply}
+                          isDark={isDark}
+                          borderColor={borderColor}
+                          isLast={replyIndex === commentReplies.length - 1}
+                        />
+                      ))}
                     </div>
                   )}
                 </div>
               </div>
 
-              <small
-                className="text-muted ms-1 flex-shrink-0"
-                style={{ fontSize: "11px" }}
-              >
-                {commentDate}
+              <small className="text-muted ms-1 flex-shrink-0">
+                {formatDate(
+                  comment.inserDate ||
+                    comment.insertDate ||
+                    comment.date ||
+                    comment.creationDate ||
+                    comment.createdAt ||
+                    comment.createDate ||
+                    comment.commentDate
+                )}
               </small>
             </div>
           </div>

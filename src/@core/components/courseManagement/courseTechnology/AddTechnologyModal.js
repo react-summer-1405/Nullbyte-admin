@@ -1,5 +1,5 @@
-
 import { useState } from "react";
+
 import {
   Offcanvas,
   OffcanvasHeader,
@@ -13,6 +13,7 @@ import {
 } from "reactstrap";
 
 import FileUploaderMultiple from "./FileUploaderMultiple";
+import { AppToast } from "../../../components/AppToast";
 
 const AddTechnologyModal = ({
   isOpen,
@@ -37,14 +38,29 @@ const AddTechnologyModal = ({
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    onSave({
-      ...formData,
-      parentId: Number(formData.parentId),
-      selectedImage,
-    });
+    try {
+      await onSave({
+        ...formData,
+        parentId: Number(formData.parentId),
+        selectedImage,
+      });
+
+      AppToast.success("تکنولوژی با موفقیت ثبت شد.");
+
+      setFormData({
+        techName: "",
+        parentId: 0,
+        describe: "",
+      });
+
+      setSelectedImage(null);
+      toggle();
+    } catch (error) {
+      AppToast.error("ثبت تکنولوژی با خطا مواجه شد.");
+    }
   };
 
   const handleClose = () => {
@@ -65,7 +81,10 @@ const AddTechnologyModal = ({
       direction="end"
       isOpen={isOpen}
       toggle={handleClose}
-      style={{ width: "450px", maxWidth: "100%" }}
+      style={{
+        width: "450px",
+        maxWidth: "100%",
+      }}
     >
       <OffcanvasHeader toggle={handleClose}>
         افزودن تکنولوژی جدید
@@ -88,8 +107,6 @@ const AddTechnologyModal = ({
                 required
               />
             </Col>
-
-            
 
             <Col xs="12" className="mb-2">
               <Label for="add-tech-description">
@@ -122,6 +139,7 @@ const AddTechnologyModal = ({
             >
               {loading ? "در حال ثبت..." : "ثبت تکنولوژی"}
             </Button>
+
             <Button
               color="secondary"
               outline
@@ -131,8 +149,6 @@ const AddTechnologyModal = ({
             >
               انصراف
             </Button>
-
-            
           </div>
         </Form>
       </OffcanvasBody>

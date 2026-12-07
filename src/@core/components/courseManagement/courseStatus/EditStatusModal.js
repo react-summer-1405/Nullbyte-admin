@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+
 import {
   Modal,
   ModalHeader,
@@ -14,6 +14,7 @@ import {
 } from "reactstrap";
 
 import FileUploaderMultiple from "../courseTechnology/FileUploaderMultiple";
+import { AppToast } from "../../../components/AppToast";
 
 const EditStatusModal = ({
   isOpen,
@@ -32,15 +33,25 @@ const EditStatusModal = ({
     }
   }, [status]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    onSave({
-      id: status.id,
-      statusName: statusName.trim(),
-      selectedImage,
-      iconAddress: status.iconAddress || "",
-    });
+    try {
+      await onSave({
+        id: status.id,
+        statusName: statusName.trim(),
+        selectedImage,
+        iconAddress: status.iconAddress || "",
+      });
+
+      AppToast.success("وضعیت با موفقیت ویرایش شد.");
+
+      setStatusName("");
+      setSelectedImage(null);
+      toggle();
+    } catch (error) {
+      AppToast.error("ویرایش وضعیت با خطا مواجه شد.");
+    }
   };
 
   return (

@@ -1,5 +1,5 @@
-
 import { useState } from "react";
+
 import {
   Offcanvas,
   OffcanvasHeader,
@@ -13,6 +13,7 @@ import {
 } from "reactstrap";
 
 import FileUploaderMultiple from "../courseTechnology/FileUploaderMultiple";
+import { AppToast } from "../../../components/AppToast";
 
 const AddStatusModal = ({
   isOpen,
@@ -31,13 +32,23 @@ const AddStatusModal = ({
     toggle();
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    onSave({
-      statusName: statusName.trim(),
-      selectedImage,
-    });
+    try {
+      await onSave({
+        statusName: statusName.trim(),
+        selectedImage,
+      });
+
+      AppToast.success("وضعیت با موفقیت ثبت شد.");
+
+      setStatusName("");
+      setSelectedImage(null);
+      toggle();
+    } catch (error) {
+      AppToast.error("ثبت وضعیت با خطا مواجه شد.");
+    }
   };
 
   return (

@@ -18,7 +18,6 @@ const EditNewsCover = ({
 }) => {
   return (
     <Row>
-      <Card>
         <CardHeader>
           <CardTitle tag="h4">ویرایش کاور مقاله</CardTitle>
         </CardHeader>
@@ -67,7 +66,6 @@ const EditNewsCover = ({
             </Button>
           </div>
         </CardBody>
-      </Card>
     </Row>
   );
 };

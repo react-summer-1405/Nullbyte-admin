@@ -46,24 +46,15 @@ export const getTechnologyColumns = (onEdit) => [
     cell: (row) => (
       <div className="d-flex align-items-center gap-1">
         <UncontrolledDropdown>
-          <DropdownToggle className="pe-1" tag="span">
-            <MoreVertical size={15} />
-          </DropdownToggle>
+          
 
-          <DropdownMenu end>
             <DropdownItem
               className="w-100"
               onClick={() => onEdit(row)}
             >
               <Edit size={15} />
-              <span className="align-middle ms-50">ویرایش</span>
             </DropdownItem>
 
-            <DropdownItem className="w-100">
-              <Trash size={15} />
-              <span className="align-middle ms-50">حذف</span>
-            </DropdownItem>
-          </DropdownMenu>
         </UncontrolledDropdown>
       </div>
     ),

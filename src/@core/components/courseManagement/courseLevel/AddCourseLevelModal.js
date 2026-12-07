@@ -1,15 +1,17 @@
+
 import { useState } from "react";
+
 import {
   Offcanvas,
   OffcanvasHeader,
   OffcanvasBody,
   Form,
-  Row,
-  Col,
   Label,
   Input,
   Button,
 } from "reactstrap";
+
+import { AppToast } from "../../../components/AppToast";
 
 const AddCourseLevelModal = ({
   isOpen,
@@ -26,12 +28,21 @@ const AddCourseLevelModal = ({
     toggle();
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    onSave({
-      levelName: levelName.trim(),
-    });
+    try {
+      await onSave({
+        levelName: levelName.trim(),
+      });
+
+      AppToast.success("سطح دوره با موفقیت ثبت شد.");
+
+      setLevelName("");
+      toggle();
+    } catch (error) {
+      AppToast.error("ثبت سطح دوره با خطا مواجه شد.");
+    }
   };
 
   return (
@@ -50,22 +61,20 @@ const AddCourseLevelModal = ({
 
       <OffcanvasBody dir="rtl" className="text-end">
         <Form onSubmit={handleSubmit}>
-          <Row>
-            <Col xs="12" className="mb-2">
-              <Label for="add-course-level-name">
-                نام سطح دوره
-              </Label>
+          <div className="mb-2">
+            <Label for="add-course-level-name">
+              نام سطح دوره
+            </Label>
 
-              <Input
-                id="add-course-level-name"
-                type="text"
-                value={levelName}
-                onChange={(e) => setLevelName(e.target.value)}
-                placeholder="نام سطح دوره را وارد کنید"
-                required
-              />
-            </Col>
-          </Row>
+            <Input
+              id="add-course-level-name"
+              type="text"
+              value={levelName}
+              onChange={(e) => setLevelName(e.target.value)}
+              placeholder="نام سطح دوره را وارد کنید"
+              required
+            />
+          </div>
 
           <div className="d-flex justify-content-between mt-2">
             <Button

@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 import {
   Modal,
@@ -56,6 +57,7 @@ const EditNewsCategoryModal = ({
     event.preventDefault();
 
     if (!formData.categoryName.trim()) {
+      toast.error("لطفاً نام دسته‌بندی را وارد کنید.");
       return;
     }
 
@@ -66,7 +68,17 @@ const EditNewsCategoryModal = ({
     dataToSend.append("GoogleTitle", formData.googleTitle || "");
     dataToSend.append("GoogleDescribe", formData.googleDescribe || "");
 
-    await onSave(dataToSend);
+    try {
+      await onSave(dataToSend);
+
+      toast.success("دسته‌بندی اخبار با موفقیت ویرایش شد.");
+      toggle();
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message ||
+          "خطا در ویرایش دسته‌بندی اخبار."
+      );
+    }
   };
 
   return (

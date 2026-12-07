@@ -61,9 +61,15 @@ export default [
       },
       {
         id: "addNews",
-        title: "افزودن خبر",
+        title: "افزودن مقاله",
         icon: <Circle size={12} />,
         navLink: "/AddNews",
+      },
+      {
+        id: "NewsCategory",
+        title: "دسته بندی مقالات",
+        icon: <Circle size={12} />,
+        navLink: "/NewsCategory",
       },
     ],
   },
@@ -85,10 +91,5 @@ export default [
     icon: <MessageSquare size={20} />,
     navLink: "/apps/comments/list",
   },
-  {
-    id: "secondPage",
-    title: "Second Page",
-    icon: <Mail size={20} />,
-    navLink: "/second-page",
-  },
+
 ];
