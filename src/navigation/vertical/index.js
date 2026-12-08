@@ -119,6 +119,12 @@ export default [
       navLink: "/Schedule/Student",
     },
   ],
+  
 },
-
+{
+  id: 'ticketManagement',
+  title: 'تیکت‌ها',
+  icon: <FileText size={20} />,
+  navLink: '/AllTickets'
+},
 ];
