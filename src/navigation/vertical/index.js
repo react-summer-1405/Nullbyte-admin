@@ -1,4 +1,4 @@
-import { Mail, Home, Airplay, Circle ,Users,MessageSquare  } from "react-feather";
+import { Mail, Home, Airplay, Circle ,Users,MessageSquare, Calendar  } from "react-feather";
 
 export default [
   {
@@ -95,4 +95,31 @@ export default [
   icon: <MessageSquare size={20} />,
   navLink: "/apps/comments/list",
 },
+
+{
+  id: "scheduleManagement",
+  title: "مدیریت بازه زمانی",
+  icon: <Calendar size={20} />,
+  children: [
+    {
+      id: "adminSchedule",
+      title: "بازه زمانی ادمین",
+      icon: <Circle size={12} />,
+      navLink: "/Schedule/Admin",
+    },
+    {
+      id: "teacherSchedule",
+      title: "بازه زمانی استاد",
+      icon: <Circle size={12} />,
+      navLink: "/Schedule/Teacher",
+    },
+    {
+      id: "studentSchedule",
+      title: "بازه زمانی دانشجو",
+      icon: <Circle size={12} />,
+      navLink: "/Schedule/Student",
+    },
+  ],
+},
+
 ];

@@ -50,3 +50,98 @@ html[dir='rtl'] {
     }
   }
 }
+
+.dark-layout {
+  .app-calendar {
+    .fc-col-header,
+    .fc-col-header-cell,
+    .fc-scrollgrid-section-header,
+    .fc-scrollgrid-section-header th {
+      background-color: #283046 !important;
+      color: #d0d2d6 !important;
+    }
+
+    .fc-col-header-cell-cushion {
+      color: #d0d2d6 !important;
+    }
+  }
+
+  .schedule-user-dropdown {
+    background-color: #283046 !important;
+    border-color: #404656 !important;
+    color: #d0d2d6 !important;
+
+    input {
+      background-color: #283046 !important;
+      color: #d0d2d6 !important;
+      border-color: #7367f0 !important;
+
+      &::placeholder {
+        color: #b4b7bd !important;
+      }
+    }
+
+    button[role='option'] {
+      color: #d0d2d6 !important;
+      border-bottom-color: #404656 !important;
+
+      &:hover {
+        background-color: #343d55 !important;
+      }
+
+      &[aria-selected='true'] {
+        background-color: rgba(115, 103, 240, 0.25) !important;
+      }
+    }
+
+    div[role='listbox'] {
+      background-color: #283046 !important;
+      scrollbar-color: #555d73 #283046;
+      scrollbar-width: thin;
+    }
+  }
+
+  .rmdp-wrapper.schedule-date-picker {
+    background-color: #283046 !important;
+    border: 1px solid #404656 !important;
+    color: #d0d2d6 !important;
+
+    .rmdp-header,
+    .rmdp-calendar,
+    .rmdp-day-picker {
+      background-color: #283046 !important;
+    }
+
+    .rmdp-header-values,
+    .rmdp-week-day {
+      color: #d0d2d6 !important;
+    }
+
+    .rmdp-day span {
+      color: #d0d2d6;
+    }
+
+    .rmdp-day.rmdp-disabled span,
+    .rmdp-day.rmdp-deactive span {
+      color: #777f91 !important;
+    }
+
+    .rmdp-day.rmdp-selected span,
+    .rmdp-day.rmdp-today span {
+      background-color: #7367f0 !important;
+      color: #fff !important;
+    }
+
+    .rmdp-day:not(.rmdp-disabled):not(.rmdp-selected):hover span {
+      background-color: #343d55 !important;
+    }
+
+    .rmdp-arrow {
+      border-color: #a99cff !important;
+    }
+
+    .rmdp-arrow-container:hover {
+      background-color: #343d55 !important;
+    }
+  }
+}
