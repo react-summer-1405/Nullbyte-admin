@@ -24,9 +24,28 @@ const getLayout = {
 const TemplateTitle = "%s - Vuexy React Admin Template";
 
 // ** Default Route
-const DefaultRoute = "/home";
+const DefaultRoute = "/dashboard";
 
-const Home = lazy(() => import("../../pages/Home"));
+const Dashboard = lazy(() => import("../../pages/Dashboard"));
+const CourseManagement = lazy(() => import("../../pages/CourseManagement"));
+const TechnologyManagement = lazy(() =>
+  import("../../pages/TechnologyManagement"),
+);
+const StatusManagement = lazy(() => import("../../pages/StatusManagement"));
+const CourseLevelManagement = lazy(() =>
+  import("../../pages/CourseLevelManagement"),
+);
+const NewsManagement = lazy(() =>
+  import("../../pages/newsManagement/NewsManagement"),
+);
+const AddNews = lazy(() => import("../../pages/newsManagement/AddNewsPage"));
+const EditNews = lazy(() => import("../../pages/newsManagement/EditNewsPage"));
+const NewsCategory = lazy(() =>
+  import("../../pages/newsManagement/NewsCategoryPage"),
+);
+const NewsDetails = lazy(() =>
+  import("../../pages/newsManagement/NewsDetailsPage"),
+);
 const SecondPage = lazy(() => import("../../pages/SecondPage"));
 const Login = lazy(() => import("../../pages/Login"));
 const Register = lazy(() => import("../../pages/Register"));
@@ -40,6 +59,11 @@ const CourseDetail = lazy(() =>
   import("../../pages/courseDetail/CourseDetail"),
 );
 const Preview = lazy(() => import("../../pages/courseDetail/Preview"));
+const UserList = lazy(() => import("../../views/apps/user/list"));
+const UserView = lazy(() => import("../../views/apps/user/view"));
+const BuildingsList = lazy(() => import("../../views/apps/building/list"));
+const CommentsList = lazy(() => import("../../views/apps/comments/list"));
+
 // ** Merge Routes
 const Routes = [
   {
@@ -48,8 +72,44 @@ const Routes = [
     element: <Navigate replace to={DefaultRoute} />,
   },
   {
-    path: "/home",
-    element: <Home />,
+    path: "/dashboard",
+    element: <Dashboard />,
+  },
+  {
+    path: "/CourseManagement",
+    element: <CourseManagement />,
+  },
+  {
+    path: "/TechnologyManagement",
+    element: <TechnologyManagement />,
+  },
+  {
+    path: "/StatusManagement",
+    element: <StatusManagement />,
+  },
+  {
+    path: "/CourseLevelManagement",
+    element: <CourseLevelManagement />,
+  },
+  {
+    path: "/NewsManagement",
+    element: <NewsManagement />,
+  },
+  {
+    path: "/AddNews",
+    element: <AddNews />,
+  },
+  {
+    path: "/EditNews/:id",
+    element: <EditNews />,
+  },
+  {
+    path: "/NewsCategory",
+    element: <NewsCategory />,
+  },
+  {
+    path: "/NewsDetails/:id",
+    element: <NewsDetails />,
   },
   { path: "/courses/add", element: <CourseCreation /> },
   {
@@ -64,6 +124,22 @@ const Routes = [
   {
     path: "/second-page",
     element: <SecondPage />,
+  },
+  {
+    path: "/apps/user/list",
+    element: <UserList />,
+  },
+  {
+    path: "/apps/user/view/:id",
+    element: <UserView />,
+  },
+  {
+    path: "/apps/building/list",
+    element: <BuildingsList />,
+  },
+  {
+    path: "/apps/comments/list",
+    element: <CommentsList />,
   },
   {
     path: "/login",
