@@ -4,7 +4,8 @@ import navbar from "./navbar";
 import users from "../views/apps/user/store";
 import buildings from "../views/apps/building/store/index.js";
 import comments from "../views/apps/comments/store/index.js";
+import calendar from "../views/apps/calendar/store";
 
-const rootReducer = { navbar, layout, users, buildings,  comments };
+const rootReducer = { navbar, layout, users, buildings,  comments,calendar, };
 
 export default rootReducer;
