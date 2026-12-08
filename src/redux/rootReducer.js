@@ -6,6 +6,7 @@ import CourseCreation from "./course-creation/CourseCreationState";
 import users from "../views/apps/user/store";
 import buildings from "../views/apps/building/store/index.js";
 import comments from "../views/apps/comments/store/index.js";
+import calendar from "../views/apps/calendar/store";
 
 const rootReducer = {
   navbar,
@@ -14,6 +15,7 @@ const rootReducer = {
   buildings,
   comments,
   CourseCreation,
+  calendar, 
 };
 
 export default rootReducer;

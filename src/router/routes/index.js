@@ -63,6 +63,7 @@ const UserList = lazy(() => import("../../views/apps/user/list"));
 const UserView = lazy(() => import("../../views/apps/user/view"));
 const BuildingsList = lazy(() => import("../../views/apps/building/list"));
 const CommentsList = lazy(() => import("../../views/apps/comments/list"));
+const Calendar = lazy(() => import("../../views/apps/calendar"));
 
 // ** Merge Routes
 const Routes = [
@@ -130,17 +131,30 @@ const Routes = [
     element: <UserList />,
   },
   {
-    path: "/apps/user/view/:id",
-    element: <UserView />,
-  },
-  {
-    path: "/apps/building/list",
-    element: <BuildingsList />,
-  },
-  {
-    path: "/apps/comments/list",
-    element: <CommentsList />,
-  },
+  path: '/apps/user/view/:id',
+  element: <UserView />
+},
+{
+  path: '/apps/building/list',
+  element: <BuildingsList />
+},
+{
+  path: "/apps/comments/list",
+  element: <CommentsList />,
+},
+{
+  path: "/Schedule/Admin",
+  element: <Calendar mode="admin" />,
+},
+{
+  path: "/Schedule/Teacher",
+  element: <Calendar mode="teacher" />,
+},
+{
+  path: "/Schedule/Student",
+  element: <Calendar mode="student" />,
+},
+
   {
     path: "/login",
     element: <Login />,
@@ -178,58 +192,39 @@ const Routes = [
   },
 ];
 
-const getRouteMeta = (route) => {
-  if (isObjEmpty(route.element.props)) {
-    if (route.meta) {
-      return { routeMeta: route.meta };
-    } else {
-      return {};
-    }
-  }
-};
 
-// ** Return Filtered Array of Routes & Paths
+const getRouteMeta = route => {
+  return route.meta ? { routeMeta: route.meta } : {}
+}
+
+
+
 const MergeLayoutRoutes = (layout, defaultLayout) => {
-  const LayoutRoutes = [];
+  return Routes.filter(route => {
+    return (
+      (route.meta?.layout && route.meta.layout === layout) ||
+      (!route.meta?.layout && defaultLayout === layout)
+    )
+  }).map(route => {
+    const isBlank = route.meta?.layout === 'blank'
 
-  if (Routes) {
-    Routes.filter((route) => {
-      let isBlank = false;
-      // ** Checks if Route layout or Default layout matches current layout
-      if (
-        (route.meta && route.meta.layout && route.meta.layout === layout) ||
-        ((route.meta === undefined || route.meta.layout === undefined) &&
-          defaultLayout === layout)
-      ) {
-        const RouteTag = PublicRoute;
+    const Wrapper = isBlank ? Fragment : LayoutWrapper
 
-        // ** Check for public or private route
-        if (route.meta) {
-          route.meta.layout === "blank" ? (isBlank = true) : (isBlank = false);
-        }
-        if (route.element) {
-          const Wrapper =
-            // eslint-disable-next-line multiline-ternary
-            isObjEmpty(route.element.props) && isBlank === false
-              ? // eslint-disable-next-line multiline-ternary
-                LayoutWrapper
-              : Fragment;
+    const originalElement = route.element
 
-          route.element = (
-            <Wrapper {...(isBlank === false ? getRouteMeta(route) : {})}>
-              <RouteTag route={route}>{route.element}</RouteTag>
-            </Wrapper>
-          );
-        }
+    return {
+      ...route,
+      element: (
+        <Wrapper {...(!isBlank ? getRouteMeta(route) : {})}>
+          <PublicRoute route={route}>
+            {originalElement}
+          </PublicRoute>
+        </Wrapper>
+      )
+    }
+  })
+}
 
-        // Push route to LayoutRoutes
-        LayoutRoutes.push(route);
-      }
-      return LayoutRoutes;
-    });
-  }
-  return LayoutRoutes;
-};
 
 const getRoutes = (layout) => {
   const defaultLayout = layout || "vertical";
