@@ -2,10 +2,10 @@ import { getAssistants } from "../../../core/Get";
 import InvoiceList from "../comment/list";
 import { dutiesColumns } from "./DutiesColumns";
 
-const AssistantDutiesList = () => {
+const AssistantDutiesList = ({ courseId }) => {
   return (
     <InvoiceList
-      service={() => getAssistants("290031e6-00cc-4a9d-8276-64bb290b5aa1")}
+      service={() => getAssistantworks(courseId)}
       columns={dutiesColumns}
       title={"وظایف دستیاران"}
       text={"duties"}

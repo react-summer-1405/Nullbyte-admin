@@ -1,3 +1,4 @@
+
 // ** Custom Components
 import Avatar from "@components/avatar";
 
@@ -24,10 +25,22 @@ const StatsWithAreaChart = (props) => {
     type,
     height,
     className,
+    cardBackground,
     ...rest
   } = props;
+
   return (
-    <Card {...rest}>
+    <Card
+      {...rest}
+      className={classnames("technology-stats-card", className)}
+      style={{
+        height: "250px",
+        minHeight: "250px",
+        maxHeight: "250px",
+        flex: "0 0 250px",
+        backgroundColor: cardBackground,
+      }}
+    >
       <CardBody
         className={classnames("pb-0", {
           [className]: className,
@@ -38,11 +51,27 @@ const StatsWithAreaChart = (props) => {
           color={`light-${color}`}
           icon={icon}
         />
+
         <h2 className="fw-bolder mt-1">{stats}</h2>
+
         <p className="card-text">{statTitle}</p>
       </CardBody>
+
       <Chart
-        options={options}
+        options={{
+          ...areaChartOptions,
+          ...options,
+          colors: ["#0cbde2"],
+          fill: {
+            type: "gradient",
+            gradient: {
+              shadeIntensity: 1,
+              opacityFrom: 0.45,
+              opacityTo: 0.05,
+              stops: [0, 90, 100],
+            },
+          },
+        }}
         series={series}
         type={type}
         height={height ? height : 100}

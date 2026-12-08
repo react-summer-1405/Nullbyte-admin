@@ -13,7 +13,7 @@ import {
   FormFeedback,
 } from "reactstrap";
 import * as Yup from "yup";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { replyCommnet } from "../../../core/Post";
 import toast from "react-hot-toast";
 import { useForm, Controller } from "react-hook-form";
@@ -22,19 +22,20 @@ import { getCourseGroupe } from "../../../core/Get";
 import { updateCourseGroupe } from "../../../core/Put";
 
 const EditGroupe = ({ row }) => {
+  const queryClient = useQueryClient();
   const defaultValues = {
-    groupeName: row.groupeName ? row.groupName : "",
-    capacity: row.groupeCapacity ? row.groupeCapacity : "",
+    groupName: row ? row.groupName : "",
+    capacity: row ? row.groupCapacity : "",
   };
 
   const { mutate, isPending, isSuccess } = useMutation({
     mutationFn: updateCourseGroupe,
   });
   const ReplySchema = Yup.object({
-    groupeName: Yup.string().required("نمی تواند خالی باشد"),
+    groupName: Yup.string().required("نمی تواند خالی باشد"),
     capacity: Yup.string().required("نمی تواند خالی باشد"),
   });
-
+  ("a4055af8-f4f7-44c0-a9ff-d950025de55b");
   const {
     control,
     handleSubmit,
@@ -48,18 +49,19 @@ const EditGroupe = ({ row }) => {
     mutate(
       {
         CourseId: row.CourseId,
-        Id: row.id,
-        GroupName: values.groupeName,
+        Id: row.groupId,
+        GroupName: values.groupName,
         GroupCapacity: Number(values.capacity),
       },
       {
         onSuccess: (response) => {
           toast.dismiss(loading);
           toast.success(response.data.message);
+          queryClient.invalidateQueries({ queryKey: ["groups"] });
         },
         onError: (error) => {
           toast.dismiss(loading);
-          toast.error(error.message);
+          toast.error(error.response.data.message);
         },
       },
     );
@@ -68,7 +70,7 @@ const EditGroupe = ({ row }) => {
   const [formModal, setFormModal] = useState(false);
   const toggle = () => setFormModal((prev) => !prev);
   return (
-    <div dir="rtl" className="demo-inline-spacing">
+    <div dir="rtl" className="">
       <div>
         <Edit
           id={`send-tooltip-${row.id}`}
@@ -98,12 +100,12 @@ const EditGroupe = ({ row }) => {
                 </Label>
                 <Controller
                   control={control}
-                  name="groupeName"
+                  name="groupName"
                   render={({ field }) => {
                     return (
                       <Input
                         type="text"
-                        id="groupeName"
+                        id="groupName"
                         onChange={field.onChange}
                         {...field}
                       />

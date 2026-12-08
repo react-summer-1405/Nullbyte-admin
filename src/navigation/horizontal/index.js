@@ -1,4 +1,14 @@
-import { Home, Circle, Book } from "react-feather";
+import {
+  Mail,
+  Home,
+  Users,
+  Airplay,
+  Circle,
+  MessageSquare,
+  BookOpen,
+  FileText,
+  Book,
+} from "react-feather";
 
 export default [
   {
@@ -9,9 +19,8 @@ export default [
   },
   {
     id: "courseManagement",
-    title: "مدیریت دوره ها",
-    icon: <Book size={20} />,
-    navLink: "/courses/add",
+    title: "مدیریت دوره‌ها",
+    icon: <BookOpen size={20} />,
     children: [
       {
         id: "courseCreation",
@@ -19,6 +28,73 @@ export default [
         navLink: "/courses/add",
         icon: <Circle size={12} />,
       },
+      {
+        id: "courseList",
+        title: "لیست دوره‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/CourseManagement",
+      },
+      {
+        id: "technologyManagement",
+        title: "مدیریت تکنولوژی‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/TechnologyManagement",
+      },
+      {
+        id: "statusManagement",
+        title: "مدیریت وضعیت دوره‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/StatusManagement",
+      },
+      {
+        id: "courseLevelManagement",
+        title: "مدیریت سطح دوره‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/CourseLevelManagement",
+      },
     ],
+  },
+  {
+    id: "newsManagement",
+    title: "مدیریت اخبار",
+    icon: <FileText size={20} />,
+    children: [
+      {
+        id: "newsList",
+        title: "لیست اخبار",
+        icon: <Circle size={12} />,
+        navLink: "/NewsManagement",
+      },
+      {
+        id: "addNews",
+        title: "افزودن مقاله",
+        icon: <Circle size={12} />,
+        navLink: "/AddNews",
+      },
+      {
+        id: "NewsCategory",
+        title: "دسته بندی مقالات",
+        icon: <Circle size={12} />,
+        navLink: "/NewsCategory",
+      },
+    ],
+  },
+  {
+    id: "users",
+    title: "مدیریت کاربران",
+    icon: <Users size={20} />,
+    navLink: "/apps/user/list",
+  },
+  {
+    id: "buildings",
+    title: "مدیریت ساختمان‌ها",
+    icon: <Home size={20} />,
+    navLink: "/apps/building/list",
+  },
+  {
+    id: "comments",
+    title: "مدیریت دیدگاه‌ها",
+    icon: <MessageSquare size={20} />,
+    navLink: "/apps/comments/list",
   },
 ];

@@ -11,9 +11,10 @@ import { CardBody, CardText, Col, Row, Card } from "reactstrap";
 import StatsVertical from "../../@core/components/widget/stats/StatsVertical";
 import UseGEtCourse from "../../core/hooks/course/UseGetCourse";
 
-const Preview = () => {
-  const { data } = UseGEtCourse();
+const Preview = ({ courseId }) => {
+  const { data } = UseGEtCourse(courseId);
   const response = data ?? [];
+
   return (
     <Col>
       <Row className="">
@@ -22,7 +23,7 @@ const Preview = () => {
             icon={<MessageSquare size={21} />}
             color="info"
             stats={String(
-              response.courseCommentTotal ? response.courseCommentTotal : "0",
+              response?.courseCommentTotal ? response.courseCommentTotal : "0",
             )}
             statTitle="تعداد کامنت ها"
             className={""}
@@ -33,7 +34,7 @@ const Preview = () => {
             icon={<UserCheck size={21} />}
             color="warning"
             stats={String(
-              response.courseStudent ? response.courseStudent.length : "0",
+              response?.courseStudent ? response.courseStudent.length : "0",
             )}
             statTitle="تعداد دانشجویان"
           />
@@ -43,7 +44,7 @@ const Preview = () => {
             icon={<Book size={21} />}
             color="danger"
             stats={String(
-              response.reserveUserTotal ? response.reserveUserTotal : "0",
+              response?.reserveUserTotal ? response.reserveUserTotal : "0",
             )}
             statTitle="تعداد رزرو ها"
           />
@@ -52,7 +53,7 @@ const Preview = () => {
           <StatsVertical
             icon={<Users size={21} />}
             color="primary"
-            stats={String(response.capacity ? response.capacity : "0")}
+            stats={String(response?.capacity ? response.capacity : "0")}
             statTitle="ظرفیت دوره"
           />
         </Col>

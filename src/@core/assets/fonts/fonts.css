@@ -1,0 +1,27 @@
+
+@font-face {
+  font-family: "Yekan";
+  src: url("./Yekan.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body,
+#root {
+  font-family: "Yekan", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+.navigation,
+.navigation-menu,
+.navigation-menu .nav-item,
+.navigation-menu .nav-link,
+.navigation-menu .nav-link span {
+  font-family: "Yekan", sans-serif !important;
+}

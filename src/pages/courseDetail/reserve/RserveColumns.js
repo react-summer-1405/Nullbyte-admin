@@ -62,7 +62,9 @@ const renderClient = (row) => {
     color = states[stateNum];
 
   if (row.studentEmail.length > 0) {
-    return <Avatar className="me-50" img={row.studentphoto} />;
+    return (
+      <Avatar className="me-50" img={row.studentphoto} width={32} height={32} />
+    );
   } else {
     return (
       <Avatar

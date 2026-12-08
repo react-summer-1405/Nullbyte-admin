@@ -7,8 +7,9 @@ import { BrowserRouter } from "react-router-dom";
 import { store } from "./redux/store";
 import { Provider } from "react-redux";
 
-// ** ThemeColors Context
+// ** React Query Imports
 
+// ** ThemeColors Context
 import { ThemeContext } from "./utility/context/ThemeColors";
 
 // ** ThemeConfig
@@ -42,6 +43,11 @@ import "./assets/scss/style.scss";
 // ** Service Worker
 import * as serviceWorker from "./serviceWorker";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+import "../src/@core/assets/fonts/fonts.css";
+
+// ** React Query Client
+
 // ** Lazy load app
 const LazyApp = lazy(() => import("./App"));
 
@@ -55,6 +61,7 @@ root.render(
         <Suspense fallback={<Spinner />}>
           <ThemeContext>
             <LazyApp />
+
             <Toaster
               position={themeConfig.layout.toastPosition}
               toastOptions={{ className: "react-hot-toast" }}
@@ -66,7 +73,6 @@ root.render(
   </BrowserRouter>,
 );
 
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: https://bit.ly/CRA-PWA
+// If you want your app to work offline and load faster,
+// you can change unregister() to register() below.
 serviceWorker.unregister();

@@ -3,18 +3,14 @@ import InvoiceList from "../comment/list";
 import AddSocial from "./AddSocial";
 import { socialColumns } from "./SocialGroupColumns";
 
-const SocialGroup = () => {
+const SocialGroup = ({ id }) => {
   return (
     <InvoiceList
-      service={() =>
-        getCourseSocialGroup("533a9506-84dc-4025-816c-806beecfaf62")
-      }
+      service={() => getCourseSocialGroup(id)}
       columns={socialColumns}
       title={"گروه های اجتماعی"}
       text={"socialGroup"}
-      customComponent={
-        <AddSocial courseId={"533a9506-84dc-4025-816c-806beecfaf62"} />
-      }
+      customComponent={<AddSocial courseId={id} />}
     />
   );
 };

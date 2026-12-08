@@ -25,7 +25,6 @@ const CourseCreationStep4 = ({ stepper }) => {
   } = useForm({ defaultValues });
   const dispatch = useDispatch();
   const selector = useSelector(setCourse);
-  console.log(selector);
   const { data } = useCreateCourse();
   const CourseTech = data?.technologyDtos ?? [];
   const CourseTechList = CourseTech.map((value) => {
@@ -34,7 +33,6 @@ const CourseCreationStep4 = ({ stepper }) => {
 
   const onSubmit = (data) => {
     if (Object.values(data).every((field) => field.length !== 0)) {
-      console.log(data.CourseTypeId[0]);
       dispatch(setCourse({ Tech: data.CourseTypeId }));
       stepper.next();
     } else {
@@ -49,6 +47,7 @@ const CourseCreationStep4 = ({ stepper }) => {
     }
   };
 
+  console.log("tech:", selector.payload.CourseCreation.Tech);
   const techMutation = () => {
     const { mutate } = useMutation({
       mutationFn: postTech,

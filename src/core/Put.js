@@ -17,3 +17,7 @@ export const updateCourseGroupe = async (value) => {
   const response = await apiClient.put("/CourseGroup", value);
   return response;
 };
+export const changeAssistance = async (values) => {
+  const response = await apiClient.put("/CourseAssistance", values);
+  return response;
+};

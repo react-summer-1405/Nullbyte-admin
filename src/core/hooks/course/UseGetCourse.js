@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { getCourse } from "../../Get";
 
-const UseGEtCourse = () => {
+const UseGEtCourse = (courseId) => {
   return useQuery({
     queryKey: ["Courses"],
-    queryFn: getCourse,
+    queryFn: () => getCourse(courseId),
   });
 };
 

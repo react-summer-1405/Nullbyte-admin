@@ -28,11 +28,14 @@ import illustrationsDark from "@src/assets/images/pages/register-v2-dark.svg";
 
 // ** Styles
 import "@styles/react/pages/page-authentication.scss";
+import { useEffect } from "react";
 
 const Register = () => {
   // ** Hooks
   const { skin } = useSkin();
-
+  useEffect(() => {
+    document.documentElement.setAttribute("dir", "rtl");
+  }, []);
   const source = skin === "dark" ? illustrationsDark : illustrationsLight;
 
   return (
@@ -119,10 +122,10 @@ const Register = () => {
         >
           <Col className="px-xl-2 mx-auto" xs="12" sm="8" md="6" lg="12">
             <CardTitle tag="h2" className="fw-bold mb-1">
-              Adventure starts here 🚀
+              ماجراجویی از اینجا شروع میشه 🚀
             </CardTitle>
             <CardText className="mb-2">
-              Make your app management easy and fun!
+              مدیریت اپلیکیشن‌هایتان را آسان و لذت‌بخش کنید!
             </CardText>
             <Form
               className="auth-register-form mt-2"
@@ -130,7 +133,7 @@ const Register = () => {
             >
               <div className="mb-1">
                 <Label className="form-label" for="register-username">
-                  Username
+                  نام کاربری
                 </Label>
                 <Input
                   type="text"
@@ -141,7 +144,7 @@ const Register = () => {
               </div>
               <div className="mb-1">
                 <Label className="form-label" for="register-email">
-                  Email
+                  ایمیل
                 </Label>
                 <Input
                   type="email"
@@ -151,7 +154,7 @@ const Register = () => {
               </div>
               <div className="mb-1">
                 <Label className="form-label" for="register-password">
-                  Password
+                  رمزعبور
                 </Label>
                 <InputPasswordToggle
                   className="input-group-merge"

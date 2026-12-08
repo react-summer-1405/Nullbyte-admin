@@ -13,7 +13,12 @@ import {
   FormFeedback,
 } from "reactstrap";
 import * as Yup from "yup";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+  QueryClient,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { addAssistant, addGroup, replyCommnet } from "../../../core/Post";
 import toast from "react-hot-toast";
 import { useForm, Controller } from "react-hook-form";
@@ -28,6 +33,7 @@ const AddAssistant = ({ courseId }) => {
     courseId: null,
   };
 
+  const queryClient = useQueryClient();
   const { mutate, isPending, isSuccess } = useMutation({
     mutationFn: addAssistant,
   });
@@ -35,7 +41,7 @@ const AddAssistant = ({ courseId }) => {
     userId: Yup.string().required("نمی تواند خالی باشد"),
   });
   const { data } = useQuery({
-    queryKey: ["assistants"],
+    queryKey: ["assistant"],
     queryFn: getAllAssistants,
   });
   const response = data ?? [];
@@ -61,6 +67,7 @@ const AddAssistant = ({ courseId }) => {
         onSuccess: (response) => {
           toast.dismiss(loading);
           toast.success(response.data.message);
+          queryClient.invalidateQueries({ queryKey: ["assistans"] });
         },
         onError: (error) => {
           toast.dismiss(loading);
@@ -73,16 +80,16 @@ const AddAssistant = ({ courseId }) => {
   const [formModal, setFormModal] = useState(false);
   const toggle = () => setFormModal((prev) => !prev);
   return (
-    <div dir="rtl" className="demo-inline-spacing">
+    <div dir="rtl" className="">
       <div>
         <Button
           color="primary"
           className="cursor-pointer"
-          size={17}
+          style={{ width: "125px" }}
           onClick={toggle}
           placement="top"
         >
-          افزودن گروه
+          افزودن دستیار
         </Button>
         <Modal
           isOpen={formModal}

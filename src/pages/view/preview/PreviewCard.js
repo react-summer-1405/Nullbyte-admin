@@ -1,12 +1,11 @@
 // ** Reactstrap Imports
 import { useSelector } from "react-redux";
-import { Card, CardBody, CardText, Row, Col } from "reactstrap";
+import { Card, CardBody, CardText, Row, Col, Badge } from "reactstrap";
 import { setCourse } from "../../../redux/course-creation/CourseCreationState";
 import convertDate2 from "../../../@core/components/convertDate/ConvertDate2";
 import useCreateCourse from "../../../core/hooks/course/UseCreateCourseStep1";
 const PreviewCard = ({ data }) => {
   const selector = useSelector(setCourse);
-  console.log(selector.payload.CourseCreation);
   const information = selector.payload.CourseCreation;
 
   const chooseSelection = (field, id, label) => {
@@ -229,6 +228,22 @@ const PreviewCard = ({ data }) => {
               </tbody>
             </table>
           </Col>
+        </Row>
+      </CardBody>
+      <CardBody className="invoice-padding  m-0 p-0  ">
+        <CardText className="text-primary font-bold ">تکنولوژي دوره</CardText>
+        <hr className="invoice-spacing" />
+
+        <Row className="py-1" xl={4}>
+          <div className="d-flex gap-1">
+            {information.Tech?.map((value, index) => {
+              return (
+                <Badge key={index} className="p-1" color="light-primary">
+                  {value.label}
+                </Badge>
+              );
+            })}
+          </div>
         </Row>
       </CardBody>
     </Card>

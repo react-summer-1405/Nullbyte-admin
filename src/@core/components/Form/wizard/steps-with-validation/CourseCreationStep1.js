@@ -47,8 +47,10 @@ const changeDate = (date) => {
     .format("YYYY-MM-DDTHH:mm:ssZ");
 };
 
-const CourseCreationStep1 = ({ stepper }) => {
+const CourseCreationStep1 = ({ stepper, courseId }) => {
   const dispatch = useDispatch();
+  if (courseId) {
+  }
 
   const SignupSchema = yup.object().shape({
     Title: yup.string().required("فیلد مورد نظر را تکمیل کنید"),
