@@ -1,4 +1,3 @@
-
 import {
   Mail,
   Home,
@@ -8,12 +7,13 @@ import {
   MessageSquare,
   BookOpen,
   FileText,
+  Book,
 } from "react-feather";
 
 export default [
   {
     id: "home",
-    title: "Home",
+    title: "داشبورد",
     icon: <Home size={20} />,
     navLink: "/home",
   },
@@ -22,6 +22,12 @@ export default [
     title: "مدیریت دوره‌ها",
     icon: <BookOpen size={20} />,
     children: [
+      {
+        id: "courseCreation",
+        title: "ساخت دوره",
+        navLink: "/courses/add",
+        icon: <Circle size={12} />,
+      },
       {
         id: "courseList",
         title: "لیست دوره‌ها",
@@ -91,5 +97,4 @@ export default [
     icon: <MessageSquare size={20} />,
     navLink: "/apps/comments/list",
   },
-
 ];

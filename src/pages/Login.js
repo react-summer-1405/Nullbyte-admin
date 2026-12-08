@@ -19,6 +19,8 @@ import {
   Input,
   Button,
 } from "reactstrap";
+import * as yup from "yup";
+import { useForm, Controller } from "react-hook-form";
 
 // ** Illustrations Imports
 import illustrationsLight from "@src/assets/images/pages/login-v2.svg";
@@ -26,12 +28,55 @@ import illustrationsDark from "@src/assets/images/pages/login-v2-dark.svg";
 
 // ** Styles
 import "@styles/react/pages/page-authentication.scss";
+import { useEffect, useState } from "react";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useMutation } from "@tanstack/react-query";
+import { login } from "../core/Post";
+import toast from "react-hot-toast";
 
 const Login = () => {
+  const [rememberMe, setRememberMe] = useState(false);
   const { skin } = useSkin();
+  const defaultValues = { email: "", password: "", rememberMe };
+  const loginSchema = yup.object().shape({
+    email: yup.string().email().required("بخش مورد نظر را تکمیل کنید"),
+    password: yup.string().required("بخش مورد نظر را تکمیل کنید"),
+  });
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({ defaultValues, resolver: yupResolver(loginSchema) });
+  const { mutate, isPending } = useMutation({
+    mutationKey: ["login"],
+    mutationFn: login,
+  });
 
+  const handleLogin = (values) => {
+    console.log("values:", values);
+    const loading = toast.loading("لطفا منتظر بمانید...");
+    mutate(
+      {
+        phoneOrGmail: values.email,
+        password: values.password,
+        rememberMe: rememberMe,
+      },
+      {
+        onSuccess: (response) => {
+          toast.dismiss(loading);
+          toast.success(response.data.message);
+        },
+        onError: (error) => {
+          toast.dismiss(loading);
+          toast.error(error.response.data.message);
+        },
+      },
+    );
+  };
   const source = skin === "dark" ? illustrationsDark : illustrationsLight;
-
+  useEffect(() => {
+    document.documentElement.setAttribute("dir", "rtl");
+  }, []);
   return (
     <div className="auth-wrapper auth-cover">
       <Row className="auth-inner m-0">
@@ -116,59 +161,90 @@ const Login = () => {
         >
           <Col className="px-xl-2 mx-auto" sm="8" md="6" lg="12">
             <CardTitle tag="h2" className="fw-bold mb-1">
-              Welcome to Vuexy! 👋
+              خوش آمدید به Vuexy! 👋
             </CardTitle>
             <CardText className="mb-2">
-              Please sign-in to your account and start the adventure
+              لطفا وارد حساب کاربری خود شوید و ماجراجویی را شروع کنید{" "}
             </CardText>
             <Form
               className="auth-login-form mt-2"
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={handleSubmit(handleLogin)}
             >
               <div className="mb-1">
                 <Label className="form-label" for="login-email">
-                  Email
+                  ایمیل
                 </Label>
-                <Input
-                  type="email"
-                  id="login-email"
-                  placeholder="john@example.com"
-                  autoFocus
+                <Controller
+                  name="email"
+                  control={control}
+                  render={({ field }) => {
+                    return (
+                      <Input
+                        type="email"
+                        id="login-email"
+                        name="email"
+                        placeholder="john@example.com"
+                        autoFocus
+                        onChange={field.onChange}
+                      />
+                    );
+                  }}
                 />
+                {errors.email && (
+                  <FormFeedback>{errors.email.message}</FormFeedback>
+                )}
               </div>
-              <div className="mb-1">
+              <div className="mb-1 ">
                 <div className="d-flex justify-content-between">
                   <Label className="form-label" for="login-password">
-                    Password
+                    رمزعبور
                   </Label>
                   <Link to="/forgot-password">
-                    <small>Forgot Password?</small>
+                    <small>فراموشی رمز عبور؟</small>
                   </Link>
                 </div>
-                <InputPasswordToggle
-                  className="input-group-merge"
-                  id="login-password"
+                <Controller
+                  control={control}
+                  name="password"
+                  render={({ field }) => {
+                    return (
+                      <InputPasswordToggle
+                        className="input-group-merge "
+                        name="password"
+                        id="login-password"
+                        onChange={field.onChange}
+                      />
+                    );
+                  }}
                 />
+                {errors.password && (
+                  <FormFeedback>{errors.password.message}</FormFeedback>
+                )}
               </div>
               <div className="form-check mb-1">
-                <Input type="checkbox" id="remember-me" />
+                <Input
+                  onClick={() => setRememberMe((prev) => !prev)}
+                  type="checkbox"
+                  name="rememberMe"
+                  id="remember-me"
+                />
                 <Label className="form-check-label" for="remember-me">
-                  Remember Me
+                  مرا بخاطر بسپار
                 </Label>
               </div>
-              <Button tag={Link} to="/" color="primary" block>
-                Sign in
+              <Button disabled={isPending} type="submit" color="primary" block>
+                ورود به حساب کاربری
               </Button>
             </Form>
             <p className="text-center mt-2">
-              <span className="me-25">New on our platform?</span>
+              <span className="me-25">حساب کاربری ندارید؟</span>
               <Link to="/register">
-                <span>Create an account</span>
+                <span> ایجاد حساب کاربری </span>
               </Link>
             </p>
-            <div className="divider my-2">
+            <d iv className="divider my-2">
               <div className="divider-text">or</div>
-            </div>
+            </d>
             <div className="auth-footer-btn d-flex justify-content-center">
               <Button color="facebook">
                 <Facebook size={14} />
