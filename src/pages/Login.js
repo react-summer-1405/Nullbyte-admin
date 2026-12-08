@@ -1,6 +1,6 @@
 // ** React Imports
 import { useSkin } from "@hooks/useSkin";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 // ** Icons Imports
 import { Facebook, Twitter, Mail, GitHub } from "react-feather";
@@ -42,6 +42,7 @@ const Login = () => {
     email: yup.string().email().required("بخش مورد نظر را تکمیل کنید"),
     password: yup.string().required("بخش مورد نظر را تکمیل کنید"),
   });
+  const navigate = useNavigate();
   const {
     control,
     handleSubmit,
@@ -65,6 +66,7 @@ const Login = () => {
         onSuccess: (response) => {
           toast.dismiss(loading);
           toast.success(response.data.message);
+          navigate("/dashboard");
         },
         onError: (error) => {
           toast.dismiss(loading);

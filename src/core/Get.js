@@ -70,32 +70,49 @@ export const getAssistants = async (id) => {
   const newResponse = response.data.filter((value) => value.courseId === id);
   return newResponse;
 };
-// export const getAssistantworks = async (id) => {
-//   const response = await apiClient.get("/AssistanceWork");
-//   const assistant = await getAssistants(id);
-//   const newResponse = response.data.filter(
-//     (value) =>
-//       value.assistance.user.fName + value.assistance.user.lName ===
-//       assistant.assistanceName,
-//   );
-//   return newResponse;
-// };
-export const getAssistantworks = async (id) => {
-  const [response, assistants] = await Promise.all([
-    apiClient.get("/AssistanceWork"),
-    getAssistants(id),
-  ]);
 
-  const normalize = (text) => (text ?? "").replace(/\s+/g, "");
-  const names = new Set(
-    [assistants].flat().map((a) => normalize(a?.assistanceName)),
-  );
+export const getAssistantWorks = async (id) => {
+  try {
+    const assistant = await getAssistants(id);
 
-  return response.data.filter(({ assistance }) =>
-    names.has(normalize(assistance.user.fName + assistance.user.lName)),
-  );
+    if (!assistant) {
+      return [];
+    }
+
+    const response = await apiClient.get("/AssistanceWork");
+    const allWorks = response.data || [];
+
+    const filteredWorks = allWorks.filter((work) => {
+      if (work.assistanceId && assistant.id) {
+        return work.assistanceId === assistant.id;
+      }
+
+      if (work.assistance?.id && assistant.id) {
+        return work.assistance.id === assistant.id;
+      }
+
+      if (assistant.assistanceName && work.assistance?.user) {
+        const fullName = `${work.assistance.user.fName || ""} ${
+          work.assistance.user.lName || ""
+        }`.trim();
+        return fullName === assistant.assistanceName.trim();
+      }
+
+      return false;
+    });
+
+    return filteredWorks;
+  } catch (error) {
+    return [];
+  }
 };
+
 export const getAllAssistants = async () => {
   const response = await apiClient.get("/CourseAssistance");
+  return response.data;
+};
+
+export const getuser = async () => {
+  const response = await apiClient.get("/SharePanel/GetProfileInfo");
   return response.data;
 };

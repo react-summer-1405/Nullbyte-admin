@@ -1,4 +1,3 @@
-
 import {
   Mail,
   FileText,
@@ -8,7 +7,7 @@ import {
   Users,
   MessageSquare,
   Calendar,
-  Book
+  Book,
 } from "react-feather";
 
 export default [
@@ -96,48 +95,47 @@ export default [
     navLink: "/apps/building/list",
   },
   {
-  id: 'users',
-  title: 'کاربران',
-  icon: <Users size={20} />,
-  navLink: '/apps/user/list'
-},
-{
-  id: "buildings",
-  title: "مدیریت ساختمان‌ها",
-  icon: <Home size={20} />,
-  navLink: "/apps/building/list",
-},
-{
-  id: "comments",
-  title: "مدیریت نظرات",
-  icon: <MessageSquare size={20} />,
-  navLink: "/apps/comments/list",
-},
+    id: "users",
+    title: "کاربران",
+    icon: <Users size={20} />,
+    navLink: "/apps/user/list",
+  },
+  {
+    id: "buildings",
+    title: "مدیریت ساختمان‌ها",
+    icon: <Home size={20} />,
+    navLink: "/apps/building/list",
+  },
+  {
+    id: "comments",
+    title: "مدیریت نظرات",
+    icon: <MessageSquare size={20} />,
+    navLink: "/apps/comments/list",
+  },
 
-{
-  id: "scheduleManagement",
-  title: "مدیریت بازه زمانی",
-  icon: <Calendar size={20} />,
-  children: [
-    {
-      id: "adminSchedule",
-      title: "بازه زمانی ادمین",
-      icon: <Circle size={12} />,
-      navLink: "/Schedule/Admin",
-    },
-    {
-      id: "teacherSchedule",
-      title: "بازه زمانی استاد",
-      icon: <Circle size={12} />,
-      navLink: "/Schedule/Teacher",
-    },
-    {
-      id: "studentSchedule",
-      title: "بازه زمانی دانشجو",
-      icon: <Circle size={12} />,
-      navLink: "/Schedule/Student",
-    },
-  ],
-},
-
+  {
+    id: "scheduleManagement",
+    title: "مدیریت بازه زمانی",
+    icon: <Calendar size={20} />,
+    children: [
+      {
+        id: "adminSchedule",
+        title: "بازه زمانی ادمین",
+        icon: <Circle size={12} />,
+        navLink: "/Schedule/Admin",
+      },
+      {
+        id: "teacherSchedule",
+        title: "بازه زمانی استاد",
+        icon: <Circle size={12} />,
+        navLink: "/Schedule/Teacher",
+      },
+      {
+        id: "studentSchedule",
+        title: "بازه زمانی دانشجو",
+        icon: <Circle size={12} />,
+        navLink: "/Schedule/Student",
+      },
+    ],
+  },
 ];

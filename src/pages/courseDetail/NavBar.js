@@ -146,7 +146,7 @@ const Navbar = ({ courseId }) => {
           <GroupeList id={courseId} />
         </TabPane>
         <TabPane tabId={"6"}>
-          <SocialGroup />
+          <SocialGroup id={courseId} />
         </TabPane>
         <TabPane tabId={"7"}>
           <Assistants courseId={courseId} />

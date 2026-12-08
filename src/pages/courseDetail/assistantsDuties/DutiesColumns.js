@@ -36,6 +36,9 @@ import {
   ArrowDownCircle,
   Check,
 } from "react-feather";
+import convertDate2 from "../../../@core/components/convertDate/ConvertDate2";
+import ViewAssistanceWork from "./ViewAssistanceWork";
+import EditWork from "./EditWork";
 
 // ** Vars
 const invoiceStatusObj = {
@@ -81,10 +84,9 @@ export const dutiesColumns = [
     sortField: "client.name",
     // selector: row => row.client.name,
     cell: (row) => {
-      const name = row.studentName ?? "";
       return (
         <div className="d-flex justify-content-left align-items-center">
-          <h6 className="user-name text-truncate mb-0">{name}</h6>
+          <h6 className="user-name text-truncate mb-0">{row.worktitle}</h6>
         </div>
       );
     },
@@ -95,7 +97,9 @@ export const dutiesColumns = [
     minWidth: "250px",
     sortField: "total",
     // selector: row => row.total,
-    cell: (row) => <span>{row.assistanceName}</span>,
+    cell: (row) => (
+      <span>{row.assistance.user.fName + row.assistance.user.lName}</span>
+    ),
   },
 
   {
@@ -105,14 +109,17 @@ export const dutiesColumns = [
     sortField: "balance",
     // selector: row => row.balance,
     cell: (row) => {
-      return;
+      return row.workDate ? convertDate2(row.workDate) : null;
     },
   },
   {
     name: "عملیات",
     minWidth: "50px",
     cell: (row) => (
-      <div className="column-action d-flex align-items-center"></div>
+      <div className="column-action d-flex gap-1 align-items-center">
+        <ViewAssistanceWork row={row} />
+        <EditWork row={row} />
+      </div>
     ),
   },
 ];

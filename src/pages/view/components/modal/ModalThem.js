@@ -14,7 +14,7 @@ import {
 import Select, { components } from "react-select";
 import { selectThemeColors } from "@utils";
 import UseGEtCourse from "../../../../core/hooks/course/UseGetCourse";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { activeCourse, updateCourseStatus } from "../../../../core/Put";
 import { FastForward } from "react-feather";
 import { getAllTech, getCourseComment, getStatus } from "../../../../core/Get";
@@ -115,7 +115,7 @@ const ModalTheme = ({ courseId }) => {
     mutationKey: ["courseTech"],
     mutationFn: () => postTech(courseId),
   });
-
+  const queryClient = useQueryClient();
   var colorOptions = null;
 
   const ActiveCourse = () => {
@@ -124,7 +124,7 @@ const ModalTheme = ({ courseId }) => {
         { active: true, id: courseId },
         {
           onSuccess: () => {
-            refetch();
+            setValue(active);
           },
         },
       );
@@ -203,7 +203,6 @@ const ModalTheme = ({ courseId }) => {
   const toggleModal = (id) => {
     if (id == "2") {
       ActiveCourse();
-      setModal(id);
     }
     if (id == "3") {
       colorOptions = ModalConfig[2].options;
@@ -213,8 +212,8 @@ const ModalTheme = ({ courseId }) => {
     }
     if (modal !== id) {
       setModal(id);
-    } else {
-      setModal(null);
+    } else if (item.modal) {
+      toggleModal(item.id);
     }
   };
   const fixedOnChange = (value, { action, removedValue }) => {
