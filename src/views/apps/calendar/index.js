@@ -560,17 +560,7 @@ const CalendarComponent = ({ mode = 'admin' }) => {
               </div>
             )}
 
-            {mode !== 'admin' && modeLoading && (
-              <div
-                className='text-muted px-1 pt-1'
-                style={{
-                  direction: 'rtl',
-                  fontSize: '12px'
-                }}
-              >
-                در حال دریافت زمان‌بندی...
-              </div>
-            )}
+        
 
             <Calendar
               key={mode}

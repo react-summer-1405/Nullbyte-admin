@@ -467,6 +467,10 @@ const TicketList = () => {
             </tbody>
           </Table>
         </div>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 2ef955687544e37e58b95174a76b4a8da6f69528
         <div
           className='d-flex justify-content-end'
           style={{ padding: '15px 20px 20px' }}
