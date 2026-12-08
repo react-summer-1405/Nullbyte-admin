@@ -1,4 +1,3 @@
-
 // ** React Imports
 import { Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
@@ -9,10 +8,6 @@ import { store } from "./redux/store";
 import { Provider } from "react-redux";
 
 // ** React Query Imports
-import {
-  QueryClient,
-  QueryClientProvider,
-} from "@tanstack/react-query";
 
 // ** ThemeColors Context
 import { ThemeContext } from "./utility/context/ThemeColors";
@@ -47,18 +42,18 @@ import "./assets/scss/style.scss";
 
 // ** Service Worker
 import * as serviceWorker from "./serviceWorker";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import "../src/@core/assets/fonts/fonts.css";
 
 // ** React Query Client
-const queryClient = new QueryClient();
 
 // ** Lazy load app
 const LazyApp = lazy(() => import("./App"));
 
 const container = document.getElementById("root");
 const root = createRoot(container);
-
+const queryClient = new QueryClient();
 root.render(
   <BrowserRouter>
     <Provider store={store}>
@@ -75,7 +70,7 @@ root.render(
         </Suspense>
       </QueryClientProvider>
     </Provider>
-  </BrowserRouter>
+  </BrowserRouter>,
 );
 
 // If you want your app to work offline and load faster,

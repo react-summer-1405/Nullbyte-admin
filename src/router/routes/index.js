@@ -12,6 +12,7 @@ import PublicRoute from "@components/routes/PublicRoute";
 
 // ** Utils
 import { isObjEmpty } from "@utils";
+import { elements } from "chart.js";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -27,26 +28,42 @@ const DefaultRoute = "/dashboard";
 
 const Dashboard = lazy(() => import("../../pages/Dashboard"));
 const CourseManagement = lazy(() => import("../../pages/CourseManagement"));
-const TechnologyManagement = lazy(() => import("../../pages/TechnologyManagement"));
+const TechnologyManagement = lazy(() =>
+  import("../../pages/TechnologyManagement"),
+);
 const StatusManagement = lazy(() => import("../../pages/StatusManagement"));
-const CourseLevelManagement = lazy(() => import("../../pages/CourseLevelManagement"));
-const NewsManagement = lazy(() => import("../../pages/newsManagement/NewsManagement"));
+const CourseLevelManagement = lazy(() =>
+  import("../../pages/CourseLevelManagement"),
+);
+const NewsManagement = lazy(() =>
+  import("../../pages/newsManagement/NewsManagement"),
+);
 const AddNews = lazy(() => import("../../pages/newsManagement/AddNewsPage"));
 const EditNews = lazy(() => import("../../pages/newsManagement/EditNewsPage"));
-const NewsCategory = lazy(() => import("../../pages/newsManagement/NewsCategoryPage"));
-const NewsDetails = lazy(() => import("../../pages/newsManagement/NewsDetailsPage"));
+const NewsCategory = lazy(() =>
+  import("../../pages/newsManagement/NewsCategoryPage"),
+);
+const NewsDetails = lazy(() =>
+  import("../../pages/newsManagement/NewsDetailsPage"),
+);
 const SecondPage = lazy(() => import("../../pages/SecondPage"));
 const Login = lazy(() => import("../../pages/Login"));
 const Register = lazy(() => import("../../pages/Register"));
 const ForgotPassword = lazy(() => import("../../pages/ForgotPassword"));
 const Error = lazy(() => import("../../pages/Error"));
 const Sample = lazy(() => import("../../pages/Sample"));
+const CourseCreation = lazy(() =>
+  import("../../pages/courseCreation/CourseCreation"),
+);
+const CourseDetail = lazy(() =>
+  import("../../pages/courseDetail/CourseDetail"),
+);
+const Preview = lazy(() => import("../../pages/courseDetail/Preview"));
 const UserList = lazy(() => import("../../views/apps/user/list"));
-const UserView = lazy(() => import('../../views/apps/user/view'))
-const BuildingsList = lazy(() => import('../../views/apps/building/list'))
+const UserView = lazy(() => import("../../views/apps/user/view"));
+const BuildingsList = lazy(() => import("../../views/apps/building/list"));
 const CommentsList = lazy(() => import("../../views/apps/comments/list"));
 const Calendar = lazy(() => import("../../views/apps/calendar"));
-
 
 // ** Merge Routes
 const Routes = [
@@ -94,6 +111,12 @@ const Routes = [
   {
     path: "/NewsDetails/:id",
     element: <NewsDetails />,
+  },
+  { path: "/courses/add", element: <CourseCreation /> },
+  {
+    path: "/courses/detail",
+    element: <CourseDetail />,
+    children: [{ path: "preview", elements: <Preview /> }],
   },
   {
     path: "/sample",

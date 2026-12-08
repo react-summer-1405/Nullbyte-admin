@@ -1,5 +1,8 @@
-@import '../node_modules/prismjs/themes/prism-tomorrow';
-@import './assets/scss/app.scss';
+@import "../node_modules/prismjs/themes/prism-tomorrow";
+@import "./assets/scss/app.scss";
+@import "../src/@core/scss/tailwind.css";
+@import "../node_modules/prismjs/themes/prism-tomorrow";
+@import "./assets/scss/app.scss";
 
 .leaflet-container .leaflet-pane img {
   max-width: none !important;

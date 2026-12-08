@@ -7,7 +7,8 @@ import {
   Circle,
   Users,
   MessageSquare,
-  Calendar
+  Calendar,
+  Book
 } from "react-feather";
 
 export default [
@@ -19,9 +20,16 @@ export default [
   },
   {
     id: "courseManagement",
+
     title: "مدیریت دوره‌ ها",
     icon: <Airplay size={20} />,
     children: [
+      {
+        id: "courseCreation",
+        title: "ساخت دوره",
+        navLink: "/courses/add",
+        icon: <Circle size={12} />,
+      },
       {
         id: "courseList",
         title: "لیست دوره‌ ها",
@@ -59,7 +67,7 @@ export default [
         icon: <Circle size={12} />,
         navLink: "/NewsManagement",
       },
-      
+
       {
         id: "addNews",
         title: "افزودن مقاله",
@@ -74,8 +82,19 @@ export default [
       },
     ],
   },
-  
-  
+
+  {
+    id: "users",
+    title: "کاربران",
+    icon: <Users size={20} />,
+    navLink: "/apps/user/list",
+  },
+  {
+    id: "buildings",
+    title: "مدیریت ساختمان‌ها",
+    icon: <Home size={20} />,
+    navLink: "/apps/building/list",
+  },
   {
   id: 'users',
   title: 'کاربران',
