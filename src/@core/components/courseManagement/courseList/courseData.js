@@ -1,6 +1,6 @@
-
 import Avatar from "@components/avatar";
 import { Eye, Edit, FileText, Archive, Trash } from "react-feather";
+import { Navigate, useNavigate } from "react-router-dom";
 import {
   Badge,
   UncontrolledDropdown,
@@ -8,6 +8,7 @@ import {
   DropdownMenu,
   DropdownItem,
 } from "reactstrap";
+import ViewCourseDetail from "./ViewCourseDetail";
 const formatPersianDate = (date) => {
   if (!date) return "نامشخص";
 
@@ -30,8 +31,7 @@ const ExpandableTable = ({ data }) => {
       </p>
 
       <p>
-        <span className="fw-bold">ظرفیت:</span>{" "}
-        {data.capacity ?? "نامشخص"}
+        <span className="fw-bold">ظرفیت:</span> {data.capacity ?? "نامشخص"}
       </p>
 
       <p>
@@ -40,8 +40,7 @@ const ExpandableTable = ({ data }) => {
       </p>
 
       <p>
-        <span className="fw-bold">تاریخ پایان:</span>{" "}
-        {data.endTime || "نامشخص"}
+        <span className="fw-bold">تاریخ پایان:</span> {data.endTime || "نامشخص"}
       </p>
 
       <p className="m-0">
@@ -79,7 +78,9 @@ export const columns = [
 
           <small className="d-block text-muted">
             {row.miniDescribe
-              ? `${row.miniDescribe.slice(0, 70)}${row.miniDescribe.length > 70 ? "..." : ""}`
+              ? `${row.miniDescribe.slice(0, 70)}${
+                  row.miniDescribe.length > 70 ? "..." : ""
+                }`
               : "توضیحاتی ثبت نشده است"}
           </small>
         </div>
@@ -103,9 +104,7 @@ export const columns = [
     minWidth: "150px",
     selector: (row) => Number(row.cost) || 0,
     cell: (row) => (
-      <span>
-        {Number(row.cost || 0).toLocaleString("fa-IR")} تومان
-      </span>
+      <span>{Number(row.cost || 0).toLocaleString("fa-IR")} تومان</span>
     ),
   },
   {
@@ -113,9 +112,7 @@ export const columns = [
     sortable: true,
     minWidth: "180px",
     selector: (row) => row.lastUpdate || "",
-    cell: (row) => (
-      <span>{formatPersianDate(row.lastUpdate)}</span>
-    ),
+    cell: (row) => <span>{formatPersianDate(row.lastUpdate)}</span>,
   },
   {
     name: <strong style={{ fontSize: "14px" }}>وضعیت دوره</strong>,
@@ -125,9 +122,7 @@ export const columns = [
     cell: (row) => {
       const isExpired = row.isExpire === true;
       const isActive =
-        row.active === true ||
-        row.active === 1 ||
-        row.active === "true";
+        row.active === true || row.active === 1 || row.active === "true";
 
       return (
         <Badge
@@ -135,16 +130,12 @@ export const columns = [
             isExpired
               ? "light-danger"
               : isActive
-                ? "light-success"
-                : "light-warning"
+              ? "light-success"
+              : "light-warning"
           }
           pill
         >
-          {isExpired
-            ? "منقضی شده"
-            : isActive
-              ? "فعال"
-              : "غیرفعال"}
+          {isExpired ? "منقضی شده" : isActive ? "فعال" : "غیرفعال"}
         </Badge>
       );
     },
@@ -152,14 +143,9 @@ export const columns = [
   {
     name: <strong style={{ fontSize: "14px" }}>عملیات</strong>,
     allowOverflow: true,
-    cell: () => (
+    cell: (data) => (
       <div className="d-flex gap-2">
-            
-        
-        <Eye size={15} />
-
-            
-
+        <ViewCourseDetail id={data.courseId} />
         <Edit size={15} />
       </div>
     ),

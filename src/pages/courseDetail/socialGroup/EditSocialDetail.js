@@ -13,7 +13,7 @@ import {
   FormFeedback,
 } from "reactstrap";
 import * as Yup from "yup";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { replyCommnet } from "../../../core/Post";
 import toast from "react-hot-toast";
 import { useForm, Controller } from "react-hook-form";
@@ -34,7 +34,7 @@ const EditSocialDetail = ({ row }) => {
     groupeName: Yup.string().required("نمی تواند خالی باشد"),
     capacity: Yup.string().required("نمی تواند خالی باشد"),
   });
-
+  const queryClient = useQueryClient();
   const {
     control,
     handleSubmit,
@@ -56,6 +56,7 @@ const EditSocialDetail = ({ row }) => {
         onSuccess: (response) => {
           toast.dismiss(loading);
           toast.success(response.data.message);
+          queryClient.invalidateQueries({ queryKey: ["socialGroup"] });
         },
         onError: (error) => {
           toast.dismiss(loading);

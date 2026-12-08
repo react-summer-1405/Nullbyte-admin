@@ -7,14 +7,12 @@ import {
   ModalBody,
   ModalFooter,
   Label,
-  Input,
   UncontrolledTooltip,
   Form,
   FormFeedback,
 } from "reactstrap";
 import * as Yup from "yup";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { replyCommnet } from "../../../core/Post";
 import toast from "react-hot-toast";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -26,6 +24,13 @@ const EditAssistant = ({ row }) => {
   const defaultValues = {
     assistant: row.userId ? { id: row.id, userId: row.userId } : null,
   };
+
+  const ReplySchema = Yup.object({
+    assistant: Yup.object({
+      id: Yup.mixed().required("دستیار را انتخاب کنید"),
+      userId: Yup.mixed().required("دستیار را انتخاب کنید"),
+    }).required("دستیار را انتخاب کنید"),
+  });
   const queryClient = useQueryClient();
   const { data: allAssistance } = useQuery({
     queryKey: ["allAssistance"],
@@ -40,10 +45,6 @@ const EditAssistant = ({ row }) => {
   });
   const { mutate, isPending, isSuccess } = useMutation({
     mutationFn: changeAssistance,
-  });
-  const ReplySchema = Yup.object({
-    id: Yup.mixed().required(),
-    userId: Yup.mixed().required(),
   });
 
   const {
@@ -61,7 +62,7 @@ const EditAssistant = ({ row }) => {
       {
         courseId: row.courseId,
         id: values.assistant.id,
-        userId: values.assistant.userId,
+        userId: values.userId.userId,
       },
       {
         onSuccess: (response) => {
@@ -134,9 +135,9 @@ const EditAssistant = ({ row }) => {
             <Button
               type="submit"
               color="primary"
-              onClick={() =>
-                isSuccess ? setFormModal(formModal) : setFormModal(!formModal)
-              }
+              onClick={() => {
+                isPending ? setFormModal(formModal) : setFormModal(!formModal);
+              }}
               disabled={isPending}
               form={`reply-form-${row.id}`}
             >

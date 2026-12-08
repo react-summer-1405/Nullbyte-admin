@@ -55,3 +55,8 @@ export const addStudentToGroup = async (values) => {
   );
   return response;
 };
+
+export const createWork = async (value) => {
+  const response = await apiClient.post("/AssistanceWork", value);
+  return response;
+};
