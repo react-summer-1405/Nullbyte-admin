@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSkin } from "@hooks/useSkin";
 import { ChevronDown, Plus } from "react-feather";
@@ -18,7 +17,10 @@ import { getCourseLevelColumns } from "./courseLevelData";
 import CourseLevelCount from "./CourseLevelCount";
 import AddCourseLevelModal from "./AddCourseLevelModal";
 
-import { getCourseLevels, addCourseLevel } from "../../../services/courseLevelService";
+import {
+  getCourseLevels,
+  addCourseLevel,
+} from "../../../services/courseLevelService";
 
 const CourseLevelTable = () => {
   const { skin } = useSkin();
@@ -39,7 +41,9 @@ const CourseLevelTable = () => {
   const fetchCourseLevels = useCallback(async () => {
     try {
       setLoading(true);
+
       const response = await getCourseLevels();
+
       setData(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       console.error(
@@ -62,20 +66,13 @@ const CourseLevelTable = () => {
       await addCourseLevel(formData);
 
       await fetchCourseLevels();
-
-      setIsAddModalOpen(false);
-
-      alert("سطح دوره با موفقیت ثبت شد");
     } catch (error) {
       console.error(
         "خطا در ثبت سطح دوره:",
         error.response?.data || error.message
       );
 
-      alert(
-        error.response?.data?.message ||
-        "ثبت سطح دوره انجام نشد. دسترسی API را بررسی کنید."
-      );
+      throw error;
     } finally {
       setAdding(false);
     }
@@ -116,7 +113,11 @@ const CourseLevelTable = () => {
 
   const paginatedData = useMemo(() => {
     const startIndex = currentPage * rowsPerPage;
-    return filteredData.slice(startIndex, startIndex + rowsPerPage);
+
+    return filteredData.slice(
+      startIndex,
+      startIndex + rowsPerPage
+    );
   }, [filteredData, currentPage, rowsPerPage]);
 
   const columns = useMemo(
@@ -178,6 +179,7 @@ const CourseLevelTable = () => {
             disabled={adding}
           >
             <Plus size={15} />
+
             <span className="align-middle ms-50">
               افزودن سطح دوره
             </span>
@@ -191,9 +193,16 @@ const CourseLevelTable = () => {
             }}
           >
             <Row className="align-items-end justify-content-between mx-0 mb-1">
-              <Col md="5" sm="12" className="d-flex align-items-end gap-1 mt-1">
+              <Col
+                md="5"
+                sm="12"
+                className="d-flex align-items-end gap-1 mt-1"
+              >
                 <div className="d-flex align-items-center gap-1 flex-grow-1">
-                  <Label for="course-level-search">جست‌وجو</Label>
+                  <Label for="course-level-search">
+                    جست‌وجو
+                  </Label>
+
                   <Input
                     id="course-level-search"
                     type="text"
@@ -205,8 +214,15 @@ const CourseLevelTable = () => {
                 </div>
               </Col>
 
-              <Col md="2" sm="12" className="d-flex align-items-center gap-1 mt-1">
-                <Label for="course-level-rows-per-page">نمایش</Label>
+              <Col
+                md="2"
+                sm="12"
+                className="d-flex align-items-center gap-1 mt-1"
+              >
+                <Label for="course-level-rows-per-page">
+                  نمایش
+                </Label>
+
                 <Input
                   id="course-level-rows-per-page"
                   type="select"
@@ -231,9 +247,11 @@ const CourseLevelTable = () => {
                 customStyles={customStyles}
                 className="react-dataTable"
                 sortIcon={<ChevronDown size={10} />}
-                progressPending={loading}
+                // progressPending={loading}
                 progressComponent={
-                  <div className="p-2">در حال دریافت اطلاعات...</div>
+                  <div className="p-2">
+                    در حال دریافت اطلاعات...
+                  </div>
                 }
                 noDataComponent="اطلاعاتی برای نمایش وجود ندارد"
               />
@@ -244,7 +262,11 @@ const CourseLevelTable = () => {
                 <ReactPaginate
                   previousLabel=""
                   nextLabel=""
-                  forcePage={pageCount > 0 ? Math.min(currentPage, pageCount - 1) : 0}
+                  forcePage={
+                    pageCount > 0
+                      ? Math.min(currentPage, pageCount - 1)
+                      : 0
+                  }
                   onPageChange={handlePagination}
                   pageCount={pageCount}
                   breakLabel="..."

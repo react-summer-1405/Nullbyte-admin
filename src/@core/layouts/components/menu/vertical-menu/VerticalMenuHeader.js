@@ -7,7 +7,7 @@ import { Disc, X, Circle } from "react-feather";
 
 // ** Config
 import themeConfig from "@configs/themeConfig";
-
+import headerLogo from "@src/assets/images/logo/headerLogo.png";
 // ** Utils
 import { getUserData, getHomeRouteForLoggedInUser } from "@utils";
 
@@ -30,27 +30,6 @@ const VerticalMenuHeader = (props) => {
   }, [menuHover, menuCollapsed]);
 
   // ** Menu toggler component
-  const Toggler = () => {
-    if (!menuCollapsed) {
-      return (
-        <Disc
-          size={20}
-          data-tour="toggle-icon"
-          className="text-primary toggle-icon d-none d-xl-block"
-          onClick={() => setMenuCollapsed(true)}
-        />
-      );
-    } else {
-      return (
-        <Circle
-          size={20}
-          data-tour="toggle-icon"
-          className="text-primary toggle-icon d-none d-xl-block"
-          onClick={() => setMenuCollapsed(false)}
-        />
-      );
-    }
-  };
 
   return (
     <div className="navbar-header">
@@ -60,15 +39,23 @@ const VerticalMenuHeader = (props) => {
             to={user ? getHomeRouteForLoggedInUser(user.role) : "/"}
             className="navbar-brand"
           >
-            <span className="brand-logo">
-              <img src={themeConfig.app.appLogoImage} alt="logo" />
+            <span >
+              <span >
+                <img
+                  src={headerLogo}
+                  alt="logo"
+                  style={{
+                    width: "180px",
+                    height: "40px",
+
+                  }}
+                />
+              </span>
             </span>
-            <h2 className="brand-text mb-0">{themeConfig.app.appName}</h2>
           </NavLink>
         </li>
         <li className="nav-item nav-toggle">
           <div className="nav-link modern-nav-toggle cursor-pointer">
-            <Toggler />
             <X
               onClick={() => setMenuVisibility(false)}
               className="toggle-icon icon-x d-block d-xl-none"

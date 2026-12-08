@@ -1,3 +1,4 @@
+
 import { Edit, Layers } from "react-feather";
 import { Button } from "reactstrap";
 
@@ -41,12 +42,10 @@ export const getStatusColumns = (onEdit) => [
     cell: () => (
       <div className="d-flex align-items-center justify-content-start w-100">
         <div
-          className="d-flex align-items-center justify-content-center rounded-circle"
+          className="d-flex align-items-center justify-content-center rounded-circle bg-light-primary text-primary"
           style={{
             width: "34px",
             height: "34px",
-            backgroundColor: "rgba(115, 103, 240, 0.15)",
-            color: "#7367f0",
           }}
         >
           <Layers size={17} />

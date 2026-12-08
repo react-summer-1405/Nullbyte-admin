@@ -23,9 +23,9 @@ const getLayout = {
 const TemplateTitle = "%s - Vuexy React Admin Template";
 
 // ** Default Route
-const DefaultRoute = "/home";
+const DefaultRoute = "/dashboard";
 
-const Home = lazy(() => import("../../pages/Home"));
+const Dashboard = lazy(() => import("../../pages/Dashboard"));
 const CourseManagement = lazy(() => import("../../pages/CourseManagement"));
 const TechnologyManagement = lazy(() => import("../../pages/TechnologyManagement"));
 const StatusManagement = lazy(() => import("../../pages/StatusManagement"));
@@ -34,6 +34,7 @@ const NewsManagement = lazy(() => import("../../pages/newsManagement/NewsManagem
 const AddNews = lazy(() => import("../../pages/newsManagement/AddNewsPage"));
 const EditNews = lazy(() => import("../../pages/newsManagement/EditNewsPage"));
 const NewsCategory = lazy(() => import("../../pages/newsManagement/NewsCategoryPage"));
+const NewsDetails = lazy(() => import("../../pages/newsManagement/NewsDetailsPage"));
 const SecondPage = lazy(() => import("../../pages/SecondPage"));
 const Login = lazy(() => import("../../pages/Login"));
 const Register = lazy(() => import("../../pages/Register"));
@@ -55,8 +56,8 @@ const Routes = [
     element: <Navigate replace to={DefaultRoute} />,
   },
   {
-    path: "/home",
-    element: <Home />,
+    path: "/dashboard",
+    element: <Dashboard />,
   },
   {
     path: "/CourseManagement",
@@ -89,6 +90,10 @@ const Routes = [
   {
     path: "/NewsCategory",
     element: <NewsCategory />,
+  },
+  {
+    path: "/NewsDetails/:id",
+    element: <NewsDetails />,
   },
   {
     path: "/sample",

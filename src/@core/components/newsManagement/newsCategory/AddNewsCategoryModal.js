@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 import {
   Offcanvas,
@@ -40,15 +41,28 @@ const AddNewsCategoryModal = ({
     event.preventDefault();
 
     if (!formData.categoryName.trim()) {
+      toast.error("لطفاً نام دسته‌بندی را وارد کنید.");
       return;
     }
 
-    await onSave(formData);
+    try {
+      await onSave(formData);
 
-    setFormData(initialFormData);
+      toast.success("دسته‌بندی اخبار با موفقیت ثبت شد.");
+
+      setFormData(initialFormData);
+      toggle();
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message ||
+          "خطا در ثبت دسته‌بندی اخبار."
+      );
+    }
   };
 
   const handleClose = () => {
+    if (loading) return;
+
     setFormData(initialFormData);
     toggle();
   };

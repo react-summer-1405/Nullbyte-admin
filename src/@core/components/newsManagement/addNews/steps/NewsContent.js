@@ -1,7 +1,5 @@
-
-import { useState } from "react";
-import { EditorState } from "draft-js";
-import { Editor } from "react-draft-wysiwyg";
+import { useEffect, useRef } from "react";
+import EditorJS from "@editorjs/editorjs";
 import { useSkin } from "@hooks/useSkin";
 import {
   Card,
@@ -13,105 +11,117 @@ import {
   Button,
 } from "reactstrap";
 import { ChevronRight, ChevronLeft } from "react-feather";
-import "react-draft-wysiwyg/dist/react-draft-wysiwyg.css";
+import { AppToast } from "../../../../components/AppToast";
 
-const EditNewsContent = ({ stepper, content, setContent }) => {
+const AddNewsContent = ({ stepper, content, setContent }) => {
   const { skin } = useSkin();
   const isDark = skin === "dark";
 
-  const [value, setValue] = useState(
-    () => content || EditorState.createEmpty()
-  );
-
-  const handleNext = () => {
-    setContent(value);
-    stepper?.next();
-  };
+  const holderRef = useRef(null);
+  const editorRef = useRef(null);
 
   const background = isDark ? "#283046" : "#ffffff";
   const textColor = isDark ? "#ffffff" : "#5e5873";
   const borderColor = isDark ? "#404656" : "#ebe9f1";
 
+  useEffect(() => {
+    if (!holderRef.current) return;
+
+    const editor = new EditorJS({
+      holder: holderRef.current,
+      data: content?.blocks ? content : { blocks: [] },
+      placeholder: "متن خبر را اینجا بنویسید...",
+      minHeight: 300,
+      inlineToolbar: true,
+      onReady: () => {
+        editorRef.current = editor;
+      },
+    });
+
+    editorRef.current = editor;
+
+    return () => {
+      if (editorRef.current) {
+        editorRef.current.destroy();
+        editorRef.current = null;
+      }
+    };
+  }, []);
+
+  const handleNext = async () => {
+    if (!editorRef.current) return;
+
+    try {
+      const data = await editorRef.current.save();
+
+      setContent(data);
+      stepper?.next();
+    } catch (error) {
+      console.error("خطا در ذخیره محتوای خبر:", error);
+      AppToast.error("ذخیره محتوای خبر با خطا مواجه شد.");
+    }
+  };
+
   return (
-    <div className="edit-news-content-editor">
+    <div className="add-news-content-editor">
       <style>
         {`
-          .edit-news-content-editor .rdw-editor-toolbar {
-            background: ${background} !important;
-            border: 1px solid ${borderColor} !important;
+          .add-news-content-editor .codex-editor {
+            background: ${background};
+            color: ${textColor};
+            border: 1px solid ${borderColor};
+            border-radius: 0.375rem;
+            padding: 1rem;
           }
 
-          .edit-news-content-editor .rdw-option-wrapper,
-          .edit-news-content-editor .rdw-dropdown-wrapper {
-            background: ${background} !important;
-            border-color: ${borderColor} !important;
-            color: ${textColor} !important;
-            box-shadow: none !important;
-          }
-
-          .edit-news-content-editor .rdw-option-wrapper img {
-            filter: ${isDark ? "invert(1)" : "none"};
-          }
-
-          .edit-news-content-editor .rdw-dropdown-wrapper:hover,
-          .edit-news-content-editor .rdw-option-wrapper:hover {
-            background: ${isDark ? "#3b4253" : "#f3f2f7"} !important;
-          }
-
-          .edit-news-content-editor .rdw-dropdown-optionwrapper {
-            background: ${background} !important;
-            border-color: ${borderColor} !important;
-          }
-
-          .edit-news-content-editor .rdw-dropdownoption-default {
-            color: ${textColor} !important;
-          }
-
-          .edit-news-content-editor .rdw-dropdownoption-highlighted {
-            background: ${isDark ? "#3b4253" : "#f3f2f7"} !important;
-          }
-
-          .edit-news-content-editor .DraftEditor-root,
-          .edit-news-content-editor .DraftEditor-editorContainer,
-          .edit-news-content-editor .public-DraftEditor-content {
-            background: ${background} !important;
-            color: ${textColor} !important;
-          }
-
-          .edit-news-content-editor .public-DraftEditor-content {
+          .add-news-content-editor .codex-editor__redactor {
             min-height: 300px;
-            caret-color: ${textColor};
+            padding-bottom: 2rem !important;
           }
 
-          .edit-news-content-editor .public-DraftEditor-content div,
-          .edit-news-content-editor .public-DraftEditor-content span {
+          .add-news-content-editor .ce-block,
+          .add-news-content-editor .ce-paragraph {
             color: ${textColor};
           }
 
-          .edit-news-content-editor .public-DraftEditorPlaceholder-root {
-            color: ${isDark ? "#9ca3af" : "#b9b9c3"} !important;
+          .add-news-content-editor .ce-paragraph {
+            line-height: 2;
           }
 
-          .edit-news-content-editor .rdw-link-modal,
-          .edit-news-content-editor .rdw-image-modal,
-          .edit-news-content-editor .rdw-embedded-modal,
-          .edit-news-content-editor .rdw-colorpicker-modal {
-            background: ${background} !important;
-            color: ${textColor} !important;
-            border-color: ${borderColor} !important;
+          .add-news-content-editor .ce-toolbar__plus,
+          .add-news-content-editor .ce-toolbar__settings-btn {
+            color: ${textColor};
           }
 
-          .edit-news-content-editor .rdw-link-modal input,
-          .edit-news-content-editor .rdw-image-modal input,
-          .edit-news-content-editor .rdw-embedded-modal input {
-            background: ${isDark ? "#161d31" : "#ffffff"} !important;
-            color: ${textColor} !important;
-            border-color: ${borderColor} !important;
+          .add-news-content-editor .ce-toolbar__plus:hover,
+          .add-news-content-editor .ce-toolbar__settings-btn:hover {
+            background: ${isDark ? "#3b4253" : "#f3f2f7"};
           }
 
-          .edit-news-content-editor .rdw-link-modal label,
-          .edit-news-content-editor .rdw-image-modal label {
-            color: ${textColor} !important;
+          .add-news-content-editor .ce-inline-toolbar,
+          .add-news-content-editor .ce-popover,
+          .add-news-content-editor .ce-conversion-toolbar {
+            background: ${background};
+            border-color: ${borderColor};
+            color: ${textColor};
+          }
+
+          .add-news-content-editor .ce-popover__item,
+          .add-news-content-editor .ce-inline-tool {
+            color: ${textColor};
+          }
+
+          .add-news-content-editor .ce-popover__item:hover,
+          .add-news-content-editor .ce-inline-tool:hover {
+            background: ${isDark ? "#3b4253" : "#f3f2f7"};
+          }
+
+          .add-news-content-editor .ce-paragraph[data-placeholder]:empty::before {
+            color: ${isDark ? "#9ca3af" : "#b9b9c3"};
+          }
+
+          .add-news-content-editor [contenteditable="true"] {
+            caret-color: ${textColor};
           }
         `}
       </style>
@@ -123,30 +133,18 @@ const EditNewsContent = ({ stepper, content, setContent }) => {
         }}
       >
         <CardHeader>
-          <CardTitle tag="h4">ویرایش محتوای خبر</CardTitle>
+          <CardTitle tag="h4">
+            افزودن محتوای خبر
+          </CardTitle>
         </CardHeader>
 
         <CardBody>
           <Row>
             <Col md="12">
-              <Editor
-                editorState={value}
-                onEditorStateChange={setValue}
-                wrapperClassName="w-100"
-                editorClassName="border rounded p-1"
-                toolbarClassName="border rounded"
-                placeholder="متن خبر را اینجا ویرایش کنید..."
-                textAlignment="left"
-                toolbarStyle={{
-                  backgroundColor: background,
-                  borderColor: borderColor,
-                }}
-                editorStyle={{
-                  backgroundColor: background,
-                  color: textColor,
-                  minHeight: "300px",
-                  caretColor: textColor,
-                }}
+              <div
+                ref={holderRef}
+                dir="rtl"
+                className="w-100"
               />
             </Col>
 
@@ -180,4 +178,4 @@ const EditNewsContent = ({ stepper, content, setContent }) => {
   );
 };
 
-export default EditNewsContent;
+export default AddNewsContent;

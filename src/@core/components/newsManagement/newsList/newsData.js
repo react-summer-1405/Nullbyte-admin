@@ -3,6 +3,7 @@ import Avatar from "@components/avatar";
 import {
   MoreVertical,
   Edit,
+  Eye,
   FileText,
   Archive,
   Trash,
@@ -60,7 +61,9 @@ export const getColumns = (navigate) => [
 
           <small className="d-block text-muted">
             {row.miniDescribe
-              ? `${row.miniDescribe.slice(0, 70)}${row.miniDescribe.length > 70 ? "..." : ""}`
+              ? `${row.miniDescribe.slice(0, 70)}${
+                  row.miniDescribe.length > 70 ? "..." : ""
+                }`
               : "توضیحاتی ثبت نشده است"}
           </small>
         </div>
@@ -110,7 +113,10 @@ export const getColumns = (navigate) => [
         row.active === "true";
 
       return (
-        <Badge color={isActive ? "light-success" : "light-danger"} pill>
+        <Badge
+          color={isActive ? "light-success" : "light-danger"}
+          pill
+        >
           {isActive ? "فعال" : "غیرفعال"}
         </Badge>
       );
@@ -119,46 +125,14 @@ export const getColumns = (navigate) => [
   {
     name: <strong style={{ fontSize: "14px" }}>عملیات</strong>,
     allowOverflow: true,
-    minWidth: "120px",
+    minWidth: "140px",
     cell: (row) => (
-      <div className="d-flex align-items-center">
-        <UncontrolledDropdown>
-          <DropdownToggle className="pe-1" tag="span">
-            <MoreVertical size={15} style={{ cursor: "pointer" }} />
-          </DropdownToggle>
-
-          <DropdownMenu end>
-            <DropdownItem
-              tag="a"
-              href="/"
-              className="w-100"
-              onClick={(e) => e.preventDefault()}
-            >
-              <FileText size={15} style={{ cursor: "pointer" }} />
-              <span className="align-middle ms-50">جزئیات</span>
-            </DropdownItem>
-
-            <DropdownItem
-              tag="a"
-              href="/"
-              className="w-100"
-              onClick={(e) => e.preventDefault()}
-            >
-              <Archive size={15} style={{ cursor: "pointer" }} />
-              <span className="align-middle ms-50">بایگانی</span>
-            </DropdownItem>
-
-            <DropdownItem
-              tag="a"
-              href="/"
-              className="w-100"
-              onClick={(e) => e.preventDefault()}
-            >
-              <Trash size={15} style={{ cursor: "pointer" }} />
-              <span className="align-middle ms-50">حذف</span>
-            </DropdownItem>
-          </DropdownMenu>
-        </UncontrolledDropdown>
+      <div className="d-flex align-items-center gap-1">
+        
+        <Eye size={15} 
+              style={{ cursor: "pointer" }}
+              onClick={() => navigate(`/NewsDetails/${row.id}`)}/>
+              
 
         <Edit
           size={15}

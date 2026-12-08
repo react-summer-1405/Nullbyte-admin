@@ -1,11 +1,5 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import {
-  EditorState,
-  ContentState,
-  convertToRaw,
-} from "draft-js";
 
 import Wizard from "@components/wizard";
 import BasicInfo from "@components/newsManagement/addNews/steps/BasicInfo";
@@ -20,6 +14,75 @@ import {
 } from "reactstrap";
 
 import { getNews, updateNews } from "../../../services/newsService";
+import { AppToast } from "../../../components/AppToast";
+
+const convertContent = (value) => {
+  if (!value) {
+    return {
+      blocks: [],
+    };
+  }
+
+  try {
+    const parsed =
+      typeof value === "string"
+        ? JSON.parse(value)
+        : value;
+
+    if (parsed?.blocks && Array.isArray(parsed.blocks)) {
+      const isDraftContent = parsed.blocks.some(
+        (block) => block.type === "unstyled"
+      );
+
+      if (isDraftContent) {
+        return {
+          time: Date.now(),
+          blocks: parsed.blocks
+            .filter((block) => block.text)
+            .map((block) => ({
+              type: "paragraph",
+              data: {
+                text: block.text,
+              },
+            })),
+          version: "2.31.7",
+        };
+      }
+
+      return parsed;
+    }
+
+    if (typeof parsed === "string") {
+      return {
+        blocks: parsed
+          ? [
+              {
+                type: "paragraph",
+                data: {
+                  text: parsed,
+                },
+              },
+            ]
+          : [],
+      };
+    }
+
+    return {
+      blocks: [],
+    };
+  } catch {
+    return {
+      blocks: [
+        {
+          type: "paragraph",
+          data: {
+            text: value,
+          },
+        },
+      ],
+    };
+  }
+};
 
 const EditNews = () => {
   const { id } = useParams();
@@ -32,7 +95,6 @@ const EditNews = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
 
   const [formData, setFormData] = useState({
     title: "",
@@ -44,9 +106,9 @@ const EditNews = () => {
     category: null,
   });
 
-  const [content, setContent] = useState(() =>
-    EditorState.createEmpty()
-  );
+  const [content, setContent] = useState({
+    blocks: [],
+  });
 
   const [selectedImage, setSelectedImage] = useState(null);
   const [imagePreview, setImagePreview] = useState("");
@@ -80,7 +142,7 @@ const EditNews = () => {
         ];
 
         const selectedNews = allNews.find(
-          (item) => item.id === id
+          (item) => String(item.id) === String(id)
         );
 
         if (!selectedNews) {
@@ -106,28 +168,8 @@ const EditNews = () => {
             : null,
         });
 
-        let editorText = "";
-
-        try {
-          const parsedContent = JSON.parse(
-            selectedNews.describe || ""
-          );
-
-          if (Array.isArray(parsedContent.blocks)) {
-            editorText = parsedContent.blocks
-              .map((block) => block.data?.text || "")
-              .join("\n");
-          } else {
-            editorText = selectedNews.describe || "";
-          }
-        } catch {
-          editorText = selectedNews.describe || "";
-        }
-
         setContent(
-          EditorState.createWithContent(
-            ContentState.createFromText(editorText)
-          )
+          convertContent(selectedNews.describe)
         );
 
         setImagePreview(
@@ -171,14 +213,16 @@ const EditNews = () => {
 
     try {
       setSaving(true);
-      setMessage("");
-      setError("");
 
       if (!formData.category?.value) {
         throw new Error("لطفاً دسته‌بندی خبر را انتخاب کنید.");
       }
 
-      if (!content.getCurrentContent().hasText()) {
+      const hasContent = content.blocks?.some((block) =>
+        block.data?.text?.trim()
+      );
+
+      if (!hasContent) {
         throw new Error("لطفاً متن خبر را وارد کنید.");
       }
 
@@ -190,23 +234,7 @@ const EditNews = () => {
       data.append("GoogleDescribe", formData.googleDescribe);
       data.append("MiniDescribe", formData.miniDescribe);
 
-      const rawContent = convertToRaw(
-        content.getCurrentContent()
-      );
-
-      const editorJsContent = {
-        time: Date.now(),
-        blocks: rawContent.blocks.map((block) => ({
-          id: block.key,
-          type: "paragraph",
-          data: {
-            text: block.text,
-          },
-        })),
-        version: "2.31.7",
-      };
-
-      data.append("Describe", JSON.stringify(editorJsContent));
+      data.append("Describe", JSON.stringify(content));
 
       data.append("Keyword", formData.keywords);
       data.append("IsSlider", String(formData.isShow));
@@ -243,16 +271,18 @@ const EditNews = () => {
       const response = await updateNews(data);
 
       if (response.data?.success) {
-        setMessage(
-          response.data.message || "تغییرات خبر با موفقیت ذخیره شد."
+        AppToast.success(
+          response.data.message ||
+          "تغییرات خبر با موفقیت ذخیره شد."
         );
       } else {
         throw new Error(
-          response.data?.message || "ذخیره تغییرات انجام نشد."
+          response.data?.message ||
+          "ذخیره تغییرات انجام نشد."
         );
       }
     } catch (err) {
-      setError(
+      AppToast.error(
         err.response?.data?.message ||
         err.message ||
         "خطا در ویرایش خبر"
@@ -312,8 +342,6 @@ const EditNews = () => {
           imagePreview={imagePreview}
           onSubmit={handleSubmit}
           saving={saving}
-          message={message}
-          error={error}
         />
       ),
     },

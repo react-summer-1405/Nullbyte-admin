@@ -1,23 +1,138 @@
-
 import { useEffect, useState } from "react";
-import { convertToRaw } from "draft-js";
-import { Editor } from "react-draft-wysiwyg";
 import {
   CardBody,
   Row,
   Col,
   Button,
-  Alert,
 } from "reactstrap";
 import { ChevronRight } from "react-feather";
 import { createNews } from "../../../../services/newsService";
-import "react-draft-wysiwyg/dist/react-draft-wysiwyg.css";
+import { AppToast } from "../../../../components/AppToast";
 
-const NewsPreview = ({ stepper, formData, content, selectedImage }) => {
+const renderInlineText = (text = "") => (
+  <span dangerouslySetInnerHTML={{ __html: text }} />
+);
+
+const renderListItems = (items = []) => {
+  return items.map((item, index) => {
+    const text =
+      typeof item === "string"
+        ? item
+        : item?.content || "";
+
+    return (
+      <li key={index}>
+        {renderInlineText(text)}
+      </li>
+    );
+  });
+};
+
+const renderBlock = (block, index) => {
+  const data = block.data || {};
+
+  switch (block.type) {
+    case "paragraph":
+      return (
+        <p key={index} className="mb-1">
+          {renderInlineText(data.text)}
+        </p>
+      );
+
+    case "header": {
+      const level = Math.min(
+        Math.max(Number(data.level) || 2, 1),
+        6
+      );
+
+      const Heading = `h${level}`;
+
+      return (
+        <Heading key={index} className="mt-2 mb-1">
+          {renderInlineText(data.text)}
+        </Heading>
+      );
+    }
+
+    case "list": {
+      const ListTag =
+        data.style === "ordered" ? "ol" : "ul";
+
+      return (
+        <ListTag key={index} className="mb-1 ps-2">
+          {renderListItems(data.items)}
+        </ListTag>
+      );
+    }
+
+    case "quote":
+      return (
+        <blockquote
+          key={index}
+          className="border-start border-primary border-3 ps-2 my-2"
+        >
+          <p className="mb-50">
+            {renderInlineText(data.text)}
+          </p>
+
+          {data.caption && (
+            <footer className="text-muted small">
+              {renderInlineText(data.caption)}
+            </footer>
+          )}
+        </blockquote>
+      );
+
+    case "image":
+      return (
+        <figure key={index} className="my-2">
+          {data.file?.url && (
+            <img
+              src={data.file.url}
+              alt={data.caption || "تصویر مقاله"}
+              className="img-fluid rounded"
+              style={{
+                maxHeight: "450px",
+                objectFit: "contain",
+              }}
+            />
+          )}
+
+          {data.caption && (
+            <figcaption className="text-muted small mt-50">
+              {renderInlineText(data.caption)}
+            </figcaption>
+          )}
+        </figure>
+      );
+
+    case "code":
+      return (
+        <pre
+          key={index}
+          className="bg-light p-1 rounded text-start"
+          dir="ltr"
+        >
+          <code>{data.code}</code>
+        </pre>
+      );
+
+    case "delimiter":
+      return <hr key={index} className="my-2" />;
+
+    default:
+      return null;
+  }
+};
+
+const NewsPreview = ({
+  stepper,
+  formData,
+  content,
+  selectedImage,
+}) => {
   const [imageUrl, setImageUrl] = useState("");
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
-  const [messageType, setMessageType] = useState("success");
 
   useEffect(() => {
     if (!selectedImage) {
@@ -36,12 +151,26 @@ const NewsPreview = ({ stepper, formData, content, selectedImage }) => {
     return () => URL.revokeObjectURL(url);
   }, [selectedImage]);
 
+  const blocks = Array.isArray(content?.blocks)
+    ? content.blocks
+    : [];
+
+  const hasArticleContent = blocks.some((block) => {
+    const data = block.data || {};
+
+    return (
+      data.text?.trim() ||
+      data.code?.trim() ||
+      (Array.isArray(data.items) && data.items.length > 0) ||
+      data.file?.url
+    );
+  });
+
   const handleSubmit = async () => {
     if (loading) return;
 
     try {
       setLoading(true);
-      setMessage("");
 
       if (!formData.category?.value) {
         throw new Error("لطفاً دسته‌بندی مقاله را انتخاب کنید.");
@@ -51,7 +180,7 @@ const NewsPreview = ({ stepper, formData, content, selectedImage }) => {
         throw new Error("لطفاً تصویر کاور مقاله را انتخاب کنید.");
       }
 
-      if (!content?.getCurrentContent?.().hasText()) {
+      if (!hasArticleContent) {
         throw new Error("لطفاً محتوای مقاله را وارد کنید.");
       }
 
@@ -62,11 +191,7 @@ const NewsPreview = ({ stepper, formData, content, selectedImage }) => {
       data.append("GoogleDescribe", formData.googleDescribe);
       data.append("MiniDescribe", formData.miniDescribe);
 
-      const articleContent = JSON.stringify(
-        convertToRaw(content.getCurrentContent())
-      );
-
-      data.append("Describe", articleContent);
+      data.append("Describe", JSON.stringify(content));
       data.append("Keyword", formData.keywords);
       data.append("IsSlider", String(formData.isShow));
       data.append("NewsCatregoryId", formData.category.value);
@@ -99,10 +224,9 @@ const NewsPreview = ({ stepper, formData, content, selectedImage }) => {
       const response = await createNews(data);
 
       if (response.data?.success) {
-        setMessage(
+        AppToast.success(
           response.data.message || "مقاله با موفقیت ثبت شد."
         );
-        setMessageType("success");
       } else {
         throw new Error(
           response.data?.message || "ثبت مقاله انجام نشد."
@@ -111,13 +235,11 @@ const NewsPreview = ({ stepper, formData, content, selectedImage }) => {
     } catch (error) {
       console.error("خطا در ثبت مقاله:", error);
 
-      setMessage(
+      AppToast.error(
         error.response?.data?.message ||
-        error.message ||
-        "خطا در ثبت مقاله. دوباره تلاش کنید."
+          error.message ||
+          "خطا در ثبت مقاله. دوباره تلاش کنید."
       );
-
-      setMessageType("danger");
     } finally {
       setLoading(false);
     }
@@ -130,6 +252,7 @@ const NewsPreview = ({ stepper, formData, content, selectedImage }) => {
         dir="rtl"
       >
         <span className="text-muted">{label}:</span>
+
         <span className="text-body text-start fw-semibold">
           {value || "—"}
         </span>
@@ -149,9 +272,6 @@ const NewsPreview = ({ stepper, formData, content, selectedImage }) => {
     </div>
   );
 
-  const hasArticleContent =
-    content?.getCurrentContent?.().hasText();
-
   return (
     <div className="p-1">
       <div className="mb-2 text-start">
@@ -166,12 +286,6 @@ const NewsPreview = ({ stepper, formData, content, selectedImage }) => {
 
       <Row>
         <CardBody>
-          {message && (
-            <Alert color={messageType}>
-              {message}
-            </Alert>
-          )}
-
           <PreviewSection title="اطلاعات پایه مقاله">
             <Row>
               <PreviewItem
@@ -195,7 +309,7 @@ const NewsPreview = ({ stepper, formData, content, selectedImage }) => {
               />
 
               <PreviewItem
-                label="توضیح کوتاه"
+                label="توضیحات گوگل"
                 value={formData.googleDescribe}
               />
 
@@ -220,22 +334,13 @@ const NewsPreview = ({ stepper, formData, content, selectedImage }) => {
                 direction: "rtl",
                 textAlign: "right",
                 lineHeight: "2",
+                overflowWrap: "anywhere",
               }}
             >
               {hasArticleContent ? (
-                <Editor
-                  editorState={content}
-                  readOnly
-                  toolbarHidden
-                  textAlignment="left"
-                  wrapperClassName="w-100"
-                  editorClassName="news-preview-editor"
-                  editorStyle={{
-                    direction: "rtl",
-                    textAlign: "right",
-                    minHeight: "150px",
-                  }}
-                />
+                blocks.map((block, index) =>
+                  renderBlock(block, index)
+                )
               ) : (
                 <p className="text-muted mb-0">
                   محتوایی وارد نشده است.

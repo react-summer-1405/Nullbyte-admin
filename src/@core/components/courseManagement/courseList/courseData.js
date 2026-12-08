@@ -1,6 +1,6 @@
 
 import Avatar from "@components/avatar";
-import { MoreVertical, Edit, FileText, Archive, Trash } from "react-feather";
+import { Eye, Edit, FileText, Archive, Trash } from "react-feather";
 import {
   Badge,
   UncontrolledDropdown,
@@ -153,44 +153,12 @@ export const columns = [
     name: <strong style={{ fontSize: "14px" }}>عملیات</strong>,
     allowOverflow: true,
     cell: () => (
-      <div className="d-flex">
-        <UncontrolledDropdown>
-          <DropdownToggle className="pe-1" tag="span">
-            <MoreVertical size={15} />
-          </DropdownToggle>
+      <div className="d-flex gap-2">
+            
+        
+        <Eye size={15} />
 
-          <DropdownMenu end>
-            <DropdownItem
-              tag="a"
-              href="/"
-              className="w-100"
-              onClick={(e) => e.preventDefault()}
-            >
-              <FileText size={15} />
-              <span className="align-middle ms-50">جزئیات</span>
-            </DropdownItem>
-
-            <DropdownItem
-              tag="a"
-              href="/"
-              className="w-100"
-              onClick={(e) => e.preventDefault()}
-            >
-              <Archive size={15} />
-              <span className="align-middle ms-50">بایگانی</span>
-            </DropdownItem>
-
-            <DropdownItem
-              tag="a"
-              href="/"
-              className="w-100"
-              onClick={(e) => e.preventDefault()}
-            >
-              <Trash size={15} />
-              <span className="align-middle ms-50">حذف</span>
-            </DropdownItem>
-          </DropdownMenu>
-        </UncontrolledDropdown>
+            
 
         <Edit size={15} />
       </div>
