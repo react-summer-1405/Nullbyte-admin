@@ -64,6 +64,8 @@ const UserView = lazy(() => import("../../views/apps/user/view"));
 const BuildingsList = lazy(() => import("../../views/apps/building/list"));
 const CommentsList = lazy(() => import("../../views/apps/comments/list"));
 const Calendar = lazy(() => import("../../views/apps/calendar"));
+const TicketList = lazy(() => import("../../views/apps/tickets/list"));
+const TicketDetail = lazy(() => import('../../views/apps/tickets/detail'))
 
 // ** Merge Routes
 const Routes = [
