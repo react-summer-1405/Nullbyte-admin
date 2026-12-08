@@ -21,3 +21,7 @@ export const changeAssistance = async (values) => {
   const response = await apiClient.put("/CourseAssistance", values);
   return response;
 };
+export const updateWork = async (values) => {
+  const response = await apiClient.put("/AssistanceWork", values);
+  return response;
+};

@@ -132,7 +132,9 @@ const AddAssistant = ({ courseId }) => {
             <Button
               type="submit"
               color="primary"
-              onClick={() => (isSuccess ? setFormModal(!formModal) : null)}
+              onClick={() =>
+                isSuccess ? setFormModal(formModal) : setFormModal(!formModal)
+              }
               disabled={isPending}
               form={`reply-form-${1}`}
             >

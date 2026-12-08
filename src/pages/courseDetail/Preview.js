@@ -10,11 +10,22 @@ import {
 import { CardBody, CardText, Col, Row, Card } from "reactstrap";
 import StatsVertical from "../../@core/components/widget/stats/StatsVertical";
 import UseGEtCourse from "../../core/hooks/course/UseGetCourse";
+import EditorContent from "./EditorContent";
 
+const parseDescribe = (value) => {
+  if (!value) return null;
+  try {
+    const parsed = typeof value === "string" ? JSON.parse(value) : value;
+    return Array.isArray(parsed?.blocks) ? parsed : null;
+  } catch {
+    return null;
+  }
+};
 const Preview = ({ courseId }) => {
   const { data } = UseGEtCourse(courseId);
   const response = data ?? [];
 
+  const editorData = parseDescribe(response.describe);
   return (
     <Col>
       <Row className="">
@@ -62,8 +73,13 @@ const Preview = ({ courseId }) => {
         <Card>
           <CardBody>
             <h2>جزئیات دوره</h2>
-            <CardText>عنوان دوره</CardText>
-            <h3> دوره آموزشی </h3>
+            {editorData ? (
+              <EditorContent blocks={editorData.blocks} />
+            ) : (
+              <CardText>
+                {response.describe || "توضیحاتی ثبت نشده است"}
+              </CardText>
+            )}
           </CardBody>
         </Card>
       </Row>

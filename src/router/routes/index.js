@@ -70,7 +70,12 @@ const Routes = [
   {
     path: "/",
     index: true,
-    element: <Navigate replace to={DefaultRoute} />,
+    element: (
+      <Navigate
+        replace
+        to={localStorage.getItem("token") ? DefaultRoute : "/login"}
+      />
+    ),
   },
   {
     path: "/dashboard",
@@ -114,9 +119,9 @@ const Routes = [
   },
   { path: "/courses/add", element: <CourseCreation /> },
   {
-    path: "/courses/detail",
+    path: "/courses/detail/",
     element: <CourseDetail />,
-    children: [{ path: "preview", elements: <Preview /> }],
+    children: [{ path: "preview/:id", elements: <Preview /> }],
   },
   {
     path: "/sample",
@@ -131,29 +136,29 @@ const Routes = [
     element: <UserList />,
   },
   {
-  path: '/apps/user/view/:id',
-  element: <UserView />
-},
-{
-  path: '/apps/building/list',
-  element: <BuildingsList />
-},
-{
-  path: "/apps/comments/list",
-  element: <CommentsList />,
-},
-{
-  path: "/Schedule/Admin",
-  element: <Calendar mode="admin" />,
-},
-{
-  path: "/Schedule/Teacher",
-  element: <Calendar mode="teacher" />,
-},
-{
-  path: "/Schedule/Student",
-  element: <Calendar mode="student" />,
-},
+    path: "/apps/user/view/:id",
+    element: <UserView />,
+  },
+  {
+    path: "/apps/building/list",
+    element: <BuildingsList />,
+  },
+  {
+    path: "/apps/comments/list",
+    element: <CommentsList />,
+  },
+  {
+    path: "/Schedule/Admin",
+    element: <Calendar mode="admin" />,
+  },
+  {
+    path: "/Schedule/Teacher",
+    element: <Calendar mode="teacher" />,
+  },
+  {
+    path: "/Schedule/Student",
+    element: <Calendar mode="student" />,
+  },
 
   {
     path: "/login",
@@ -192,39 +197,33 @@ const Routes = [
   },
 ];
 
-
-const getRouteMeta = route => {
-  return route.meta ? { routeMeta: route.meta } : {}
-}
-
-
+const getRouteMeta = (route) => {
+  return route.meta ? { routeMeta: route.meta } : {};
+};
 
 const MergeLayoutRoutes = (layout, defaultLayout) => {
-  return Routes.filter(route => {
+  return Routes.filter((route) => {
     return (
       (route.meta?.layout && route.meta.layout === layout) ||
       (!route.meta?.layout && defaultLayout === layout)
-    )
-  }).map(route => {
-    const isBlank = route.meta?.layout === 'blank'
+    );
+  }).map((route) => {
+    const isBlank = route.meta?.layout === "blank";
 
-    const Wrapper = isBlank ? Fragment : LayoutWrapper
+    const Wrapper = isBlank ? Fragment : LayoutWrapper;
 
-    const originalElement = route.element
+    const originalElement = route.element;
 
     return {
       ...route,
       element: (
         <Wrapper {...(!isBlank ? getRouteMeta(route) : {})}>
-          <PublicRoute route={route}>
-            {originalElement}
-          </PublicRoute>
+          <PublicRoute route={route}>{originalElement}</PublicRoute>
         </Wrapper>
-      )
-    }
-  })
-}
-
+      ),
+    };
+  });
+};
 
 const getRoutes = (layout) => {
   const defaultLayout = layout || "vertical";

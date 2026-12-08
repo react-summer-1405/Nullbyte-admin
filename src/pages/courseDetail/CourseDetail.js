@@ -21,22 +21,23 @@ import StatsVertical from "../../@core/components/widget/stats/StatsVertical";
 
 import SideBar from "./SideBar";
 import Navbar from "./NavBar";
-import { Outlet } from "react-router-dom";
+import { Outlet, useParams } from "react-router-dom";
 import UseGEtCourse from "../../core/hooks/course/UseGetCourse";
+import { param } from "jquery";
 
-const CourseDetail = () => {
-  const { data, isPending } = UseGEtCourse(
-    "91ff86d2-2830-4c4c-883a-c70ed0ffb329",
-  );
+const CourseDetail = ({ courseId }) => {
+  const params = useParams();
+  console.log(params);
+  const { data, isPending } = UseGEtCourse(params.id);
   const response = data ?? [];
   return (
     <>
       {!isPending && (
         <div className="  d-flex justify-content-start ">
           <Row className="match-height mb-0 ">
-            <SideBar courseId={"91ff86d2-2830-4c4c-883a-c70ed0ffb329"} />
+            <SideBar courseId={params.id} />
             <Col md="9" xs="12">
-              <Navbar courseId={"91ff86d2-2830-4c4c-883a-c70ed0ffb329"} />
+              <Navbar courseId={params.id} />
             </Col>
             <Col>
               <Outlet />
