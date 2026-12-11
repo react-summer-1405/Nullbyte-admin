@@ -61,6 +61,12 @@ export default [
         icon: <Circle size={12} />,
         navLink: "/department",
       },
+      {
+        id: "trem",
+        title: "مدیریت ترم ها",
+        icon: <Circle size={12} />,
+        navLink: "/trem",
+      },
     ],
   },
   {

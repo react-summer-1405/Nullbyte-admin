@@ -125,3 +125,7 @@ export const getBuilding = async () => {
   const response = await apiClient.get("/Building");
   return response.data;
 };
+export const getTrems = async () => {
+  const response = await apiClient.get("/Term");
+  return response.data;
+};
