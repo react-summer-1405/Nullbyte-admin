@@ -5,7 +5,6 @@ import DatePicker from 'react-multi-date-picker'
 import persian from 'react-date-object/calendars/persian'
 import persian_fa from 'react-date-object/locales/persian_fa'
 import Flatpickr from 'react-flatpickr'
-
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 
 import {
@@ -46,7 +45,6 @@ const formatTime = date => {
 
 const AddEventSidebar = props => {
   const {
-    mode = 'admin',
     open,
     store,
     dispatch,
@@ -55,8 +53,7 @@ const AddEventSidebar = props => {
     selectEvent,
     handleAddEventSidebar,
     fetchCourseGroups,
-    clearCourseGroups,
-    onScheduleSaved
+    clearCourseGroups
   } = props
 
   const [courseId, setCourseId] = useState('')
@@ -115,18 +112,22 @@ const AddEventSidebar = props => {
     dispatch(selectEvent({}))
   }
 
-  const loadSelectedEvent = () => {
-    const event = selectedEvent
-    const details = event.extendedProps || {}
 
-    setCourseId(String(details.courseId ?? ''))
-    setGroupId(String(details.groupId ?? ''))
-    setStartDate(formatDate(event.start))
-    setStartTime(formatTime(event.start))
-    setEndTime(formatTime(event.end))
-    setWeekCount(String(details.weekCount ?? ''))
-    setSessionsPerWeek(String(details.sessionsPerWeek ?? ''))
-  }
+const loadSelectedEvent = () => {
+  const event = selectedEvent
+  const details = event.extendedProps || {}
+  const selectedStart = event.start ? new Date(event.start) : null
+  const selectedEnd = event.end ? new Date(event.end) : null
+
+  setCourseId(String(details.courseId ?? ''))
+  setGroupId(String(details.groupId ?? ''))
+  setStartDate(selectedStart ? formatDate(selectedStart) : '')
+  setStartTime(selectedStart && !event.allDay ? formatTime(selectedStart) : '')
+  setEndTime(selectedEnd && !event.allDay ? formatTime(selectedEnd) : '')
+  setWeekCount(String(details.weekCount ?? ''))
+  setSessionsPerWeek(String(details.sessionsPerWeek ?? ''))
+}
+
 
   const sessionsError =
     sessionsPerWeek !== '' &&
@@ -140,11 +141,6 @@ const AddEventSidebar = props => {
     e.preventDefault()
 
     if (savingEvent) return
-
-    if (mode === 'student') {
-      toast.error('ثبت زمان‌بندی دانشجو از این بخش پشتیبانی نمی‌شود')
-      return
-    }
 
     if (!courseId || !groupId || !startDate) {
       toast.error('دوره، گروه و تاریخ شروع را انتخاب کنید')
@@ -234,10 +230,6 @@ const AddEventSidebar = props => {
           ? 'زمان‌بندی ویرایش شد'
           : 'زمان‌بندی با موفقیت ثبت شد'
       )
-
-      if (typeof onScheduleSaved === 'function') {
-        onScheduleSaved()
-      }
     } catch (error) {
       toast.error(
         typeof error === 'string'
@@ -261,32 +253,6 @@ const AddEventSidebar = props => {
     textAlign: 'right',
     display: 'block',
     width: '100%'
-  }
-
-  const timePickerOptions = {
-    enableTime: true,
-    noCalendar: true,
-    dateFormat: 'H:i',
-    time_24hr: true,
-    minuteIncrement: 5,
-    disableMobile: true,
-    static: true
-  }
-
-  const handleTimePickerReady = (dates, dateStr, instance) => {
-    const calendar = instance.calendarContainer
-
-    calendar.style.direction = 'ltr'
-    calendar.style.width = '100%'
-    calendar.style.maxWidth = '100%'
-
-    const timeContainer = calendar.querySelector('.flatpickr-time')
-
-    if (timeContainer) {
-      timeContainer.style.direction = 'ltr'
-      timeContainer.style.display = 'flex'
-      timeContainer.style.flexDirection = 'row'
-    }
   }
 
   return (
@@ -449,63 +415,109 @@ const AddEventSidebar = props => {
             />
           </div>
 
-          <Row className='mb-2'>
-            <Col xs='6'>
-              <Label
-                for='modal-start-time'
-                style={labelStyle}
-              >
-                زمان شروع
-              </Label>
+        
+<Row className='mb-2'>
+  <Col xs='6'>
+    <Label
+      for='modal-start-time'
+      style={labelStyle}
+    >
+      زمان شروع
+    </Label>
 
-              <Flatpickr
-                id='modal-start-time'
-                className='form-control'
-                placeholder='انتخاب زمان شروع'
-                value={startTime}
-                disabled={savingEvent}
-                options={timePickerOptions}
-                onReady={handleTimePickerReady}
-                onChange={(dates, dateStr) => {
-                  setStartTime(dateStr)
-                }}
-                style={{
-                  ...fieldStyle,
-                  direction: 'ltr',
-                  textAlign: 'center',
-                  width: '100%'
-                }}
-              />
-            </Col>
+    <Flatpickr
+      id='modal-start-time'
+      className='form-control'
+      placeholder='انتخاب زمان شروع'
+      value={startTime}
+      disabled={savingEvent}
+      options={{
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: 'H:i',
+        time_24hr: true,
+        minuteIncrement: 5,
+        disableMobile: true,
+        static: true
+      }}
+      onReady={(dates, dateStr, instance) => {
+        const calendar = instance.calendarContainer
 
-            <Col xs='6'>
-              <Label
-                for='modal-end-time'
-                style={labelStyle}
-              >
-                زمان پایان
-              </Label>
+        calendar.style.direction = 'ltr'
+        calendar.style.width = '100%'
+        calendar.style.maxWidth = '100%'
 
-              <Flatpickr
-                id='modal-end-time'
-                className='form-control'
-                placeholder='انتخاب زمان پایان'
-                value={endTime}
-                disabled={savingEvent}
-                options={timePickerOptions}
-                onReady={handleTimePickerReady}
-                onChange={(dates, dateStr) => {
-                  setEndTime(dateStr)
-                }}
-                style={{
-                  ...fieldStyle,
-                  direction: 'ltr',
-                  textAlign: 'center',
-                  width: '100%'
-                }}
-              />
-            </Col>
-          </Row>
+        const timeContainer = calendar.querySelector('.flatpickr-time')
+
+        if (timeContainer) {
+          timeContainer.style.direction = 'ltr'
+          timeContainer.style.display = 'flex'
+          timeContainer.style.flexDirection = 'row'
+        }
+      }}
+      onChange={(dates, dateStr) => {
+        setStartTime(dateStr)
+      }}
+      style={{
+        ...fieldStyle,
+        direction: 'ltr',
+        textAlign: 'center',
+        width: '100%'
+      }}
+    />
+  </Col>
+
+  <Col xs='6'>
+    <Label
+      for='modal-end-time'
+      style={labelStyle}
+    >
+      زمان پایان
+    </Label>
+
+    <Flatpickr
+      id='modal-end-time'
+      className='form-control'
+      placeholder='انتخاب زمان پایان'
+      value={endTime}
+      disabled={savingEvent}
+      options={{
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: 'H:i',
+        time_24hr: true,
+        minuteIncrement: 5,
+        disableMobile: true,
+        static: true
+      }}
+      onReady={(dates, dateStr, instance) => {
+        const calendar = instance.calendarContainer
+
+        calendar.style.direction = 'ltr'
+        calendar.style.width = '100%'
+        calendar.style.maxWidth = '100%'
+
+        const timeContainer = calendar.querySelector('.flatpickr-time')
+
+        if (timeContainer) {
+          timeContainer.style.direction = 'ltr'
+          timeContainer.style.display = 'flex'
+          timeContainer.style.flexDirection = 'row'
+        }
+      }}
+      onChange={(dates, dateStr) => {
+        setEndTime(dateStr)
+      }}
+      style={{
+        ...fieldStyle,
+        direction: 'ltr',
+        textAlign: 'center',
+        width: '100%'
+      }}
+    />
+  </Col>
+</Row>
+
 
           <Row className='mb-2'>
             <Col xs='6'>

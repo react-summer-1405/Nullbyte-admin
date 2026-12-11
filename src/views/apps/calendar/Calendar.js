@@ -308,19 +308,30 @@ const Calendar = props => {
       }
     },
 
-    dateClick(info) {
-      const ev = {
-        ...blankEvent,
-        start: info.date,
-        end: info.date,
-        extendedProps: {
-          ...blankEvent.extendedProps
-        }
-      }
+ 
+dateClick(info) {
+  if (props.mode !== 'admin') return
 
-      dispatch(selectEvent(ev))
-      handleAddEventSidebar()
-    },
+  const isTimeSlot = info.view.type.startsWith('timeGrid')
+  const start = new Date(info.date)
+  const end = isTimeSlot
+    ? new Date(start.getTime() + 60 * 60 * 1000)
+    : null
+
+  dispatch(selectEvent({
+    ...blankEvent,
+    title: '',
+    start,
+    end,
+    allDay: !isTimeSlot,
+    extendedProps: {
+      ...blankEvent.extendedProps
+    }
+  }))
+
+  handleAddEventSidebar()
+},
+
 
     ref: calendarRef,
     direction: isRtl ? 'rtl' : 'ltr'

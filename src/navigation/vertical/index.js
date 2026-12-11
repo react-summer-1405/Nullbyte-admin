@@ -101,18 +101,6 @@ export default [
     navLink: "/apps/building/list",
   },
   {
-    id: "users",
-    title: "کاربران",
-    icon: <Users size={20} />,
-    navLink: "/apps/user/list",
-  },
-  {
-    id: "buildings",
-    title: "مدیریت ساختمان‌ها",
-    icon: <Home size={20} />,
-    navLink: "/apps/building/list",
-  },
-  {
     id: "comments",
     title: "مدیریت نظرات",
     icon: <MessageSquare size={20} />,
