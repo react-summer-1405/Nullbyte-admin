@@ -1,3 +1,5 @@
+import { icon } from "leaflet";
+import { title } from "process";
 import {
   Mail,
   FileText,
@@ -58,6 +60,12 @@ export default [
         title: "مدیریت بخش ها",
         icon: <Circle size={12} />,
         navLink: "/department",
+      },
+      {
+        id: "trem",
+        title: "مدیریت ترم ها",
+        icon: <Circle size={12} />,
+        navLink: "/trem",
       },
     ],
   },

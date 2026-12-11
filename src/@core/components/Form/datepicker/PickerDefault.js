@@ -13,7 +13,7 @@ import "react-multi-date-picker/styles/backgrounds/bg-dark.css";
 import { useDispatch } from "react-redux";
 import { setCourse } from "../../../../redux/course-creation/CourseCreationState";
 
-const PickerDefault = ({ placeholder, onDateChange, id, name }) => {
+const PickerDefault = ({ placeholder, onDateChange, id, name, value }) => {
   // ** State
   const [picker, setPicker] = useState(null);
   const [show, setShow] = useState(false);
@@ -47,7 +47,7 @@ const PickerDefault = ({ placeholder, onDateChange, id, name }) => {
           readOnly
           placeholder={placeholder}
           className="form-control"
-          value={picker ? picker.format("YYYY/MM/DD") : ""}
+          value={picker ? picker.format("YYYY/MM/DD") : value}
           onClick={() => setShow(true)}
           id={id}
           name={name}

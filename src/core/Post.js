@@ -64,3 +64,11 @@ export const addDepartment = async (values) => {
   const response = await apiClient.post("/Department", values);
   return response;
 };
+export const addTerm = async (values) => {
+  const response = await apiClient.post("/Term", values);
+  return response;
+};
+export const addCloseDate = async (values) => {
+  const response = await apiClient.post("/Term/AddTermCloseDate", values);
+  return response;
+};
