@@ -53,6 +53,12 @@ export default [
         icon: <Circle size={12} />,
         navLink: "/CourseLevelManagement",
       },
+      {
+        id: "department",
+        title: "مدیریت بخش ها",
+        icon: <Circle size={12} />,
+        navLink: "/department",
+      },
     ],
   },
   {

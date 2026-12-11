@@ -15,6 +15,7 @@
     "@editorjs/marker": "^1.4.0",
     "@editorjs/quote": "^2.7.6",
     "@esbuild-plugins/node-globals-polyfill": "^0.1.1",
+    "@faker-js/faker": "^10.6.0",
     "@fullcalendar/core": "^5.11.0",
     "@fullcalendar/daygrid": "^5.11.0",
     "@fullcalendar/interaction": "^5.11.0",

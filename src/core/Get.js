@@ -116,3 +116,12 @@ export const getuser = async () => {
   const response = await apiClient.get("/SharePanel/GetProfileInfo");
   return response.data;
 };
+
+export const department = async () => {
+  const response = await apiClient.get("/Department");
+  return response.data;
+};
+export const getBuilding = async () => {
+  const response = await apiClient.get("/Building");
+  return response.data;
+};

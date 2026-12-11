@@ -60,3 +60,7 @@ export const createWork = async (value) => {
   const response = await apiClient.post("/AssistanceWork", value);
   return response;
 };
+export const addDepartment = async (values) => {
+  const response = await apiClient.post("/Department", values);
+  return response;
+};

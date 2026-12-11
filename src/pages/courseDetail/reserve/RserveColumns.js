@@ -37,6 +37,7 @@ import {
   Check,
 } from "react-feather";
 import AcceptReserve from "./AcceptUser";
+import { transform } from "@babel/core";
 
 // ** Vars
 const invoiceStatusObj = {
@@ -63,7 +64,12 @@ const renderClient = (row) => {
 
   if (row.studentEmail.length > 0) {
     return (
-      <Avatar className="me-50" img={row.studentphoto} width={32} height={32} />
+      <Avatar
+        className="me-50 "
+        img={row.studentphoto}
+        size="lg"
+        imgClassName="rounded-circle object-fit-cover"
+      />
     );
   } else {
     return (
@@ -86,7 +92,7 @@ export const reserveColumns = [
     cell: (row) => {
       const name = row.studentName ?? "";
       return (
-        <div className="d-flex justify-content-left align-items-center">
+        <div className="d-flex  justify-content-left align-items-center">
           {renderClient(row)}
           <h6 className="user-name text-truncate mb-0">{name}</h6>
         </div>
