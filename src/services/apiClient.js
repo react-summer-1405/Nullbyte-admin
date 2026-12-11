@@ -17,7 +17,6 @@ apiClient.interceptors.request.use((config) => {
         token = parsedToken;
       }
     } catch {
-      // Token is already plain text
     }
   }
 

@@ -166,6 +166,14 @@ const Routes = [
     path: "/Schedule/Student",
     element: <Calendar mode="student" />,
   },
+  {
+    path: "/tickets",
+    element: <TicketList />,
+  },
+  {
+    path: "/tickets/detail/:id",
+    element: <TicketDetail />,
+  },
 
   {
     path: "/login",

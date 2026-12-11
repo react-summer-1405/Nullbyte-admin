@@ -1,3 +1,5 @@
+import { icon } from "leaflet";
+import { title } from "process";
 import {
   Mail,
   FileText,
@@ -131,5 +133,11 @@ export default [
         navLink: "/Schedule/Student",
       },
     ],
+  },
+  {
+    id: "ticket",
+    title: "تیکت ها",
+    icon: <FileText size={20} />,
+    navLink: "/tickets  ",
   },
 ];
