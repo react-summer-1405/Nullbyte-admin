@@ -203,16 +203,16 @@ const TechnologyTable = () => {
         <Col lg="3" md="4" xs="12">
           <SubscribersGained kFormatter={kFormatter} />
 
-          <Button
-            color="primary"
-            className="w-100"
-            onClick={() => setIsAddModalOpen(true)}
-          >
-            <Plus size={15} />
-            <span className="align-middle ms-50">
-              افزودن تکنولوژی
-            </span>
-          </Button>
+         
+<Button
+  color="primary"
+  className="w-100 d-flex align-items-center justify-content-center gap-1"
+  onClick={() => setIsAddModalOpen(true)}
+>
+  <Plus size={16} className="flex-shrink-0" />
+  <span>افزودن تکنولوژی</span>
+</Button>
+
         </Col>
 
         <Col lg="9" md="8" xs="12">
