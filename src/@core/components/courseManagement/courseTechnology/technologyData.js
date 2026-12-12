@@ -1,21 +1,16 @@
+
 import Avatar from "@components/avatar";
-import { MoreVertical, Edit, Trash } from "react-feather";
-import {
-  UncontrolledDropdown,
-  DropdownToggle,
-  DropdownMenu,
-  DropdownItem,
-} from "reactstrap";
+import { Edit } from "react-feather";
 
 export const getTechnologyColumns = (onEdit) => [
   {
     name: <strong style={{ fontSize: "14px" }}>نام تکنولوژی</strong>,
-    width: "200px",
+    minWidth: "150px",
     maxWidth: "200px",
     sortable: true,
     selector: (row) => row.techName,
     cell: (row) => (
-      <div className="d-flex align-items-center">
+      <div className="d-flex align-items-center w-100 overflow-hidden">
         {row.iconAddress ? (
           <Avatar img={row.iconAddress} />
         ) : (
@@ -26,37 +21,44 @@ export const getTechnologyColumns = (onEdit) => [
           />
         )}
 
-        <span className="fw-bold text-primary ms-1">
+        <span className="fw-bold text-primary ms-1 text-truncate">
           {row.techName || "بدون نام"}
         </span>
       </div>
     ),
   },
-  {
-    name: <strong style={{ fontSize: "14px" }}>توضیحات</strong>,
-    minWidth: "650px",
-    selector: (row) => row.describe || "",
-    cell: (row) => (
-      <span>{row.describe || "توضیحاتی ثبت نشده است"}</span>
-    ),
-  },
+ 
+{
+  name: <strong style={{ fontSize: "14px" }}>توضیحات</strong>,
+  minWidth: "350px",
+  maxWidth: "600px",
+  grow: 1,
+  sortable: true,
+  selector: (row) => row.describe || "",
+  cell: (row) => (
+    <span
+      className="d-block w-100 text-truncate"
+      title={row.describe || ""}
+    >
+      {row.describe || "توضیحاتی ثبت نشده است"}
+    </span>
+  ),
+},
+
   {
     name: <strong style={{ fontSize: "14px" }}>عملیات</strong>,
+    width: "90px",
     allowOverflow: true,
     cell: (row) => (
-      <div className="d-flex align-items-center gap-1">
-        <UncontrolledDropdown>
-          
-
-            <DropdownItem
-              className="w-100"
-              onClick={() => onEdit(row)}
-            >
-              <Edit size={15} />
-            </DropdownItem>
-
-        </UncontrolledDropdown>
-      </div>
+      <button
+        type="button"
+        onClick={() => onEdit(row)}
+        className="btn btn-flat-primary d-flex align-items-center justify-content-center p-1"
+        title="ویرایش تکنولوژی"
+        aria-label="ویرایش تکنولوژی"
+      >
+        <Edit size={16} />
+      </button>
     ),
   },
 ];

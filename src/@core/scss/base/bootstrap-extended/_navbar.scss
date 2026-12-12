@@ -677,3 +677,19 @@
     }
   }
 }
+
+.content-header-right {
+  .dropdown-menu {
+    .dropdown-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+
+      svg {
+        flex-shrink: 0;
+      }
+    }
+  }
+}

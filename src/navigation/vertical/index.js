@@ -144,6 +144,6 @@ export default [
     id: "ticket",
     title: "تیکت ها",
     icon: <FileText size={20} />,
-    navLink: "/tickets  ",
+    navLink: "/tickets",
   },
 ];
