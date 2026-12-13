@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
   Row,
@@ -14,7 +13,9 @@ import Select from "react-select";
 import { selectThemeColors } from "@utils";
 import { ChevronRight, ChevronLeft } from "react-feather";
 import { getNewsCategories } from "../../../../services/newsService";
-
+import { generateGoogleDescribe } from "../../../Form/wizard/steps-with-validation/Ai";
+import { useMutation } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 const BasicInfo = ({ stepper, formData, setFormData }) => {
   const [errors, setErrors] = useState({});
   const [categoryOptions, setCategoryOptions] = useState([]);
@@ -92,6 +93,17 @@ const BasicInfo = ({ stepper, formData, setFormData }) => {
       stepper?.next();
     }
   };
+  const googleAi = useMutation({
+    mutationFn: generateGoogleDescribe,
+    onSuccess: (text) => {
+      setFormData((prev) => ({ ...prev, googleDescribe: text }));
+      setErrors((prev) => ({ ...prev, googleDescribe: false }));
+    },
+    onError: (error) => {
+      console.error(error);
+      toast.error("ساخت توضیح گوگل انجام نشد");
+    },
+  });
 
   return (
     <Form onSubmit={(e) => e.preventDefault()}>
@@ -157,9 +169,7 @@ const BasicInfo = ({ stepper, formData, setFormData }) => {
                   ? "در حال دریافت دسته‌بندی‌ها..."
                   : "دسته‌بندی مقاله را انتخاب کنید"
               }
-              noOptionsMessage={() =>
-                categoryError || "دسته‌بندی‌ای پیدا نشد"
-              }
+              noOptionsMessage={() => categoryError || "دسته‌بندی‌ای پیدا نشد"}
               className="react-select"
               classNamePrefix="select"
               styles={{
@@ -178,16 +188,30 @@ const BasicInfo = ({ stepper, formData, setFormData }) => {
               </div>
             )}
             {categoryError && (
-              <div className="text-danger mt-50">
-                {categoryError}
-              </div>
+              <div className="text-danger mt-50">{categoryError}</div>
             )}
           </FormGroup>
         </Col>
 
         <Col md="12">
           <FormGroup>
-            <Label for="googleDescribe">توضیح کوتاه</Label>
+            <div className="d-flex gap-1 align-items-center mb-1">
+              <Label for="googleDescribe">توضیح کوتاه</Label>
+              <Button
+                type="button"
+                color="primary"
+                size="sm"
+                disabled={googleAi.isPending}
+                onClick={() => {
+                  const title = formData.title.trim();
+                  if (!title)
+                    return toast.error("اول عنوان مقاله را وارد کنید");
+                  googleAi.mutate(title);
+                }}
+              >
+                {googleAi.isPending ? "در حال ساخت..." : "ساخت با Ai"}
+              </Button>
+            </div>
             <Input
               type="textarea"
               id="googleDescribe"

@@ -1,5 +1,5 @@
 // ** React Imports
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 
 // ** Utils
 import { isObjEmpty } from "@utils";
@@ -22,6 +22,8 @@ import gregorian from "react-date-object/calendars/gregorian";
 import gregorian_en from "react-date-object/locales/gregorian_en";
 import persian from "react-date-object/calendars/persian";
 import persian_fa from "react-date-object/locales/persian_fa";
+import EditorJs from "../../../editorJs/Editor";
+import CreateDescribeAi from "./CreateDescribeAi";
 const defaultValues = {
   MiniDescribe: "",
   Title: "",
@@ -74,12 +76,17 @@ const CourseCreationStep1 = ({ stepper, courseId }) => {
   const {
     control,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm({
     defaultValues,
     resolver: yupResolver(SignupSchema),
   });
-
+  const [editorKey, setEditorKey] = useState(0);
+  const handleAiResult = (content) => {
+    setValue("Describe", content);
+    setEditorKey((k) => k + 1);
+  };
   const onSubmit = (values) => {
     if (isObjEmpty(errors)) {
       console.log(values.StartTime);
@@ -93,7 +100,7 @@ const CourseCreationStep1 = ({ stepper, courseId }) => {
           CurrentCoursePaymentNumber: values.CurrentCoursePaymentNumber,
           StartTime: changeDate(values.StartTime),
           EndTime: changeDate(values.EndTime),
-          Describe: values.Describe,
+          Describe: JSON.stringify(values.Describe),
           SessionNumber: values.SessionNumber,
         }),
       );
@@ -133,6 +140,7 @@ const CourseCreationStep1 = ({ stepper, courseId }) => {
             <Label className="form-label font-bold" for={`email`}>
               توضیحات کوتاه دوره
             </Label>
+
             <Controller
               control={control}
               id="MiniDescribe"
@@ -244,15 +252,20 @@ const CourseCreationStep1 = ({ stepper, courseId }) => {
               <FormFeedback>{errors.SessionNumber.message}</FormFeedback>
             )}
           </div>
-          <div>
+          <div className=" mb-2">
+            <div className=" d-flex gap-1 align-items-center mb-1 ">
+              <Label className="form-label font-bold">توضیحات دوره</Label>
+              <CreateDescribeAi onResult={handleAiResult} />
+            </div>
+
             <Controller
               control={control}
               name="Describe"
               render={({ field }) => (
-                <TextareaDefault
+                <EditorJs
+                  key={editorKey}
+                  value={field.value}
                   onChange={field.onChange}
-                  text={"توضیحات دوره"}
-                  placeholder={"توضیحات دوره را وارد کنید"}
                 />
               )}
             />

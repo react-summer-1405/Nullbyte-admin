@@ -75,6 +75,17 @@ const CourseCreation = lazy(() =>
 const CourseDetail = lazy(() =>
   import("../../pages/courseDetail/CourseDetail")
 );
+const Preview = lazy(() => import("../../pages/courseDetail/Preview"));
+const UserList = lazy(() => import("../../views/apps/user/list"));
+const UserView = lazy(() => import("../../views/apps/user/view"));
+const BuildingsList = lazy(() => import("../../views/apps/building/list"));
+const CommentsList = lazy(() => import("../../views/apps/comments/list"));
+const Calendar = lazy(() => import("../../views/apps/calendar"));
+const Department = lazy(() => import("../../pages/department/Departmant"));
+const TicketList = lazy(() => import("../../views/apps/tickets/list"));
+const TicketDetail = lazy(() => import("../../views/apps/tickets/detail"));
+const Trem = lazy(() => import("../../pages/trem/Trem"));
+const ClassRoom = lazy(() => import("../../pages/classRoom/ClassRoom"));
 const Preview = lazy(() =>
   import("../../pages/courseDetail/Preview")
 );
@@ -300,6 +311,10 @@ const Routes = [
   {
     path: "/trem",
     element: <Trem />,
+  },
+  {
+    path: "/classroom",
+    element: <ClassRoom />,
   },
 ];
 

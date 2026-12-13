@@ -129,3 +129,7 @@ export const getTrems = async () => {
   const response = await apiClient.get("/Term");
   return response.data;
 };
+export const getclassRoom = async () => {
+  const response = await apiClient.get("/ClassRoom");
+  return response.data;
+};

@@ -1,69 +1,92 @@
 import { useEffect, useRef } from "react";
-
 import EditorJS from "@editorjs/editorjs";
+
 import Header from "@editorjs/header";
 import List from "@editorjs/list";
+import Paragraph from "@editorjs/paragraph";
 import Quote from "@editorjs/quote";
-import Marker from "@editorjs/marker";
-import InlineCode from "@editorjs/inline-code";
+import Delimiter from "@editorjs/delimiter";
 
-const Editor = ({ onSave }) => {
-  const editorRef = useRef(null);
+const EditorJs = ({ value, onChange }) => {
+  const editorInstance = useRef(null);
+  const holder = useRef(null);
+  const isReady = useRef(false);
 
   useEffect(() => {
-    const editor = new EditorJS({
-      holder: "editorjs",
+    if (!holder.current) return;
 
-      placeholder: "محتوای خود را وارد کنید...",
+    const editor = new EditorJS({
+      holder: holder.current,
+      placeholder: "توضیحات کامل دوره را وارد کنید...",
+      data: value || { blocks: [] },
 
       tools: {
+        paragraph: Paragraph,
         header: {
           class: Header,
-          inlineToolbar: true,
+          config: {
+            levels: [2, 3, 4],
+            defaultLevel: 2,
+          },
         },
-
         list: {
           class: List,
           inlineToolbar: true,
+          config: {
+            defaultStyle: "unordered",
+          },
         },
-
         quote: Quote,
-
-        marker: Marker,
-
-        inlineCode: InlineCode,
+        delimiter: Delimiter,
       },
 
-      data: {
-        blocks: [],
+      async onReady() {
+        await editor.isReady;
+        isReady.current = true;
+      },
+
+      async onChange(api) {
+        const savedData = await api.saver.save();
+        onChange?.(savedData);
       },
     });
 
-    editorRef.current = editor;
+    editorInstance.current = editor;
 
     return () => {
-      editor.destroy();
-      editorRef.current = null;
+      isReady.current = false;
+
+      if (editorInstance.current?.destroy) {
+        editorInstance.current.destroy();
+        editorInstance.current = null;
+      }
     };
   }, []);
 
-  const handleSave = async () => {
-    if (!editorRef.current) return;
+  useEffect(() => {
+    const updateEditor = async () => {
+      if (!editorInstance.current || !isReady.current || !value) {
+        return;
+      }
 
-    const outputData = await editorRef.current.save();
+      await editorInstance.current.render(value);
+    };
 
-    console.log(outputData);
-
-    onSave?.(outputData);
-  };
+    updateEditor();
+  }, [value]);
 
   return (
-    <div>
-      <div id="editorjs"></div>
+    <div
+      ref={holder}
+      className="border rounded p-2"
+      style={{
+        minHeight: "250px",
 
-      <button onClick={handleSave}>ذخیره محتوا</button>
-    </div>
+        direction: "rtl",
+        textAlign: "right",
+      }}
+    />
   );
 };
 
-export default Editor;
+export default EditorJs;
