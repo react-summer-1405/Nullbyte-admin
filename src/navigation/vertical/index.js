@@ -1,4 +1,4 @@
-import { Mail,FileText, Home, Airplay, Circle ,Users,MessageSquare  } from "react-feather";
+import {   Video ,Mail,FileText, Home, Airplay, Circle ,Users,MessageSquare  } from "react-feather";
 
 export default [
   {
@@ -77,6 +77,12 @@ export default [
   title: "مدیریت ساختمان‌ها",
   icon: <Home size={20} />,
   navLink: "/apps/building/list",
+},
+{
+  id: "meetingManagement",
+  title: "مدیریت جلسات آنلاین",
+  icon: <Video size={20} />,
+  navLink: "/MeetingManagement",
 },
 {
   id: "comments",

@@ -42,11 +42,11 @@ const ForgotPassword = lazy(() => import("../../pages/ForgotPassword"));
 const Error = lazy(() => import("../../pages/Error"));
 const Sample = lazy(() => import("../../pages/Sample"));
 const UserList = lazy(() => import("../../views/apps/user/list"));
-const UserView = lazy(() => import('../../views/apps/user/view'))
-const BuildingsList = lazy(() => import('../../views/apps/building/list'))
+const UserView = lazy(() => import('../../views/apps/user/view'));
+const BuildingsList = lazy(() => import('../../views/apps/building/list'));
 const CommentsList = lazy(() => import("../../views/apps/comments/list"));
-
-
+const MeetingManagement = lazy(() => import("../../pages/meetingManagement/MeetingManagement"));
+const MeetingRoom = lazy(() => import("../../pages/meetingManagement/MeetingRoom"));
 // ** Merge Routes
 const Routes = [
   {
@@ -107,17 +107,25 @@ const Routes = [
     element: <UserList />,
   },
   {
-  path: '/apps/user/view/:id',
-  element: <UserView />
-},
-{
-  path: '/apps/building/list',
-  element: <BuildingsList />
-},
-{
-  path: "/apps/comments/list",
-  element: <CommentsList />,
-},
+    path: '/apps/user/view/:id',
+    element: <UserView />
+  },
+  {
+    path: "/meeting-room/:meetingId",
+    element: <MeetingRoom />,
+  },
+  {
+    path: '/apps/building/list',
+    element: <BuildingsList />
+  },
+  {
+    path: "/apps/comments/list",
+    element: <CommentsList />,
+  },
+  {
+    path: "/MeetingManagement",
+    element: <MeetingManagement />,
+  },
   {
     path: "/login",
     element: <Login />,

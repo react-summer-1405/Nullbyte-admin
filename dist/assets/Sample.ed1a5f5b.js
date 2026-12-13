@@ -1,0 +1,1 @@
+import{j as r,ar as a}from"./index.c5672fc4.js";import{C as o}from"./Card.3e0ccc71.js";import{C as t}from"./CardBody.8b4078f5.js";const d=()=>r(o,{children:r(t,{children:r(a,{children:"Submit"})})});export{d as default};
