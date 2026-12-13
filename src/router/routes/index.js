@@ -12,10 +12,7 @@ import LayoutWrapper from "@src/@core/layouts/components/layout-wrapper";
 // ** Route Components
 import PublicRoute from "@components/routes/PublicRoute";
 
-// ** Utils
-import { isObjEmpty } from "@utils";
-import { elements } from "chart.js";
-
+// ** Layout Configuration
 const getLayout = {
   blank: <BlankLayout />,
   vertical: <VerticalLayout />,
@@ -75,17 +72,6 @@ const CourseCreation = lazy(() =>
 const CourseDetail = lazy(() =>
   import("../../pages/courseDetail/CourseDetail")
 );
-const Preview = lazy(() => import("../../pages/courseDetail/Preview"));
-const UserList = lazy(() => import("../../views/apps/user/list"));
-const UserView = lazy(() => import("../../views/apps/user/view"));
-const BuildingsList = lazy(() => import("../../views/apps/building/list"));
-const CommentsList = lazy(() => import("../../views/apps/comments/list"));
-const Calendar = lazy(() => import("../../views/apps/calendar"));
-const Department = lazy(() => import("../../pages/department/Departmant"));
-const TicketList = lazy(() => import("../../views/apps/tickets/list"));
-const TicketDetail = lazy(() => import("../../views/apps/tickets/detail"));
-const Trem = lazy(() => import("../../pages/trem/Trem"));
-const ClassRoom = lazy(() => import("../../pages/classRoom/ClassRoom"));
 const Preview = lazy(() =>
   import("../../pages/courseDetail/Preview")
 );
@@ -106,29 +92,38 @@ const CommentsList = lazy(() =>
   import("../../views/apps/comments/list")
 );
 
-// ** Online Meeting Pages
-const MeetingManagement = lazy(() =>
-  import("../../pages/meetingManagement/MeetingManagement")
-);
-const MeetingRoom = lazy(() =>
-  import("../../pages/meetingManagement/MeetingRoom")
-);
-
-// ** Other Management Pages
+// ** Calendar
 const Calendar = lazy(() =>
   import("../../views/apps/calendar")
 );
+
+// ** Department
 const Department = lazy(() =>
   import("../../pages/department/Departmant")
 );
+
+// ** Tickets
 const TicketList = lazy(() =>
   import("../../views/apps/tickets/list")
 );
 const TicketDetail = lazy(() =>
   import("../../views/apps/tickets/detail")
 );
+
+// ** Other Management Pages
 const Trem = lazy(() =>
   import("../../pages/trem/Trem")
+);
+const ClassRoom = lazy(() =>
+  import("../../pages/classRoom/ClassRoom")
+);
+
+// ** Online Meeting Pages
+const MeetingManagement = lazy(() =>
+  import("../../pages/meetingManagement/MeetingManagement")
+);
+const MeetingRoom = lazy(() =>
+  import("../../pages/meetingManagement/MeetingRoom")
 );
 
 // ** Merge Routes
@@ -339,7 +334,9 @@ const MergeLayoutRoutes = (layout, defaultLayout) => {
       ...route,
       element: (
         <Wrapper {...(!isBlank ? getRouteMeta(route) : {})}>
-          <PublicRoute route={route}>{originalElement}</PublicRoute>
+          <PublicRoute route={route}>
+            {originalElement}
+          </PublicRoute>
         </Wrapper>
       ),
     };
@@ -353,7 +350,10 @@ const getRoutes = (layout) => {
   const AllRoutes = [];
 
   layouts.forEach((layoutItem) => {
-    const LayoutRoutes = MergeLayoutRoutes(layoutItem, defaultLayout);
+    const LayoutRoutes = MergeLayoutRoutes(
+      layoutItem,
+      defaultLayout
+    );
 
     AllRoutes.push({
       path: "/",
@@ -365,4 +365,9 @@ const getRoutes = (layout) => {
   return AllRoutes;
 };
 
-export { DefaultRoute, TemplateTitle, Routes, getRoutes };
+export {
+  DefaultRoute,
+  TemplateTitle,
+  Routes,
+  getRoutes,
+};
