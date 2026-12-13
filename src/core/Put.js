@@ -34,3 +34,7 @@ export const updateCloseDAte = async (values) => {
   const response = await apiClient.put("/Term/UpdateTermCloseDate", values);
   return response;
 };
+export const updateClassRoom = async (values) => {
+  const response = await apiClient.put("/ClassRoom", values);
+  return response;
+};

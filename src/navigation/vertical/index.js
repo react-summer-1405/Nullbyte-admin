@@ -62,6 +62,12 @@ export default [
         navLink: "/department",
       },
       {
+        id: "classRoom",
+        title: "مدیریت کلاس ها",
+        icon: <Circle size={12} />,
+        navLink: "/classroom",
+      },
+      {
         id: "trem",
         title: "مدیریت ترم ها",
         icon: <Circle size={12} />,

@@ -68,6 +68,7 @@ const Department = lazy(() => import("../../pages/department/Departmant"));
 const TicketList = lazy(() => import("../../views/apps/tickets/list"));
 const TicketDetail = lazy(() => import("../../views/apps/tickets/detail"));
 const Trem = lazy(() => import("../../pages/trem/Trem"));
+const ClassRoom = lazy(() => import("../../pages/classRoom/ClassRoom"));
 // ** Merge Routes
 const Routes = [
   {
@@ -205,6 +206,10 @@ const Routes = [
   {
     path: "/trem",
     element: <Trem />,
+  },
+  {
+    path: "/classroom",
+    element: <ClassRoom />,
   },
 ];
 

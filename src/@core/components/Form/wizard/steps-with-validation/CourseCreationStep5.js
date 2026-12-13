@@ -16,6 +16,7 @@ import { useMutation } from "@tanstack/react-query";
 import { courseCreation, postTech } from "../../../../../core/Post";
 import { setCourse } from "../../../../../redux/course-creation/CourseCreationState";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 const defaultValues = {
   google: "",
 };
@@ -37,6 +38,7 @@ const CourseCreationStep5 = ({ stepper }) => {
     const result = response.find((value) => String(value.id) === String(id));
     return result?.[label];
   };
+  const navigate = useNavigate();
   const techSelected = information.Tech?.map((value) => {
     return { techId: value.value };
   });
@@ -45,11 +47,10 @@ const CourseCreationStep5 = ({ stepper }) => {
     mutationFn: courseCreation,
   });
   const [courseId, setCourseId] = useState("");
-  // const { mutate: mutateTech } = useMutation({
-  //   mutationKey: ["tech", courseId],
-  //   mutationFn: () => postTech(courseId),
-  // });
-  // mutateTech(techSelected);
+  const { mutate: mutateTech } = useMutation({
+    mutationKey: ["tech", courseId],
+    mutationFn: () => postTech(courseId),
+  });
 
   const handleData = () => {
     const loading = toast.loading("درحال ساخت دوره...");
@@ -58,6 +59,8 @@ const CourseCreationStep5 = ({ stepper }) => {
         setCourseId(response.data.id);
         toast.dismiss(loading);
         toast.success(response.data.message);
+        navigate(`/courses/detail/preview/${response.data.id}`);
+        mutateTech(information.Tech);
       },
       onError: (error) => {
         toast.dismiss(loading);

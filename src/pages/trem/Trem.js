@@ -9,6 +9,7 @@ import { tremColumn } from "./TremColumn";
 import StatsHorizontal from "@components/widgets/stats/StatsHorizontal";
 import { useQuery } from "@tanstack/react-query";
 import AddTerm from "./AddTerm";
+import Breadcrumbs from "@components/breadcrumbs";
 
 const Trem = () => {
   const { colors } = useContext(ThemeColors);
@@ -25,6 +26,10 @@ const Trem = () => {
   };
   return (
     <div>
+      <Breadcrumbs
+        title="مدیریت ترم ها"
+        data={[{ title: "مدیریت دوره‌ها" }, { title: " مدیریت ترم ها" }]}
+      />
       <Col>
         <Row>
           <Col md={4}>

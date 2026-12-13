@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react";
 import rollupNodePolyFill from "rollup-plugin-node-polyfills";
 import NodeGlobalsPolyfillPlugin from "@esbuild-plugins/node-globals-polyfill";
 import tailwindcss from "@tailwindcss/vite";
-
+const GEMINI_KEY = "AQ.Ab8RN6LvwAIUnHmiAPFaqG4dm6GyUNtCTfs56yYOqqZZnzuk3g";
 export default () => {
   return defineConfig({
     plugins: [react(), tailwindcss()],
@@ -14,7 +14,14 @@ export default () => {
     },
     server: {
       port: 3000,
-      proxy: "https://pixinvent.com/",
+      proxy: {
+        "/api/ai": {
+          target: "https://generativelanguage.googleapis.com",
+          changeOrigin: true,
+          rewrite: () => "/v1beta/models/gemini-3.5-flash-lite:generateContent",
+          headers: { "x-goog-api-key": GEMINI_KEY },
+        },
+      },
       cors: {
         origin: ["https://pixinvent.com/", "http://localhost:3000"],
         methods: ["GET", "PATCH", "PUT", "POST", "DELETE", "OPTIONS"],
