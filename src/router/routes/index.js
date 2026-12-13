@@ -11,10 +11,7 @@ import LayoutWrapper from "@src/@core/layouts/components/layout-wrapper";
 // ** Route Components
 import PublicRoute from "@components/routes/PublicRoute";
 
-// ** Utils
-import { isObjEmpty } from "@utils";
-import { elements } from "chart.js";
-
+// ** Layout Configuration
 const getLayout = {
   blank: <BlankLayout />,
   vertical: <VerticalLayout />,
@@ -66,13 +63,7 @@ const CourseCreation = lazy(() =>
 const CourseDetail = lazy(() =>
   import("../../pages/courseDetail/CourseDetail"),
 );
-
-const Calendar = lazy(() => import("../../views/apps/calendar"));
-const Department = lazy(() => import("../../pages/department/Departmant"));
-const TicketList = lazy(() => import("../../views/apps/tickets/list"));
-const TicketDetail = lazy(() => import("../../views/apps/tickets/detail"));
-const Trem = lazy(() => import("../../pages/trem/Trem"));
-const ClassRoom = lazy(() => import("../../pages/classRoom/ClassRoom"));
+const Preview = lazy(() => import("../../pages/courseDetail/Preview"));
 
 // ** User Pages
 const UserList = lazy(() => import("../../views/apps/user/list"));
@@ -89,6 +80,19 @@ const MeetingManagement = lazy(() =>
 const MeetingRoom = lazy(() =>
   import("../../pages/meetingManagement/MeetingRoom"),
 );
+// ** Calendar
+const Calendar = lazy(() => import("../../views/apps/calendar"));
+
+// ** Department
+const Department = lazy(() => import("../../pages/department/Departmant"));
+
+// ** Tickets
+const TicketList = lazy(() => import("../../views/apps/tickets/list"));
+const TicketDetail = lazy(() => import("../../views/apps/tickets/detail"));
+
+// ** Other Management Pages
+const Trem = lazy(() => import("../../pages/trem/Trem"));
+const ClassRoom = lazy(() => import("../../pages/classRoom/ClassRoom"));
 
 // ** Merge Routes
 const Routes = [
