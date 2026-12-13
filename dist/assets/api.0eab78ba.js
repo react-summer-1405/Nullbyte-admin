@@ -1,0 +1,1 @@
+import{ac as r}from"./index.c5672fc4.js";const a=r.create({baseURL:"https://fe-api.hexorix.net/"});a.interceptors.request.use(e=>{const t=localStorage.getItem("accessToken");return t&&(e.headers.Authorization=`Bearer ${t}`),e},e=>Promise.reject(e));export{a};

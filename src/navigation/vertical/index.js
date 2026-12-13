@@ -1,7 +1,6 @@
-import { icon } from "leaflet";
-import { title } from "process";
+
 import {
-  Mail,
+  Video,
   FileText,
   Home,
   Airplay,
@@ -9,7 +8,6 @@ import {
   Users,
   MessageSquare,
   Calendar,
-  Book,
 } from "react-feather";
 
 export default [
@@ -21,7 +19,6 @@ export default [
   },
   {
     id: "courseManagement",
-
     title: "مدیریت دوره‌ ها",
     icon: <Airplay size={20} />,
     children: [
@@ -80,7 +77,6 @@ export default [
         icon: <Circle size={12} />,
         navLink: "/NewsManagement",
       },
-
       {
         id: "addNews",
         title: "افزودن مقاله",
@@ -95,7 +91,6 @@ export default [
       },
     ],
   },
-
   {
     id: "users",
     title: "کاربران",
@@ -109,12 +104,17 @@ export default [
     navLink: "/apps/building/list",
   },
   {
+    id: "meetingManagement",
+    title: "مدیریت جلسات آنلاین",
+    icon: <Video size={20} />,
+    navLink: "/MeetingManagement",
+  },
+  {
     id: "comments",
     title: "مدیریت نظرات",
     icon: <MessageSquare size={20} />,
     navLink: "/apps/comments/list",
   },
-
   {
     id: "scheduleManagement",
     title: "مدیریت بازه زمانی",
