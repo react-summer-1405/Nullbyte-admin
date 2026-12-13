@@ -1,5 +1,5 @@
 
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 
 import {
   Users,
@@ -28,8 +28,15 @@ import useTeachers from "@src/@core/hooks/useTeachers";
 import useCourses from "@src/@core/hooks/useCourses";
 import useTechnologies from "@src/@core/hooks/useTechnologies";
 
+import { testMeetingsConnection } from "@src/services/meetingService";
+
 const Dashboard = () => {
   const { colors } = useContext(ThemeColors);
+
+  // تست اتصال به Appwrite
+  useEffect(() => {
+    testMeetingsConnection();
+  }, []);
 
   const {
     data: usersData,
@@ -121,9 +128,8 @@ const Dashboard = () => {
         </Col>
       </Row>
 
-
       <Row className="align-items-stretch">
-        <Col xl="6" md="6" sm="12" className="mb-2 ">
+        <Col xl="6" md="6" sm="12" className="mb-2">
           <CardCongratulations />
         </Col>
 
@@ -145,7 +151,6 @@ const Dashboard = () => {
           />
         </Col>
       </Row>
-
 
       <Row className="align-items-stretch">
         <Col xl="6" lg="12" className="mb-2 d-flex">
