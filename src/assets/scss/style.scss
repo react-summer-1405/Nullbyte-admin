@@ -9,3 +9,25 @@ NOTE:
 ------
 PLACE HERE YOUR OWN SCSS CODES AND IF NEEDED, OVERRIDE THE STYLES FROM THE OTHER STYLESHEETS.
 WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BETTER LIKE THIS.  */
+.main-menu {
+  .collapse {
+    visibility: visible !important;
+  }
+
+  .collapse.show {
+    visibility: visible !important;
+    display: block !important;
+    height: auto !important;
+    opacity: 1 !important;
+  }
+
+  .nav-item.has-sub.open {
+    > .menu-content,
+    > ul {
+      visibility: visible !important;
+      display: block !important;
+      height: auto !important;
+      opacity: 1 !important;
+    }
+  }
+}

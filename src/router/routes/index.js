@@ -1,6 +1,8 @@
+
 // ** React Imports
 import { Fragment, lazy } from "react";
 import { Navigate } from "react-router-dom";
+
 // ** Layouts
 import BlankLayout from "@layouts/BlankLayout";
 import VerticalLayout from "@src/layouts/VerticalLayout";
@@ -12,6 +14,7 @@ import PublicRoute from "@components/routes/PublicRoute";
 
 // ** Utils
 import { isObjEmpty } from "@utils";
+import { elements } from "chart.js";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -25,34 +28,109 @@ const TemplateTitle = "%s - Vuexy React Admin Template";
 // ** Default Route
 const DefaultRoute = "/dashboard";
 
+// ** Main Pages
 const Dashboard = lazy(() => import("../../pages/Dashboard"));
-const CourseManagement = lazy(() => import("../../pages/CourseManagement"));
-const TechnologyManagement = lazy(() => import("../../pages/TechnologyManagement"));
-const StatusManagement = lazy(() => import("../../pages/StatusManagement"));
-const CourseLevelManagement = lazy(() => import("../../pages/CourseLevelManagement"));
-const NewsManagement = lazy(() => import("../../pages/newsManagement/NewsManagement"));
-const AddNews = lazy(() => import("../../pages/newsManagement/AddNewsPage"));
-const EditNews = lazy(() => import("../../pages/newsManagement/EditNewsPage"));
-const NewsCategory = lazy(() => import("../../pages/newsManagement/NewsCategoryPage"));
-const NewsDetails = lazy(() => import("../../pages/newsManagement/NewsDetailsPage"));
+const CourseManagement = lazy(() =>
+  import("../../pages/CourseManagement")
+);
+const TechnologyManagement = lazy(() =>
+  import("../../pages/TechnologyManagement")
+);
+const StatusManagement = lazy(() =>
+  import("../../pages/StatusManagement")
+);
+const CourseLevelManagement = lazy(() =>
+  import("../../pages/CourseLevelManagement")
+);
+
+// ** News Pages
+const NewsManagement = lazy(() =>
+  import("../../pages/newsManagement/NewsManagement")
+);
+const AddNews = lazy(() =>
+  import("../../pages/newsManagement/AddNewsPage")
+);
+const EditNews = lazy(() =>
+  import("../../pages/newsManagement/EditNewsPage")
+);
+const NewsCategory = lazy(() =>
+  import("../../pages/newsManagement/NewsCategoryPage")
+);
+const NewsDetails = lazy(() =>
+  import("../../pages/newsManagement/NewsDetailsPage")
+);
+
+// ** Other Pages
 const SecondPage = lazy(() => import("../../pages/SecondPage"));
 const Login = lazy(() => import("../../pages/Login"));
 const Register = lazy(() => import("../../pages/Register"));
 const ForgotPassword = lazy(() => import("../../pages/ForgotPassword"));
 const Error = lazy(() => import("../../pages/Error"));
 const Sample = lazy(() => import("../../pages/Sample"));
-const UserList = lazy(() => import("../../views/apps/user/list"));
-const UserView = lazy(() => import('../../views/apps/user/view'));
-const BuildingsList = lazy(() => import('../../views/apps/building/list'));
-const CommentsList = lazy(() => import("../../views/apps/comments/list"));
-const MeetingManagement = lazy(() => import("../../pages/meetingManagement/MeetingManagement"));
-const MeetingRoom = lazy(() => import("../../pages/meetingManagement/MeetingRoom"));
+
+// ** Course Pages
+const CourseCreation = lazy(() =>
+  import("../../pages/courseCreation/CourseCreation")
+);
+const CourseDetail = lazy(() =>
+  import("../../pages/courseDetail/CourseDetail")
+);
+const Preview = lazy(() =>
+  import("../../pages/courseDetail/Preview")
+);
+
+// ** User Pages
+const UserList = lazy(() =>
+  import("../../views/apps/user/list")
+);
+const UserView = lazy(() =>
+  import("../../views/apps/user/view")
+);
+
+// ** Building and Comments
+const BuildingsList = lazy(() =>
+  import("../../views/apps/building/list")
+);
+const CommentsList = lazy(() =>
+  import("../../views/apps/comments/list")
+);
+
+// ** Online Meeting Pages
+const MeetingManagement = lazy(() =>
+  import("../../pages/meetingManagement/MeetingManagement")
+);
+const MeetingRoom = lazy(() =>
+  import("../../pages/meetingManagement/MeetingRoom")
+);
+
+// ** Other Management Pages
+const Calendar = lazy(() =>
+  import("../../views/apps/calendar")
+);
+const Department = lazy(() =>
+  import("../../pages/department/Departmant")
+);
+const TicketList = lazy(() =>
+  import("../../views/apps/tickets/list")
+);
+const TicketDetail = lazy(() =>
+  import("../../views/apps/tickets/detail")
+);
+const Trem = lazy(() =>
+  import("../../pages/trem/Trem")
+);
+
 // ** Merge Routes
 const Routes = [
   {
     path: "/",
     index: true,
-    element: <Navigate replace to={DefaultRoute} />,
+    element: (
+      <Navigate
+        replace
+        to={localStorage.getItem("token") ? DefaultRoute : "/login"}
+      />
+    ),
   },
   {
     path: "/dashboard",
@@ -95,6 +173,20 @@ const Routes = [
     element: <NewsDetails />,
   },
   {
+    path: "/courses/add",
+    element: <CourseCreation />,
+  },
+  {
+    path: "/courses/detail/",
+    element: <CourseDetail />,
+    children: [
+      {
+        path: "preview/:id",
+        element: <Preview />,
+      },
+    ],
+  },
+  {
     path: "/sample",
     element: <Sample />,
   },
@@ -102,30 +194,70 @@ const Routes = [
     path: "/second-page",
     element: <SecondPage />,
   },
+
+  // ** User Routes
   {
     path: "/apps/user/list",
     element: <UserList />,
   },
   {
-    path: '/apps/user/view/:id',
-    element: <UserView />
+    path: "/apps/user/view/:id",
+    element: <UserView />,
+  },
+
+  // ** Building Routes
+  {
+    path: "/apps/building/list",
+    element: <BuildingsList />,
+  },
+
+  // ** Comments Routes
+  {
+    path: "/apps/comments/list",
+    element: <CommentsList />,
+  },
+
+  // ** Online Meeting Routes
+  {
+    path: "/MeetingManagement",
+    element: <MeetingManagement />,
   },
   {
     path: "/meeting-room/:meetingId",
     element: <MeetingRoom />,
   },
+
+  // ** Department Route
   {
-    path: '/apps/building/list',
-    element: <BuildingsList />
+    path: "/department",
+    element: <Department />,
+  },
+
+  // ** Schedule Routes
+  {
+    path: "/Schedule/Admin",
+    element: <Calendar mode="admin" />,
   },
   {
-    path: "/apps/comments/list",
-    element: <CommentsList />,
+    path: "/Schedule/Teacher",
+    element: <Calendar mode="teacher" />,
   },
   {
-    path: "/MeetingManagement",
-    element: <MeetingManagement />,
+    path: "/Schedule/Student",
+    element: <Calendar mode="student" />,
   },
+
+  // ** Ticket Routes
+  {
+    path: "/tickets",
+    element: <TicketList />,
+  },
+  {
+    path: "/tickets/detail/:id",
+    element: <TicketDetail />,
+  },
+
+  // ** Authentication Routes
   {
     path: "/login",
     element: <Login />,
@@ -147,6 +279,8 @@ const Routes = [
       layout: "blank",
     },
   },
+
+  // ** Error Routes
   {
     path: "/error",
     element: <Error />,
@@ -161,59 +295,40 @@ const Routes = [
       layout: "blank",
     },
   },
+
+  // ** Term Route
+  {
+    path: "/trem",
+    element: <Trem />,
+  },
 ];
 
 const getRouteMeta = (route) => {
-  if (isObjEmpty(route.element.props)) {
-    if (route.meta) {
-      return { routeMeta: route.meta };
-    } else {
-      return {};
-    }
-  }
+  return route.meta ? { routeMeta: route.meta } : {};
 };
 
-// ** Return Filtered Array of Routes & Paths
 const MergeLayoutRoutes = (layout, defaultLayout) => {
-  const LayoutRoutes = [];
+  return Routes.filter((route) => {
+    return (
+      (route.meta?.layout && route.meta.layout === layout) ||
+      (!route.meta?.layout && defaultLayout === layout)
+    );
+  }).map((route) => {
+    const isBlank = route.meta?.layout === "blank";
 
-  if (Routes) {
-    Routes.filter((route) => {
-      let isBlank = false;
-      // ** Checks if Route layout or Default layout matches current layout
-      if (
-        (route.meta && route.meta.layout && route.meta.layout === layout) ||
-        ((route.meta === undefined || route.meta.layout === undefined) &&
-          defaultLayout === layout)
-      ) {
-        const RouteTag = PublicRoute;
+    const Wrapper = isBlank ? Fragment : LayoutWrapper;
 
-        // ** Check for public or private route
-        if (route.meta) {
-          route.meta.layout === "blank" ? (isBlank = true) : (isBlank = false);
-        }
-        if (route.element) {
-          const Wrapper =
-            // eslint-disable-next-line multiline-ternary
-            isObjEmpty(route.element.props) && isBlank === false
-              ? // eslint-disable-next-line multiline-ternary
-              LayoutWrapper
-              : Fragment;
+    const originalElement = route.element;
 
-          route.element = (
-            <Wrapper {...(isBlank === false ? getRouteMeta(route) : {})}>
-              <RouteTag route={route}>{route.element}</RouteTag>
-            </Wrapper>
-          );
-        }
-
-        // Push route to LayoutRoutes
-        LayoutRoutes.push(route);
-      }
-      return LayoutRoutes;
-    });
-  }
-  return LayoutRoutes;
+    return {
+      ...route,
+      element: (
+        <Wrapper {...(!isBlank ? getRouteMeta(route) : {})}>
+          <PublicRoute route={route}>{originalElement}</PublicRoute>
+        </Wrapper>
+      ),
+    };
+  });
 };
 
 const getRoutes = (layout) => {
@@ -231,6 +346,7 @@ const getRoutes = (layout) => {
       children: LayoutRoutes,
     });
   });
+
   return AllRoutes;
 };
 

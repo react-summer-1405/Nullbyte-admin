@@ -1,4 +1,3 @@
-
 import axios from "axios";
 
 const apiClient = axios.create({
@@ -6,7 +5,7 @@ const apiClient = axios.create({
 });
 
 apiClient.interceptors.request.use((config) => {
-  const storedToken = localStorage.getItem("accessToken");
+  const storedToken = localStorage.getItem("token");
 
   let token = storedToken;
 
@@ -18,7 +17,6 @@ apiClient.interceptors.request.use((config) => {
         token = parsedToken;
       }
     } catch {
-      // Token is already plain text
     }
   }
 

@@ -26,8 +26,17 @@ import {
 
 // ** Default Avatar Image
 import defaultAvatar from "@src/assets/images/portrait/small/avatar-s-11.jpg";
+import { useQuery } from "@tanstack/react-query";
+import { getUser } from "../../../../views/apps/user/store";
+import { getuser } from "../../../../core/Get";
 
 const UserDropdown = () => {
+  const { data } = useQuery({
+    queryKey: ["user"],
+    queryFn: getuser,
+  });
+  const response = data ?? [];
+
   return (
     <UncontrolledDropdown tag="li" className="dropdown-user nav-item">
       <DropdownToggle
@@ -37,11 +46,14 @@ const UserDropdown = () => {
         onClick={(e) => e.preventDefault()}
       >
         <div className="user-nav d-sm-flex d-none">
-          <span className="user-name fw-bold">John Doe</span>
-          <span className="user-status">Admin</span>
+          <span className="user-name fw-bold">
+            {" "}
+            {response ? response.fName + " " + response.lName : ""}
+          </span>
+          <span className="user-status">{response?.gmail}</span>
         </div>
         <Avatar
-          img={defaultAvatar}
+          src={response?.currentPictureAddress}
           imgHeight="40"
           imgWidth="40"
           status="online"

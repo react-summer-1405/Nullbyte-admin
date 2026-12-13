@@ -155,10 +155,15 @@ const DataTableWithButtons = () => {
             />
           </div>
 
-          <Button color="primary" className="text-nowrap">
-            <Plus size={15} />
-            <span className="align-middle ms-50">افزودن دوره</span>
-          </Button>
+         
+<Button
+  color="primary"
+  className="d-inline-flex align-items-center justify-content-center gap-1 text-nowrap"
+>
+  <Plus size={16} className="flex-shrink-0" />
+  <span>افزودن دوره</span>
+</Button>
+
         </Col>
 
         <Col md="2" sm="12" className="d-flex align-items-center gap-1">
