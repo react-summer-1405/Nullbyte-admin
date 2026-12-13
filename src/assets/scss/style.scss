@@ -31,3 +31,65 @@ WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BET
     }
   }
 }
+
+/*================================================================================
+  Item Name: Vuexy - Vuejs, HTML & Laravel Admin Dashboard Template
+  Version: 2.0
+  Author: PIXINVENT
+  Author URL: http://www.themeforest.net/user/pixinvent
+================================================================================
+
+NOTE:
+------
+PLACE HERE YOUR OWN SCSS CODES AND IF NEEDED, OVERRIDE THE STYLES FROM THE OTHER STYLESHEETS.
+WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BETTER LIKE THIS. */
+
+.main-menu {
+  .collapse {
+    visibility: visible !important;
+  }
+
+  .collapse.show {
+    visibility: visible !important;
+    display: block !important;
+    height: auto !important;
+    opacity: 1 !important;
+  }
+
+  .nav-item.has-sub.open {
+    > .menu-content,
+    > ul {
+      visibility: visible !important;
+      display: block !important;
+      height: auto !important;
+      opacity: 1 !important;
+    }
+  }
+}
+
+.btn:has(> svg) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:has(> svg) > svg {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.dropdown-menu .dropdown-item:has(> svg) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dropdown-menu .dropdown-item > svg {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.react-dataTable .rdt_TableCell svg {
+  flex-shrink: 0;
+}

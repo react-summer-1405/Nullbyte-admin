@@ -75,22 +75,13 @@ const CourseCreation = lazy(() =>
 const CourseDetail = lazy(() =>
   import("../../pages/courseDetail/CourseDetail")
 );
-const Preview = lazy(() => import("../../pages/courseDetail/Preview"));
-const UserList = lazy(() => import("../../views/apps/user/list"));
-const UserView = lazy(() => import("../../views/apps/user/view"));
-const BuildingsList = lazy(() => import("../../views/apps/building/list"));
-const CommentsList = lazy(() => import("../../views/apps/comments/list"));
-const Calendar = lazy(() => import("../../views/apps/calendar"));
-const Department = lazy(() => import("../../pages/department/Departmant"));
-const TicketList = lazy(() => import("../../views/apps/tickets/list"));
-const TicketDetail = lazy(() => import("../../views/apps/tickets/detail"));
-const Trem = lazy(() => import("../../pages/trem/Trem"));
-const ClassRoom = lazy(() => import("../../pages/classRoom/ClassRoom"));
 const Preview = lazy(() =>
   import("../../pages/courseDetail/Preview")
 );
+const ClassRoom = lazy(() =>
+  import("../../pages/classRoom/ClassRoom")
+);
 
-// ** User Pages
 const UserList = lazy(() =>
   import("../../views/apps/user/list")
 );
@@ -98,7 +89,6 @@ const UserView = lazy(() =>
   import("../../views/apps/user/view")
 );
 
-// ** Building and Comments
 const BuildingsList = lazy(() =>
   import("../../views/apps/building/list")
 );
@@ -106,7 +96,6 @@ const CommentsList = lazy(() =>
   import("../../views/apps/comments/list")
 );
 
-// ** Online Meeting Pages
 const MeetingManagement = lazy(() =>
   import("../../pages/meetingManagement/MeetingManagement")
 );
@@ -114,7 +103,6 @@ const MeetingRoom = lazy(() =>
   import("../../pages/meetingManagement/MeetingRoom")
 );
 
-// ** Other Management Pages
 const Calendar = lazy(() =>
   import("../../views/apps/calendar")
 );
