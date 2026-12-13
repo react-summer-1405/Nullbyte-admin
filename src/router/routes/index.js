@@ -1,4 +1,3 @@
-
 // ** React Imports
 import { Fragment, lazy } from "react";
 import { Navigate } from "react-router-dom";
@@ -30,34 +29,26 @@ const DefaultRoute = "/dashboard";
 
 // ** Main Pages
 const Dashboard = lazy(() => import("../../pages/Dashboard"));
-const CourseManagement = lazy(() =>
-  import("../../pages/CourseManagement")
-);
+const CourseManagement = lazy(() => import("../../pages/CourseManagement"));
 const TechnologyManagement = lazy(() =>
-  import("../../pages/TechnologyManagement")
+  import("../../pages/TechnologyManagement"),
 );
-const StatusManagement = lazy(() =>
-  import("../../pages/StatusManagement")
-);
+const StatusManagement = lazy(() => import("../../pages/StatusManagement"));
 const CourseLevelManagement = lazy(() =>
-  import("../../pages/CourseLevelManagement")
+  import("../../pages/CourseLevelManagement"),
 );
 
 // ** News Pages
 const NewsManagement = lazy(() =>
-  import("../../pages/newsManagement/NewsManagement")
+  import("../../pages/newsManagement/NewsManagement"),
 );
-const AddNews = lazy(() =>
-  import("../../pages/newsManagement/AddNewsPage")
-);
-const EditNews = lazy(() =>
-  import("../../pages/newsManagement/EditNewsPage")
-);
+const AddNews = lazy(() => import("../../pages/newsManagement/AddNewsPage"));
+const EditNews = lazy(() => import("../../pages/newsManagement/EditNewsPage"));
 const NewsCategory = lazy(() =>
-  import("../../pages/newsManagement/NewsCategoryPage")
+  import("../../pages/newsManagement/NewsCategoryPage"),
 );
 const NewsDetails = lazy(() =>
-  import("../../pages/newsManagement/NewsDetailsPage")
+  import("../../pages/newsManagement/NewsDetailsPage"),
 );
 
 // ** Other Pages
@@ -70,65 +61,33 @@ const Sample = lazy(() => import("../../pages/Sample"));
 
 // ** Course Pages
 const CourseCreation = lazy(() =>
-  import("../../pages/courseCreation/CourseCreation")
+  import("../../pages/courseCreation/CourseCreation"),
 );
 const CourseDetail = lazy(() =>
-  import("../../pages/courseDetail/CourseDetail")
+  import("../../pages/courseDetail/CourseDetail"),
 );
-const Preview = lazy(() => import("../../pages/courseDetail/Preview"));
-const UserList = lazy(() => import("../../views/apps/user/list"));
-const UserView = lazy(() => import("../../views/apps/user/view"));
-const BuildingsList = lazy(() => import("../../views/apps/building/list"));
-const CommentsList = lazy(() => import("../../views/apps/comments/list"));
+
 const Calendar = lazy(() => import("../../views/apps/calendar"));
 const Department = lazy(() => import("../../pages/department/Departmant"));
 const TicketList = lazy(() => import("../../views/apps/tickets/list"));
 const TicketDetail = lazy(() => import("../../views/apps/tickets/detail"));
 const Trem = lazy(() => import("../../pages/trem/Trem"));
 const ClassRoom = lazy(() => import("../../pages/classRoom/ClassRoom"));
-const Preview = lazy(() =>
-  import("../../pages/courseDetail/Preview")
-);
 
 // ** User Pages
-const UserList = lazy(() =>
-  import("../../views/apps/user/list")
-);
-const UserView = lazy(() =>
-  import("../../views/apps/user/view")
-);
+const UserList = lazy(() => import("../../views/apps/user/list"));
+const UserView = lazy(() => import("../../views/apps/user/view"));
 
 // ** Building and Comments
-const BuildingsList = lazy(() =>
-  import("../../views/apps/building/list")
-);
-const CommentsList = lazy(() =>
-  import("../../views/apps/comments/list")
-);
+const BuildingsList = lazy(() => import("../../views/apps/building/list"));
+const CommentsList = lazy(() => import("../../views/apps/comments/list"));
 
 // ** Online Meeting Pages
 const MeetingManagement = lazy(() =>
-  import("../../pages/meetingManagement/MeetingManagement")
+  import("../../pages/meetingManagement/MeetingManagement"),
 );
 const MeetingRoom = lazy(() =>
-  import("../../pages/meetingManagement/MeetingRoom")
-);
-
-// ** Other Management Pages
-const Calendar = lazy(() =>
-  import("../../views/apps/calendar")
-);
-const Department = lazy(() =>
-  import("../../pages/department/Departmant")
-);
-const TicketList = lazy(() =>
-  import("../../views/apps/tickets/list")
-);
-const TicketDetail = lazy(() =>
-  import("../../views/apps/tickets/detail")
-);
-const Trem = lazy(() =>
-  import("../../pages/trem/Trem")
+  import("../../pages/meetingManagement/MeetingRoom"),
 );
 
 // ** Merge Routes
