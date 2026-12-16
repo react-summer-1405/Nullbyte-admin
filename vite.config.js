@@ -5,13 +5,17 @@ import react from "@vitejs/plugin-react";
 import rollupNodePolyFill from "rollup-plugin-node-polyfills";
 import NodeGlobalsPolyfillPlugin from "@esbuild-plugins/node-globals-polyfill";
 import tailwindcss from "@tailwindcss/vite";
-const GEMINI_KEY = "AQ.Ab8RN6LvwAIUnHmiAPFaqG4dm6GyUNtCTfs56yYOqqZZnzuk3g";
+
+const GEMINI_KEY = process.env.GEMINI_KEY;
+
 export default () => {
   return defineConfig({
     plugins: [react(), tailwindcss()],
+
     define: {
       global: "globalThis",
     },
+
     server: {
       port: 3000,
       proxy: {
@@ -19,7 +23,7 @@ export default () => {
           target: "https://generativelanguage.googleapis.com",
           changeOrigin: true,
           rewrite: () => "/v1beta/models/gemini-3.5-flash-lite:generateContent",
-          headers: { "x-goog-api-key": GEMINI_KEY },
+          headers: GEMINI_KEY ? { "x-goog-api-key": GEMINI_KEY } : {},
         },
       },
       cors: {
@@ -28,6 +32,7 @@ export default () => {
         allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
       },
     },
+
     css: {
       preprocessorOptions: {
         scss: {
@@ -38,6 +43,7 @@ export default () => {
         plugins: [require("postcss-rtl")()],
       },
     },
+
     resolve: {
       alias: [
         {
@@ -104,12 +110,14 @@ export default () => {
         },
       ],
     },
+
     esbuild: {
       loader: "jsx",
       include: /.\/src\/.*\.js?$/,
       exclude: [],
       jsx: "automatic",
     },
+
     optimizeDeps: {
       esbuildOptions: {
         loader: {
@@ -132,6 +140,7 @@ export default () => {
         ],
       },
     },
+
     build: {
       rollupOptions: {
         plugins: [rollupNodePolyFill()],
